@@ -6,6 +6,8 @@ The recommended product is a portable skill backed by a small local runtime: **A
 
 A Markdown skill alone cannot maintain a recording, keep an AX observer alive, arbitrate two agents moving the mouse, or deliver video to a model. The runtime and host adapter supply those capabilities. “Any LLM” means any model connected to an executor implementing the contract; visual understanding additionally requires image or video input, or explicitly limited text/OCR evidence.
 
+**Version numbers:** the published skill uses the repository-wide version. "Skill 1.6.12" in the Phase 9 records is the development number of the evaluated candidate, not a release.
+
 ## Read the design
 
 | Document | What it answers |

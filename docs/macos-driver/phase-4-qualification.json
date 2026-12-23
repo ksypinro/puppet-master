@@ -250,7 +250,7 @@
     "runtime/macos-driver/browser/tests/owned-chrome.mjs": "f1b65603db8de3726c290124152efc6886b9c7240cb18ed44d169058ebe0cef1",
     "runtime/macos-driver/browser/tests/qualification.py": "580918685f5783bc802e9d7fb64531dad04d81dc77b0239ceacd78d3a6fe4ce4",
     "runtime/macos-driver/browser/worker.mjs": "d6de8dea330bdd0eb658f57ef2f2533f974e4bafb812d485c41168e7bc4585f1",
-    "skills/macos-driver/SKILL.md": "623780bbbfb803cf4ccd05343bffab336b8050552a33e90467ef4a7b9e8a0579",
+    "skills/macos-driver/SKILL.md": "59b0b2f19013b0986fe5aef5922ca35973078df46c0a08dc3b46b4f49f76a780",
     "skills/macos-driver/references/replay-and-evaluations.md": "91a1d6b8f9b060cd8fb9cf7e97723d0e3ad36e1b905972676f9086cdbb3c9815",
     "skills/macos-driver/references/runtime-status.md": "33ec4d83d1532c277309b517ef5a1c8752cb2c5f92d44e07dcb8c10bd692904e",
     "skills/macos-driver/scripts/macos_driver.py": "4950de2c92da54d8624b2d632c6183c1fd96e38b1e606ae1a8569f23fed42d07",
@@ -343,7 +343,7 @@
     "application_acceptance": "not_established",
     "contract_id": "K-expected-unknown-v1",
     "evidence_reports": [
-      "/Users/samin/Documents/Puppet Master/evals/macos-driver/phase4/runs/2026-12-24-k-durable-journal-offline/phase4-qualification.json"
+      "/Users/samin/Documents/Puppet Master/evals/macos-driver/phase4/runs/2026-12-24-k-version-align-offline/phase4-qualification.json"
     ],
     "required_tests": [
       "NativeInputDispatcherTests/testLostInputIPCRemainsUnknown",
@@ -371,12 +371,12 @@
   "native_route_qualified": false,
   "phase4_complete": false,
   "real_apps_qualified": false,
-  "recorded_at": "2026-12-23T18:11:03.279846+00:00",
+  "recorded_at": "2026-12-23T18:28:00.959788+00:00",
   "release_ready": false,
   "reports": [
     {
-      "path": "/Users/samin/Documents/Puppet Master/evals/macos-driver/phase4/runs/2026-12-24-k-durable-journal-offline/phase4-qualification.json",
-      "sha256": "46dad787555a14882854507eb8539a9594eb9ce3e01e85f47a686ad045a4b354",
+      "path": "/Users/samin/Documents/Puppet Master/evals/macos-driver/phase4/runs/2026-12-24-k-version-align-offline/phase4-qualification.json",
+      "sha256": "75ff4e13be6f3cb56944f6796a5ec46796fdf3bb46867c89749a9e93b8bea156",
       "suite": "offline",
       "verdict": "pass"
     },

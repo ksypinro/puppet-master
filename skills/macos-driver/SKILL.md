@@ -4,7 +4,7 @@ description: Observe and operate permitted macOS apps through bounded Accessibil
 license: MIT
 compatibility: macOS 15 or newer; Swift 6 source build. Accessibility and Screen Recording permissions depend on the selected operation.
 metadata:
-  version: "1.6.12"
+  version: "1.4.0"
   category: desktop-automation
 ---
 
