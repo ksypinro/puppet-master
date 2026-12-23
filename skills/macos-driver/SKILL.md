@@ -5,6 +5,7 @@ license: MIT
 compatibility: macOS 15 or newer; Swift 6 source build. Accessibility and Screen Recording permissions depend on the selected operation.
 metadata:
   version: "1.4.0"
+  repository: https://github.com/ksypinro/puppet-master
   category: desktop-automation
 ---
 
