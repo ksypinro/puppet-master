@@ -256,7 +256,7 @@
     "skills/macos-driver/scripts/macos_driver.py": "4950de2c92da54d8624b2d632c6183c1fd96e38b1e606ae1a8569f23fed42d07",
     "tools/adjudicate_macos_model_review.py": "62c6607418d4848e0a11aa2c1c65a3866f53f83c0cb674e256b0b0b06ee38d03",
     "tools/build_macos_review_packet.py": "11376d3e3e0682bca5839ac4a93e436b3bf2ccf02be87ae19eee37fde64a5780",
-    "tools/check_imports.py": "eb1940b85a6384328f7624b2f4bbf74ed98942c9fd84fcf899abc580e7609276",
+    "tools/check_imports.py": "bdd894c005f6990bcea3fd1e09809f1c151e242daae8397882d9b436c984b963",
     "tools/check_macos_phase4_gate.py": "97aa0e5894a26173f2e4e39c423386f25eefd9df7d1541bd65b0acd929d39af3",
     "tools/doctor.py": "c7d7cb0efa9766fe993a527874363c8302214f701966c1f292871a3a5e637038",
     "tools/macos_benchmark_command.py": "20c6b5a7c3eb9f8c58657ddec6b6aace6b16a71ab7f6ff24b1cf3a88676931ef",
@@ -343,7 +343,7 @@
     "application_acceptance": "not_established",
     "contract_id": "K-expected-unknown-v1",
     "evidence_reports": [
-      "/Users/samin/Documents/Puppet Master/evals/macos-driver/phase4/runs/2026-12-24-k-swift63-offline/phase4-qualification.json"
+      "/Users/samin/Documents/Puppet Master/evals/macos-driver/phase4/runs/2026-12-24-k-ci-imports-offline/phase4-qualification.json"
     ],
     "required_tests": [
       "NativeInputDispatcherTests/testLostInputIPCRemainsUnknown",
@@ -371,12 +371,12 @@
   "native_route_qualified": false,
   "phase4_complete": false,
   "real_apps_qualified": false,
-  "recorded_at": "2026-12-23T19:22:51.755146+00:00",
+  "recorded_at": "2026-12-23T19:24:49.390133+00:00",
   "release_ready": false,
   "reports": [
     {
-      "path": "/Users/samin/Documents/Puppet Master/evals/macos-driver/phase4/runs/2026-12-24-k-swift63-offline/phase4-qualification.json",
-      "sha256": "977be3ac69c7837944578d0787d977f4171135dd25f6175022be41c452192973",
+      "path": "/Users/samin/Documents/Puppet Master/evals/macos-driver/phase4/runs/2026-12-24-k-ci-imports-offline/phase4-qualification.json",
+      "sha256": "dfb0df1202aa58e59f643b0cbb9b652f5e635f45f0f5e788c838e1f83c54a542",
       "suite": "offline",
       "verdict": "pass"
     },

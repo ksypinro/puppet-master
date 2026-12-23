@@ -34,7 +34,7 @@ STDLIB_FALLBACK = {
     "__future__", "abc", "argparse", "ast", "asyncio", "base64", "binascii",
     "bisect", "builtins", "bz2", "calendar", "cmath", "cmd", "codecs",
     "collections", "colorsys", "concurrent", "configparser", "contextlib",
-    "copy", "csv", "ctypes", "dataclasses", "datetime", "decimal", "difflib",
+    "contextvars", "copy", "csv", "ctypes", "dataclasses", "datetime", "decimal", "difflib",
     "dis", "email", "enum", "errno", "faulthandler", "fcntl", "filecmp",
     "fileinput", "fnmatch", "fractions", "ftplib", "functools", "gc", "getopt",
     "getpass", "gettext", "glob", "gzip", "hashlib", "heapq", "hmac", "html",
