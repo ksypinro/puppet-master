@@ -114,7 +114,8 @@ extension NativeFaultHookTests {
             _ = chmod(scope.path, 0o600)
             setenv("MACOS_DRIVER_TEST_FAULT_SCOPE", scope.path, 1)
             let index = NativeRecoveryIndex(directory: root.appendingPathComponent("index"))
-            let journal = try Journal(directory: root.appendingPathComponent("journal"), recoveryIndex: index)
+            // Journal serializes access with its own lock; this test calls it from two queues on purpose.
+            nonisolated(unsafe) let journal = try Journal(directory: root.appendingPathComponent("journal"), recoveryIndex: index)
             let done = DispatchSemaphore(value: 0)
             DispatchQueue.global().async {
                 defer { done.signal() }

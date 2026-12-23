@@ -129,7 +129,7 @@
     "runtime/macos-driver/Sources/MacOSDriver/NativeAXObserver.swift": "a3b02f3888e779ecb79d7867e50dd2440637337eca977e8192b5e75f36c81bb1",
     "runtime/macos-driver/Sources/MacOSDriver/NativeAXReadOnlyService.swift": "bd29ecc15b25ca03e8060aa97108d2c4dde59cf9e82bd5603e42e4aed0574784",
     "runtime/macos-driver/Sources/MacOSDriver/NativeAXSnapshotter.swift": "89ce3740ae93ea2c31b31b0254bfe3e76f1fb526b5a5d3c9ec30694d22bbb7fc",
-    "runtime/macos-driver/Sources/MacOSDriver/NativeAXWorker.swift": "c7d176c68f3257579d70364d49fb66ca132b5a6ca10fc2d8484347a64aa25b2e",
+    "runtime/macos-driver/Sources/MacOSDriver/NativeAXWorker.swift": "7eebcccf43e628818d5bf3dfae5d147b3c8a212722d779d9ae96f6f2b4cffeee",
     "runtime/macos-driver/Sources/MacOSDriver/NativeActionCoordinator.swift": "53cf1625f80135e6639a51d87f0ea0fc1df9ab1628481bbccbc83e0b5d897736",
     "runtime/macos-driver/Sources/MacOSDriver/NativeCancellation.swift": "845e1117002f848deae2a115269afbe318d019113ecd120e14146f878e823a7e",
     "runtime/macos-driver/Sources/MacOSDriver/NativeCapabilities.swift": "99d31a233f88def8f7b67448a08be490344e70b689ce7446549acd91572c0946",
@@ -154,7 +154,7 @@
     "runtime/macos-driver/Sources/MacOSDriver/NativeInputDispatcher.swift": "c9d2f6beecfdaa387002b0ddffcf2836feac77ca68245b23ada1ca4e1de368c8",
     "runtime/macos-driver/Sources/MacOSDriver/NativeInputPreparation.swift": "6409edd8ec436532f72c83a8f9ee69b34de7804357f6da2c72c178848c732388",
     "runtime/macos-driver/Sources/MacOSDriver/NativeInputWatchdog.swift": "05ba95cc3b245a9b1674eb88dab419ffb3a0305d2b8b85d384f3d0bf160ce787",
-    "runtime/macos-driver/Sources/MacOSDriver/NativeInputWatchdogProcess.swift": "9b36cdac78689c0570eabd5655521d0936d7bd18f8017edbef2b92a27ada4701",
+    "runtime/macos-driver/Sources/MacOSDriver/NativeInputWatchdogProcess.swift": "e584580031b30c21ccaba15eda1a52b5e50ca2af58a1f39fcc78a5d1bcdb8e9c",
     "runtime/macos-driver/Sources/MacOSDriver/NativeKeyActions.swift": "da7dcf8732ecdc7593dfae4492d46529688dd1d79610e77afc08c366a505d9dc",
     "runtime/macos-driver/Sources/MacOSDriver/NativeKeyboardInputSource.swift": "b6944c27360dbfdef84bc31f3d7b579136bdd1b8f74974f5c175ef2f8ee7a85b",
     "runtime/macos-driver/Sources/MacOSDriver/NativeLostJournalRecovery.swift": "3fbdea4e17df27abf0b97538fb7848b8e7d3f5439e79d984185067febaa2c468",
@@ -180,7 +180,7 @@
     "runtime/macos-driver/Sources/MacOSDriver/Replay.swift": "8781463fc1f88ac57dad0f7b3b3c36bed420e6fd06cc0c96c1406cb830fa39e8",
     "runtime/macos-driver/Sources/MacOSDriver/RuntimeSupport.swift": "c0327e35aa46b2adee2dc9df1a431f0d2399a29b90692a77e7d6a1525fc54e4d",
     "runtime/macos-driver/Sources/MacOSDriver/SystemAXBackend.swift": "10ab73811d640c2e86a6db25325f96ec96d8c497c6c70d1f475b466083e01bcc",
-    "runtime/macos-driver/Sources/MacOSDriver/main.swift": "2313c1585519a1200598ce1dde49dbf120e0049fd15491db44acdaf32d7925f2",
+    "runtime/macos-driver/Sources/MacOSDriver/main.swift": "132601ecb947fa8e70f82f80e90a9016efe74a92781208d540ca956d090c576a",
     "runtime/macos-driver/Tests/MacOSDriverTests/AXTraversalTests.swift": "91d5f0cc4223c2b53ab9d62b0b58005e6e52d3881bf49769cee7b32876f848c0",
     "runtime/macos-driver/Tests/MacOSDriverTests/CaptureTimingTests.swift": "233f2eb9c995add53634a3f88cbea4a5be11d22d145af8afad328b3c7eefceee",
     "runtime/macos-driver/Tests/MacOSDriverTests/JournalTests.swift": "e2c475c464f8e74dca5dcf9ac95df5195878e46b7dc331d28e0ae396608b6a02",
@@ -197,7 +197,7 @@
     "runtime/macos-driver/Tests/MacOSDriverTests/NativeDocumentEditorTests.swift": "b185acd551d11b82358783120b39c26e6a317d23559aff1c28be9d7f860b6340",
     "runtime/macos-driver/Tests/MacOSDriverTests/NativeDragBoundaryTests.swift": "c4e41bdc145a263f6c8d988af9308c444d76bde98ad957070e1060a5626fde34",
     "runtime/macos-driver/Tests/MacOSDriverTests/NativeEventSequenceTests.swift": "4a402e846e715932437feaf85d695260e9b0bce51416dff5534b6bc99b19f708",
-    "runtime/macos-driver/Tests/MacOSDriverTests/NativeFaultHookTests.swift": "8463954152a2968d80dae70b0856b24b3af1fcb6829258e213d80baabaadc11f",
+    "runtime/macos-driver/Tests/MacOSDriverTests/NativeFaultHookTests.swift": "669c16cd1965ca697e282380e1b30915157d756892c52055acaa16bc3d880a0e",
     "runtime/macos-driver/Tests/MacOSDriverTests/NativeFocusSelectionTests.swift": "087c11c569d5af57821d0aa1db141b6332d0ae9bdb40bc06db76cfcdefa418ac",
     "runtime/macos-driver/Tests/MacOSDriverTests/NativeGeometryTests.swift": "13d464a5309c52f038a2e6c125c35cd4307e9d65fb5de55e696d3fb3e7808877",
     "runtime/macos-driver/Tests/MacOSDriverTests/NativeHeldInputSafetyTests.swift": "e5663b3032afdb2635c6ca209b0aef4c013930364e25b619a0c6c68d1b99755d",
@@ -343,7 +343,7 @@
     "application_acceptance": "not_established",
     "contract_id": "K-expected-unknown-v1",
     "evidence_reports": [
-      "/Users/samin/Documents/Puppet Master/evals/macos-driver/phase4/runs/2026-12-24-k-version-align-offline/phase4-qualification.json"
+      "/Users/samin/Documents/Puppet Master/evals/macos-driver/phase4/runs/2026-12-24-k-swift63-offline/phase4-qualification.json"
     ],
     "required_tests": [
       "NativeInputDispatcherTests/testLostInputIPCRemainsUnknown",
@@ -371,12 +371,12 @@
   "native_route_qualified": false,
   "phase4_complete": false,
   "real_apps_qualified": false,
-  "recorded_at": "2026-12-23T18:28:00.959788+00:00",
+  "recorded_at": "2026-12-23T19:22:51.755146+00:00",
   "release_ready": false,
   "reports": [
     {
-      "path": "/Users/samin/Documents/Puppet Master/evals/macos-driver/phase4/runs/2026-12-24-k-version-align-offline/phase4-qualification.json",
-      "sha256": "75ff4e13be6f3cb56944f6796a5ec46796fdf3bb46867c89749a9e93b8bea156",
+      "path": "/Users/samin/Documents/Puppet Master/evals/macos-driver/phase4/runs/2026-12-24-k-swift63-offline/phase4-qualification.json",
+      "sha256": "977be3ac69c7837944578d0787d977f4171135dd25f6175022be41c452192973",
       "suite": "offline",
       "verdict": "pass"
     },

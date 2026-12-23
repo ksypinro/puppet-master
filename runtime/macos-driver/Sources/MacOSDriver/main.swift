@@ -4,7 +4,6 @@ import Darwin
 import Foundation
 import ScreenCaptureKit
 
-@main
 struct Main {
     static func main() async {
         do {
@@ -567,3 +566,6 @@ func processStartTimeNS(_ app: NSRunningApplication) -> String? {
     let milliseconds = UInt64(info.pbi_start_tvsec) * 1000 + UInt64(info.pbi_start_tvusec) / 1000
     return String(milliseconds * 1_000_000)
 }
+
+// main.swift is top-level code, so Swift 6.3 and earlier reject @main here.
+await Main.main()

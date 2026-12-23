@@ -142,7 +142,8 @@ final class NativeInputWatchdogProcess: @unchecked Sendable {
             closeAll(toChild + fromChild + liveness); throw NativeSupervisorError.launchFailed
         }
         let path = URL(fileURLWithPath: executable).standardizedFileURL.path
-        let args = [path, "native-input-watchdog", "--instance-id", instance, "--liveness-fd", "3"].map { strdup($0)! }
+        let strings: [String] = [path, "native-input-watchdog", "--instance-id", instance, "--liveness-fd", "3"]
+        let args = strings.map { strdup($0)! }
         defer { args.forEach { free($0) } }
         var argv: [UnsafeMutablePointer<CChar>?] = args.map(Optional.some); argv.append(nil)
         var child: pid_t = 0

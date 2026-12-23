@@ -105,7 +105,8 @@ struct SystemNativeWorkerProcessAdapter: NativeWorkerProcessAdapter {
               posix_spawn_file_actions_adddup2(&actions, highControl, 4) == 0,
               posix_spawn_file_actions_addclose(&actions, highWork) == 0,
               posix_spawn_file_actions_addclose(&actions, highControl) == 0 else { closeAll(parentWork, childWork, parentControl, childControl, highWork, highControl); throw NativeWorkerError.workerLost }
-        let argv = [executable, "native-ax-worker", "--work-fd", "3", "--control-fd", "4", "--nonce", nonce, "--epoch", String(epoch)].map { strdup($0)! }
+        let strings: [String] = [executable, "native-ax-worker", "--work-fd", "3", "--control-fd", "4", "--nonce", nonce, "--epoch", String(epoch)]
+        let argv = strings.map { strdup($0)! }
         defer { argv.forEach { free($0) } }
         var argvPointers: [UnsafeMutablePointer<CChar>?] = argv.map(Optional.some); argvPointers.append(nil)
         var pid: pid_t = 0
