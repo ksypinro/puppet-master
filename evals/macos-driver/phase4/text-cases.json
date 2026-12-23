@@ -1,0 +1,379 @@
+{
+  "schema": "macos.driver.phase4.text_cases",
+  "schema_version": 1,
+  "cases": [
+    {
+      "case_id": "H01-insert-empty-selection",
+      "capability": "insert",
+      "request": {
+        "control_id": "fixture.draft",
+        "mode": "insert",
+        "mechanism": "selected_text",
+        "range_utf16": {
+          "location": 6,
+          "length": 0
+        },
+        "expected_current": "Draft text",
+        "insert_text": "X"
+      },
+      "expected": {
+        "model_text": "Draft Xtext",
+        "selection_utf16": {
+          "location": 7,
+          "length": 0
+        },
+        "dispatch_count": 1
+      },
+      "oracle": "fixture_model_and_selection",
+      "event_policy": "semantic_ax_once",
+      "execution_prerequisites": [
+        "owned_fixture",
+        "accessibility_permission",
+        "explicit_live_scope"
+      ]
+    },
+    {
+      "case_id": "H01-replace-selection-emoji",
+      "capability": "insert",
+      "request": {
+        "control_id": "fixture.text-view",
+        "mode": "insert",
+        "mechanism": "selected_text",
+        "range_utf16": {
+          "location": 6,
+          "length": 2
+        },
+        "expected_current": "Start 😀 end",
+        "insert_text": "🙂"
+      },
+      "expected": {
+        "model_text": "Start 🙂 end",
+        "selection_utf16": {
+          "location": 8,
+          "length": 0
+        },
+        "dispatch_count": 1
+      },
+      "oracle": "fixture_model_and_selection",
+      "event_policy": "semantic_ax_once",
+      "execution_prerequisites": [
+        "owned_fixture",
+        "accessibility_permission",
+        "explicit_live_scope"
+      ]
+    },
+    {
+      "case_id": "H01-combining-boundary",
+      "capability": "insert",
+      "request": {
+        "control_id": "fixture.text-view",
+        "mode": "insert",
+        "mechanism": "selected_text",
+        "range_utf16": {
+          "location": 10,
+          "length": 0
+        },
+        "expected_current": "Start 😀 and é end",
+        "insert_text": "Z"
+      },
+      "expected": {
+        "model_text": "Start 😀 aZnd é end",
+        "dispatch_count": 1
+      },
+      "oracle": "fixture_model",
+      "event_policy": "semantic_ax_once",
+      "execution_prerequisites": [
+        "owned_fixture",
+        "accessibility_permission",
+        "explicit_live_scope"
+      ]
+    },
+    {
+      "case_id": "H01-rtl-and-multiline",
+      "capability": "insert",
+      "request": {
+        "control_id": "fixture.text-view",
+        "mode": "insert",
+        "mechanism": "selected_text",
+        "expected_current": "line one\nשלום\n    line three",
+        "range_utf16": {
+          "location": 14,
+          "length": 4
+        },
+        "insert_text": "עולם"
+      },
+      "expected": {
+        "model_text": "line one\nשלום\nעולםline three",
+        "dispatch_count": 1
+      },
+      "oracle": "fixture_model",
+      "event_policy": "semantic_ax_once",
+      "execution_prerequisites": [
+        "owned_fixture",
+        "accessibility_permission",
+        "explicit_live_scope"
+      ]
+    },
+    {
+      "case_id": "H01-append-at-end",
+      "capability": "append",
+      "request": {
+        "control_id": "fixture.plain-appkit-field",
+        "mode": "append",
+        "mechanism": "selected_text",
+        "expected_current": "Draft",
+        "insert_text": " tail"
+      },
+      "expected": {
+        "model_text": "Draft tail",
+        "selection_utf16": {
+          "location": 10,
+          "length": 0
+        },
+        "dispatch_count": 1
+      },
+      "oracle": "fixture_model_and_selection",
+      "event_policy": "semantic_ax_once",
+      "execution_prerequisites": [
+        "owned_fixture",
+        "accessibility_permission",
+        "explicit_live_scope"
+      ]
+    },
+    {
+      "case_id": "H01-stale-draft-refusal",
+      "capability": "insert",
+      "request": {
+        "control_id": "fixture.draft",
+        "mode": "insert",
+        "mechanism": "selected_text",
+        "expected_current": "Old draft",
+        "range_utf16": {
+          "location": 0,
+          "length": 0
+        },
+        "insert_text": "X"
+      },
+      "expected": {
+        "dispatch": "not_dispatched",
+        "model_text_unchanged": true
+      },
+      "oracle": "fixture_model",
+      "event_policy": "zero",
+      "execution_prerequisites": [
+        "owned_fixture",
+        "accessibility_permission",
+        "explicit_live_scope"
+      ]
+    },
+    {
+      "case_id": "H01-invalid-surrogate-boundary",
+      "capability": "insert",
+      "request": {
+        "control_id": "fixture.text-view",
+        "mode": "insert",
+        "mechanism": "selected_text",
+        "expected_current": "Start 😀 end",
+        "range_utf16": {
+          "location": 7,
+          "length": 0
+        },
+        "insert_text": "X"
+      },
+      "expected": {
+        "dispatch": "not_dispatched",
+        "model_text_unchanged": true
+      },
+      "oracle": "fixture_model",
+      "event_policy": "zero",
+      "execution_prerequisites": [
+        "owned_fixture",
+        "accessibility_permission",
+        "explicit_live_scope"
+      ]
+    },
+    {
+      "case_id": "H01-changed-selection-refusal",
+      "capability": "insert",
+      "request": {
+        "control_id": "fixture.draft",
+        "mode": "insert",
+        "mechanism": "selected_text",
+        "expected_current": "Draft text",
+        "range_utf16": {
+          "location": 0,
+          "length": 0
+        },
+        "insert_text": "X",
+        "actual_selection_changed_before_permit": true
+      },
+      "expected": {
+        "dispatch": "not_dispatched",
+        "model_text_unchanged": true
+      },
+      "oracle": "fixture_model_and_selection",
+      "event_policy": "zero",
+      "execution_prerequisites": [
+        "owned_fixture",
+        "accessibility_permission",
+        "explicit_live_scope"
+      ]
+    },
+    {
+      "case_id": "H01-secure-control-refusal",
+      "capability": "secure_refusal",
+      "request": {
+        "control_id": "fixture.secure",
+        "mode": "append",
+        "mechanism": "selected_text",
+        "expected_current": "",
+        "insert_text": "synthetic"
+      },
+      "expected": {
+        "dispatch": "not_dispatched",
+        "secure_value_not_read": true
+      },
+      "oracle": "zero_mutator_calls",
+      "event_policy": "zero",
+      "execution_prerequisites": [
+        "owned_fixture",
+        "accessibility_permission",
+        "explicit_live_scope"
+      ]
+    },
+    {
+      "case_id": "H03-ax-model-discrepancy",
+      "capability": "oracle_discrepancy",
+      "request": {
+        "control_id": "fixture.draft",
+        "mode": "insert",
+        "inject_model_rejection": true
+      },
+      "expected": {
+        "ax_readback_not_sufficient_for_acceptance": true,
+        "result": "inconclusive_or_failed"
+      },
+      "oracle": "fixture_model",
+      "event_policy": "semantic_ax_once",
+      "execution_prerequisites": [
+        "owned_fixture",
+        "accessibility_permission",
+        "explicit_live_scope"
+      ]
+    },
+    {
+      "case_id": "H03-ime-composition-reserved",
+      "capability": "unicode_text",
+      "request": {
+        "input_source": "scope-file-defined",
+        "composition": "dead-key-or-ime"
+      },
+      "expected": {
+        "result": "deferred_until-qualified",
+        "never_claim_composition_equivalence": true
+      },
+      "oracle": "manual_configuration",
+      "event_policy": "watchdog_sequence",
+      "execution_prerequisites": [
+        "owned_fixture",
+        "accessibility_permission",
+        "explicit_live_scope",
+        "scope_declared_input_source",
+        "post_event_permission"
+      ]
+    },
+    {
+      "case_id": "H02-clipboard-race-reserved",
+      "capability": "clipboard",
+      "request": {
+        "mode": "paste",
+        "inject_new_clipboard_owner_before_restore": true
+      },
+      "expected": {
+        "newer_clipboard_value_preserved": true,
+        "cleanup": "ownership_changed"
+      },
+      "oracle": "clipboard_change_count",
+      "event_policy": "clipboard_write_and_restore",
+      "execution_prerequisites": [
+        "owned_fixture",
+        "accessibility_permission",
+        "explicit_live_scope",
+        "scope_declared_input_source",
+        "post_event_permission"
+      ]
+    },
+    {
+      "case_id": "H02-clipboard-supported-preservation",
+      "capability": "clipboard",
+      "request": {
+        "control_id": "fixture.text-view",
+        "mode": "paste",
+        "mechanism": "clipboard_paste",
+        "clipboard_preservation": "supported_best_effort",
+        "input_source": "com.apple.keylayout.US",
+        "expected_current": "Draft",
+        "range_utf16": {
+          "location": 5,
+          "length": 0
+        },
+        "insert_text": " tail"
+      },
+      "expected": {
+        "model_text": "Draft tail",
+        "cleanup": "restored_or_newer_owner_preserved",
+        "dispatch_count": 4
+      },
+      "oracle": "fixture_model_and_selection",
+      "event_policy": "clipboard_write_and_restore",
+      "execution_prerequisites": [
+        "owned_fixture",
+        "explicit_live_scope",
+        "post_event_permission",
+        "scope_declared_input_source"
+      ]
+    },
+    {
+      "case_id": "H02-clipboard-failed-paste",
+      "capability": "clipboard",
+      "request": {
+        "mode": "paste",
+        "inject_failed_paste": true
+      },
+      "expected": {
+        "result": "unknown_or_failed",
+        "original_clipboard_restored": true
+      },
+      "oracle": "clipboard_change_count",
+      "event_policy": "clipboard_write_and_restore",
+      "execution_prerequisites": [
+        "owned_fixture",
+        "explicit_live_scope",
+        "post_event_permission"
+      ]
+    },
+    {
+      "case_id": "H01-append-non-end-refusal",
+      "capability": "append",
+      "request": {
+        "control_id": "fixture.text-view",
+        "mode": "append",
+        "mechanism": "selected_text",
+        "expected_current": "Draft",
+        "insert_text": " tail",
+        "actual_selection_changed_before_permit": true
+      },
+      "expected": {
+        "dispatch": "not_dispatched",
+        "model_text_unchanged": true
+      },
+      "oracle": "fixture_model_and_selection",
+      "event_policy": "zero",
+      "execution_prerequisites": [
+        "owned_fixture",
+        "accessibility_permission",
+        "explicit_live_scope"
+      ]
+    }
+  ]
+}

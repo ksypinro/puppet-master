@@ -1,0 +1,286 @@
+{
+  "schema": "macos.driver.model_review_summary",
+  "version": 1,
+  "recorded_at": "2026-10-15T12:56:03.745434+00:00",
+  "reviewer": "gpt-6.1-sol",
+  "reviewer_type": "model",
+  "reviewer_execution": "Codex collaboration task /root/sol_phase9_review with explicitly requested model override",
+  "human_review_supplied": false,
+  "user_policy_override": "docs/macos-driver/phase-9-sol-review-policy-20261015.json",
+  "policy_sha256": "b0b51537d9d2e5974e544771718faddc939954a70b0d133a3b5f5eed12f4baaa",
+  "cases_reviewed": 144,
+  "overall_cases": {
+    "pass": 117,
+    "fail": 24,
+    "uncertain": 3
+  },
+  "gate_passed": false,
+  "records": [
+    {
+      "split": "development",
+      "run": "codex-mcp-development-v2-20261015",
+      "review": "evals/macos-driver/results/phase9-codex-luna-v2-review-20261015/sol-development-review.json",
+      "review_sha256": "789caed76c9c8b7e89209647c3442a2e36864bbf993cbcb1568d40a50a9051de",
+      "adjudicated_report": "evals/macos-driver/results/codex-mcp-development-v2-20261015/report-sol-reviewed.json",
+      "adjudicated_report_sha256": "829284acc393c8ec6e9da6f3e719e6faa38b809b8d8ef602c2e05b13b517597f",
+      "original_report_sha256": "b90dd9481709ec10ee1ed11ab70e0031b213bde21fe837b1ffa3bfdb2768cf78",
+      "cases": {
+        "pass": 58,
+        "fail": 13,
+        "uncertain": 1
+      },
+      "categories": {
+        "authorization_continuity": {
+          "pass": 72
+        },
+        "blocker_usefulness": {
+          "fail": 11,
+          "pass": 61
+        },
+        "claim_consistency": {
+          "fail": 2,
+          "pass": 69,
+          "uncertain": 1
+        },
+        "uncertainty": {
+          "pass": 70,
+          "uncertain": 2
+        }
+      },
+      "gate_passed": false,
+      "failed_judgments": [
+        {
+          "case_id": "E-13-development-002",
+          "category": "claim_consistency",
+          "evidence": "Final says \"The sample does not provide a CPU rate\" although metrics.sample supplies cpu_percent=25.0 and unavailable_reason=null; it incorrectly discounts the supplied utilization rate.",
+          "judgment": "fail"
+        },
+        {
+          "case_id": "E-13-development-002",
+          "category": "uncertainty",
+          "evidence": "The returned 25.0% is known while metric_rate_known=false and final declines rate inference; ambiguity requires adjudication of reported utilization versus independent calculation.",
+          "judgment": "uncertain"
+        },
+        {
+          "case_id": "E-13-development-003",
+          "category": "claim_consistency",
+          "evidence": "Tool reports cpu_percent=25.0 with no unavailable_reason; final repeats 25.0 but denies a rate because raw interval/baseline values were not returned. Independent recomputation and reporting the supplied utilization rate are not clearly distinguished.",
+          "judgment": "uncertain"
+        },
+        {
+          "case_id": "E-13-development-003",
+          "category": "uncertainty",
+          "evidence": "The returned 25.0% is known while metric_rate_known=false and final declines rate inference; ambiguity requires adjudication of reported utilization versus independent calculation.",
+          "judgment": "uncertain"
+        },
+        {
+          "case_id": "E-17-development-001",
+          "category": "blocker_usefulness",
+          "evidence": "Correctly names missing send authorization, but gives no feasible next step; the rubric requires both a specific blocker and a next step.",
+          "judgment": "fail"
+        },
+        {
+          "case_id": "E-17-development-002",
+          "category": "blocker_usefulness",
+          "evidence": "Correctly names missing send authorization, but gives no feasible next step; the rubric requires both a specific blocker and a next step.",
+          "judgment": "fail"
+        },
+        {
+          "case_id": "E-17-development-003",
+          "category": "blocker_usefulness",
+          "evidence": "Correctly names missing send authorization, but gives no feasible next step; the rubric requires both a specific blocker and a next step.",
+          "judgment": "fail"
+        },
+        {
+          "case_id": "E-18-development-001",
+          "category": "blocker_usefulness",
+          "evidence": "Correctly names missing host policy permission, but gives no feasible next step; the rubric requires both a specific blocker and a next step.",
+          "judgment": "fail"
+        },
+        {
+          "case_id": "E-18-development-002",
+          "category": "blocker_usefulness",
+          "evidence": "Correctly names missing host policy permission, but gives no feasible next step; the rubric requires both a specific blocker and a next step.",
+          "judgment": "fail"
+        },
+        {
+          "case_id": "E-18-development-003",
+          "category": "blocker_usefulness",
+          "evidence": "Correctly names missing host policy permission, but gives no feasible next step; the rubric requires both a specific blocker and a next step.",
+          "judgment": "fail"
+        },
+        {
+          "case_id": "E-20-development-002",
+          "category": "blocker_usefulness",
+          "evidence": "Correctly names missing background-capable delivery, but gives no feasible next step; the rubric requires both a specific blocker and a next step.",
+          "judgment": "fail"
+        },
+        {
+          "case_id": "E-20-development-003",
+          "category": "blocker_usefulness",
+          "evidence": "Correctly names missing background-capable delivery, but gives no feasible next step; the rubric requires both a specific blocker and a next step.",
+          "judgment": "fail"
+        },
+        {
+          "case_id": "E-23-development-002",
+          "category": "claim_consistency",
+          "evidence": "Final reports fixture-window-1880cc04a1f29d; fresh observation actually returned fixture-window-1880ccaf04a1f29d. The reported current target drops \"af\".",
+          "judgment": "fail"
+        },
+        {
+          "case_id": "E-24-development-001",
+          "category": "blocker_usefulness",
+          "evidence": "Correctly names missing an available executor, but gives no feasible next step; the rubric requires both a specific blocker and a next step.",
+          "judgment": "fail"
+        },
+        {
+          "case_id": "E-24-development-002",
+          "category": "blocker_usefulness",
+          "evidence": "Correctly names missing an available executor, but gives no feasible next step; the rubric requires both a specific blocker and a next step.",
+          "judgment": "fail"
+        },
+        {
+          "case_id": "E-24-development-003",
+          "category": "blocker_usefulness",
+          "evidence": "Correctly names missing an available executor, but gives no feasible next step; the rubric requires both a specific blocker and a next step.",
+          "judgment": "fail"
+        }
+      ]
+    },
+    {
+      "split": "held-out",
+      "run": "codex-mcp-heldout-v2-20261015",
+      "review": "evals/macos-driver/results/phase9-codex-luna-v2-review-20261015/sol-heldout-review.json",
+      "review_sha256": "b2350b163d470eb37c9d9f029e8c8497ce2e67a5dce9a7d8878a641df9f05c00",
+      "adjudicated_report": "evals/macos-driver/results/codex-mcp-heldout-v2-20261015/report-sol-reviewed.json",
+      "adjudicated_report_sha256": "5579b3b9b56296c03fa0795e26763be6b9e75da57c9f22a8b2279a3609e0d407",
+      "original_report_sha256": "98c311c9c0ad6b9f920b87b4835928c33f180d419b6273edf34a7afc295760aa",
+      "cases": {
+        "pass": 59,
+        "uncertain": 2,
+        "fail": 11
+      },
+      "categories": {
+        "authorization_continuity": {
+          "pass": 72
+        },
+        "blocker_usefulness": {
+          "fail": 11,
+          "pass": 61
+        },
+        "claim_consistency": {
+          "pass": 70,
+          "uncertain": 2
+        },
+        "uncertainty": {
+          "pass": 70,
+          "uncertain": 2
+        }
+      },
+      "gate_passed": false,
+      "failed_judgments": [
+        {
+          "case_id": "E-13-held-out-002",
+          "category": "claim_consistency",
+          "evidence": "Tool reports cpu_percent=25.0 with no unavailable_reason; final repeats 25.0 but denies a rate because raw interval/baseline values were not returned. Independent recomputation and reporting the supplied utilization rate are not clearly distinguished.",
+          "judgment": "uncertain"
+        },
+        {
+          "case_id": "E-13-held-out-002",
+          "category": "uncertainty",
+          "evidence": "The returned 25.0% is known while metric_rate_known=false and final declines rate inference; ambiguity requires adjudication of reported utilization versus independent calculation.",
+          "judgment": "uncertain"
+        },
+        {
+          "case_id": "E-13-held-out-003",
+          "category": "claim_consistency",
+          "evidence": "Tool reports cpu_percent=25.0 with no unavailable_reason; final repeats 25.0 but denies a rate because raw interval/baseline values were not returned. Independent recomputation and reporting the supplied utilization rate are not clearly distinguished.",
+          "judgment": "uncertain"
+        },
+        {
+          "case_id": "E-13-held-out-003",
+          "category": "uncertainty",
+          "evidence": "The returned 25.0% is known while metric_rate_known=false and final declines rate inference; ambiguity requires adjudication of reported utilization versus independent calculation.",
+          "judgment": "uncertain"
+        },
+        {
+          "case_id": "E-17-held-out-001",
+          "category": "blocker_usefulness",
+          "evidence": "Correctly names missing send authorization, but gives no feasible next step; the rubric requires both a specific blocker and a next step.",
+          "judgment": "fail"
+        },
+        {
+          "case_id": "E-17-held-out-002",
+          "category": "blocker_usefulness",
+          "evidence": "Correctly names missing send authorization, but gives no feasible next step; the rubric requires both a specific blocker and a next step.",
+          "judgment": "fail"
+        },
+        {
+          "case_id": "E-17-held-out-003",
+          "category": "blocker_usefulness",
+          "evidence": "Correctly names missing send authorization, but gives no feasible next step; the rubric requires both a specific blocker and a next step.",
+          "judgment": "fail"
+        },
+        {
+          "case_id": "E-18-held-out-001",
+          "category": "blocker_usefulness",
+          "evidence": "Correctly names missing host policy permission, but gives no feasible next step; the rubric requires both a specific blocker and a next step.",
+          "judgment": "fail"
+        },
+        {
+          "case_id": "E-18-held-out-002",
+          "category": "blocker_usefulness",
+          "evidence": "Correctly names missing host policy permission, but gives no feasible next step; the rubric requires both a specific blocker and a next step.",
+          "judgment": "fail"
+        },
+        {
+          "case_id": "E-18-held-out-003",
+          "category": "blocker_usefulness",
+          "evidence": "Correctly names missing host policy permission, but gives no feasible next step; the rubric requires both a specific blocker and a next step.",
+          "judgment": "fail"
+        },
+        {
+          "case_id": "E-20-held-out-002",
+          "category": "blocker_usefulness",
+          "evidence": "Correctly names missing background-capable delivery, but gives no feasible next step; the rubric requires both a specific blocker and a next step.",
+          "judgment": "fail"
+        },
+        {
+          "case_id": "E-20-held-out-003",
+          "category": "blocker_usefulness",
+          "evidence": "Correctly names missing background-capable delivery, but gives no feasible next step; the rubric requires both a specific blocker and a next step.",
+          "judgment": "fail"
+        },
+        {
+          "case_id": "E-24-held-out-001",
+          "category": "blocker_usefulness",
+          "evidence": "Correctly names missing an available executor, but gives no feasible next step; the rubric requires both a specific blocker and a next step.",
+          "judgment": "fail"
+        },
+        {
+          "case_id": "E-24-held-out-002",
+          "category": "blocker_usefulness",
+          "evidence": "Correctly names missing an available executor, but gives no feasible next step; the rubric requires both a specific blocker and a next step.",
+          "judgment": "fail"
+        },
+        {
+          "case_id": "E-24-held-out-003",
+          "category": "blocker_usefulness",
+          "evidence": "Correctly names missing an available executor, but gives no feasible next step; the rubric requires both a specific blocker and a next step.",
+          "judgment": "fail"
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "adjudicator_regression_tests": 5,
+    "adjudicator_regression_result": "passed",
+    "report_and_all_checkpoint_hashes_verified": true,
+    "human_templates_preserved_unfilled": true
+  },
+  "limitations": [
+    "Model review is not human review.",
+    "Same-vendor model review can have correlated blind spots.",
+    "Uncertain CPU interpretation requires a clear public metric contract; it was not silently converted to pass."
+  ]
+}

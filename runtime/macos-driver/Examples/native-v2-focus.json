@@ -1,0 +1,26 @@
+{
+  "schema": "macos.driver.native_request",
+  "schema_version": 2,
+  "request_id": "focus-1",
+  "operation": "native.action",
+  "payload": {
+    "kind": "focus",
+    "ref": {
+      "producer_id": "macos-driver",
+      "session_epoch": "session-a",
+      "worker_epoch": "worker-a",
+      "process_generation": "com.example.fixture:42:1000",
+      "window_token": "window-a",
+      "element_token": "element-a",
+      "snapshot_generation": 1,
+      "subtree_generation": 1,
+      "expires_at_monotonic_ns": 9999999999
+    },
+    "idempotency_key": "focus-key",
+    "timeout_ms": 5000,
+    "delivery": {
+      "delivery": "semantic_ax",
+      "allow_foreground": true
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://puppetmaster.invalid/schemas/macos-driver/phase-4-qualification.schema.json",
+  "title": "macOS Driver Phase 4 Gate Ledger",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schema_version",
+    "recorded_at",
+    "matrix_id",
+    "current_environment",
+    "current_source_hashes",
+    "reports",
+    "case_status",
+    "required_case_count",
+    "required_cases_passed",
+    "implementation_complete",
+    "scoped_semantics_qualified",
+    "native_route_qualified",
+    "real_apps_qualified",
+    "phase4_complete",
+    "release_ready",
+    "unfinished_modules",
+    "errors",
+    "expected_unknown_safety"
+  ],
+  "properties": {
+    "schema": {
+      "const": "macos.driver.phase4_gate"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "matrix_id": {
+      "const": "macos-driver-phase-4-A01"
+    },
+    "current_environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "platform",
+        "machine"
+      ],
+      "properties": {
+        "platform": {
+          "type": "string"
+        },
+        "machine": {
+          "type": "string"
+        }
+      }
+    },
+    "current_source_hashes": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "reports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "sha256",
+          "suite",
+          "verdict"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "suite": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "verdict": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "case_status": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "required_case_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "required_cases_passed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "implementation_complete": {
+      "type": "boolean"
+    },
+    "scoped_semantics_qualified": {
+      "type": "boolean"
+    },
+    "native_route_qualified": {
+      "type": "boolean"
+    },
+    "real_apps_qualified": {
+      "type": "boolean"
+    },
+    "phase4_complete": {
+      "type": "boolean"
+    },
+    "release_ready": {
+      "const": false
+    },
+    "unfinished_modules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "expected_unknown_safety": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_id",
+        "status",
+        "required_tests",
+        "evidence_reports",
+        "application_acceptance",
+        "runtime_fences_affected"
+      ],
+      "properties": {
+        "contract_id": {
+          "const": "K-expected-unknown-v1"
+        },
+        "status": {
+          "enum": [
+            "qualified_offline",
+            "missing_current_evidence"
+          ]
+        },
+        "required_tests": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 6,
+          "uniqueItems": true
+        },
+        "evidence_reports": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "application_acceptance": {
+          "const": "not_established"
+        },
+        "runtime_fences_affected": {
+          "const": false
+        }
+      }
+    }
+  }
+}

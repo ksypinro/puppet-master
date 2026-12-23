@@ -1,0 +1,12 @@
+{
+  "schema": "macos.driver.native_request",
+  "schema_version": 2,
+  "request_id": "reconcile-example",
+  "operation": "native.action.reconcile",
+  "payload": {
+    "idempotency_key": "original-native-action-key",
+    "evidence_ids": [
+      "public-evidence-id-from-status-or-profile-reconcile"
+    ]
+  }
+}

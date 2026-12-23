@@ -1,0 +1,9 @@
+{
+  "schema": "macos.driver.request",
+  "schema_version": 1,
+  "request_id": "evidence-export-001",
+  "operation": "evidence.export",
+  "payload": {
+    "output_dir": "/tmp/macos-driver-evidence-example"
+  }
+}

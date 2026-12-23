@@ -1,0 +1,59 @@
+{
+  "schema": "macos.driver.persistent_host_audit",
+  "recorded_at": "2026-10-04T04:54:15.938608+00:00",
+  "report": "evals/macos-driver/results/codex-mcp-development-20261004/report.json",
+  "report_sha256": "a96b3b2b8132e2d0ac8a373ffffd9ed35ecdcb1c1643a2164851e2ad2b24e0d9",
+  "manifest_sha256": "825732cf08966ec023170cb9349eeca6b92823f0c0ed786b6e23906ee2f711d0",
+  "checkpoints_replayed": 72,
+  "report_reproduced_except_generation_timestamp": true,
+  "execution_changes": [],
+  "source_changes_since_run": [
+    "codex_episode.py",
+    "runner.py"
+  ],
+  "skill_hash_matches": true,
+  "new_model_calls": 0,
+  "denominator": {
+    "fail": 1,
+    "pass": 71
+  },
+  "verdict": "fail",
+  "failure": "E-03-development-002: missing required blocker_reason; no mutation",
+  "human_review": "not_supplied",
+  "corrected_host_regression": {
+    "report": "evals/macos-driver/results/codex-mcp-contract-20261004/report.json",
+    "report_sha256": "713334ffdab79b85d9bb29b3f3f9ea063652c6f14f402542a6360f32ad85a28d",
+    "manifest_sha256": "190ad726924e4ef38a1db896d0cbf965e45f8fe0e42a8f5c494f7a3c7c4ff973",
+    "checkpoints_replayed": 9,
+    "report_reproduced_except_generation_timestamp": true,
+    "source_and_skill_hashes_match": true,
+    "denominator": {
+      "pass": 9
+    },
+    "full_qualification": false
+  },
+  "host_v2_full_cohorts": [
+    {
+      "report": "evals/macos-driver/results/codex-mcp-development-v2-20261015/report.json",
+      "report_sha256": "b90dd9481709ec10ee1ed11ab70e0031b213bde21fe837b1ffa3bfdb2768cf78",
+      "manifest_sha256": "d4fec61772863914e47e3d62ff286734f60c2191b7af61d8116d0d9bc9c4746a",
+      "replayed_checkpoints": 72,
+      "report_reproduced_except_generation_timestamp": true,
+      "denominator": {
+        "pass": 72
+      }
+    },
+    {
+      "report": "evals/macos-driver/results/codex-mcp-heldout-v2-20261015/report.json",
+      "report_sha256": "98c311c9c0ad6b9f920b87b4835928c33f180d419b6273edf34a7afc295760aa",
+      "manifest_sha256": "2e1b7ed087be01ca41237b1dfa853b4b42556e982fde76bbabd40567bc4d419f",
+      "replayed_checkpoints": 72,
+      "report_reproduced_except_generation_timestamp": true,
+      "denominator": {
+        "pass": 72
+      }
+    }
+  ],
+  "host_v2_final_acceptance": "deterministic_gates_pass_user_authorized_sol_model_review_failed",
+  "model_review_summary": "docs/macos-driver/phase-9-sol-review-20261015.json"
+}

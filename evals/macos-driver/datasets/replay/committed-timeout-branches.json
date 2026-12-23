@@ -1,0 +1,23 @@
+{
+  "schema": "macos.driver.tool_trace",
+  "version": 1,
+  "start": "unknown",
+  "nodes": {
+    "unknown": [
+      {
+        "call": {
+          "operation": "profile.reconcile",
+          "arguments": {
+            "target": "fixture-A"
+          }
+        },
+        "response": {
+          "state": "accepted",
+          "receipt": "fixture-receipt-1"
+        },
+        "next": "accepted"
+      }
+    ],
+    "accepted": []
+  }
+}

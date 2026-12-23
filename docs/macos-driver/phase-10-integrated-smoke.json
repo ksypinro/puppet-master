@@ -1,0 +1,81 @@
+{
+  "schema": "macos.driver.phase10.integrated_smoke",
+  "version": 1,
+  "recorded_at": "2026-09-29T12:01:44.766516+00:00",
+  "host": {
+    "os_version": "26.5.1",
+    "architecture": "arm64",
+    "gui_session": "unknown"
+  },
+  "fixture": "owned SwiftUI native fixture",
+  "task_content": "synthetic only",
+  "capabilities": {
+    "window_screenshot": {
+      "verdict": "pass",
+      "sha256": "f8143f5ac6d66e7f1ae6e0ca461036e78f3511e7e5ca2a63363ccc9b2bd6b592",
+      "bytes": 219896,
+      "width": 1920,
+      "height": 1080,
+      "window_bound": true,
+      "duration_ms": 314
+    },
+    "native_submit": {
+      "verdict": "pass",
+      "independent_commit_count": 1,
+      "accepted": true,
+      "duration_ms": 542
+    },
+    "process_metrics": {
+      "verdict": "pass",
+      "identity_matched": true,
+      "available_fields": [
+        "cpu",
+        "memory",
+        "process",
+        "sampled_at"
+      ],
+      "duration_ms": 14
+    },
+    "host_metrics": {
+      "verdict": "pass",
+      "source_fields": [
+        "capture_overhead_included",
+        "cpu_percent",
+        "cpu_semantics",
+        "cpu_tick_unit",
+        "cpu_ticks",
+        "disk",
+        "driver_process_id",
+        "energy",
+        "host",
+        "interval_ms",
+        "memory_bytes",
+        "memory_semantics",
+        "network",
+        "os_version",
+        "page_size_bytes",
+        "sample_finished_uptime_ns",
+        "sample_started_uptime_ns",
+        "sampled_at"
+      ],
+      "duration_ms": 311
+    },
+    "journal_replay": {
+      "verdict": "pass",
+      "live_events": 7,
+      "live_replay_events": 7,
+      "bundle_replay_events": 7,
+      "bundle_sha256": "1a2bcbab02cd247a37a9a82ba6bcfb20cb85ad3d19355e8a22f401afa3c69839",
+      "executor_absent_on_import": true
+    }
+  },
+  "stages": [
+    "unique owned fixture window observed",
+    "window-scoped screenshot captured and receipt journaled",
+    "single synthetic native submission reconciled to independent oracle",
+    "process identity-bound and host telemetry sampled",
+    "journal exported and both live and imported evidence replayed"
+  ],
+  "verdict": "pass",
+  "fixture_build_sha256": "11dbdc79e420d5d71a738776cb8d7ea7b353008e339799f41ff99baa28812401"
+}

@@ -34,3 +34,11 @@ venv/
 /run-*/
 *.trace
 *.xcresult
+
+# ---- Native Mac driver build output ----
+/runtime/**/.build/
+/runtime/**/.swiftpm/
+/runtime/**/node_modules/
+evals/macos-driver/private/
+evals/macos-driver/results/*
+!evals/macos-driver/results/.gitkeep

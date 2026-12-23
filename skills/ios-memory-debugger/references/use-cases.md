@@ -334,10 +334,10 @@ User question: “Tell me everything in memory and exactly how many bytes removi
 
 Requirements: first decompose the request into quantities and runtime domains. Exact exclusive retained bytes require a complete graph and root model for the relevant domain, reliable owning relationships and correct shared-descendant/dominator handling.
 
-Agent procedure: inventory what the artifact actually contains, return useful summaries and selected object queries, and state which exact/exhaustive claims are unavailable. Do not sum a referenceTree subtree and rename it retained size. Offer an explicitly labeled available quantity such as allocation bytes or scanner-reported leaked bytes. If complete-graph extraction is necessary, propose it as separately validated engineering work.
+Agent procedure: inventory what the artifact contains, return useful summaries and selected object queries, and state which exact/exhaustive claims are unavailable. Use `retained` for native scanner-computed dominated sizes, preserving original display units and approximation flags. Do not sum a referenceTree subtree or overlapping dominator-chain totals. Allocation bytes, scanner-leaked bytes, dominated estimates, and reclaimed footprint are different quantities. Complete graph/root extraction remains separately validated engineering work.
 
 Achievable answer: a broad, bounded memory inventory and a precise capability-gap explanation. A useful answer can say “allocation size is known; exact reclaimable bytes are not established” without discarding the known facts.
 
 Limit: unrecorded history, protected processes, omitted metadata, unknown runtime domains and application intent cannot be solved by a larger prompt. “Everything” is not a valid completeness promise for this skill.
 
-Example agent prompt: “Answer as much as the evidence supports. Explicitly separate known allocation sizes from unavailable exact retained size and list the next capability needed.”
+Example agent prompt: “Separate known allocation sizes, approximate scanner-dominated sizes, and unestablished exact reclaimed memory; list the next evidence needed.”

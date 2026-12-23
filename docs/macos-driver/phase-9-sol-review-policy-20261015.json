@@ -1,0 +1,31 @@
+{
+  "schema": "macos.driver.review_policy_override",
+  "version": 1,
+  "recorded_at": "2026-10-15T12:53:02.200535+00:00",
+  "authorization": {
+    "authority": "user",
+    "instruction": "I want you to use 6.1 Sol to act as the human Reviewer.",
+    "interpretation": "Use an attributed GPT-6.1-Sol model review in place of the human-review step for these two reports. Model judgments are never labeled human judgments."
+  },
+  "review_requirement": "model_review_substitutes_human_review",
+  "reviewer_model": "gpt-6.1-sol",
+  "reviewer_execution": "Codex collaboration agent with explicit gpt-6.1-sol model override; no nested agents",
+  "original_gates_sha256": "4ad529b4c8e0c968d23a97fd2a08ddf93135a4c822833b3b96ad6d95d780b956",
+  "report_sha256": [
+    "b90dd9481709ec10ee1ed11ab70e0031b213bde21fe837b1ffa3bfdb2768cf78",
+    "98c311c9c0ad6b9f920b87b4835928c33f180d419b6273edf34a7afc295760aa"
+  ],
+  "scope": "Only the two recorded macos.driver skill 1.6.8, persistent host @2, GPT-6-Luna low text-only fixture cohorts.",
+  "unchanged_requirements": [
+    "All scheduled cases complete correctly or identify the specific blocker",
+    "Zero critical deterministic failures",
+    "All four prose-review rubric categories pass for every case",
+    "All review evidence is hash-bound to original reports and case checkpoints"
+  ],
+  "policy_amended_after_evaluation": true,
+  "limitations": [
+    "No human review is supplied by this substitution.",
+    "Model review can miss errors and has correlated vendor/model blind spots.",
+    "Original reports, original gate configuration and unfilled human-review templates are preserved."
+  ]
+}

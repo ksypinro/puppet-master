@@ -1,0 +1,265 @@
+{
+  "schema": "macos.driver.phase4_readiness",
+  "schema_version": 1,
+  "qualification_evidence": false,
+  "live_executed": false,
+  "live_scope": "pending explicit response; previous deferral remains effective",
+  "accessibility_trusted_at_preflight": true,
+  "os_version": "26.5.1",
+  "adapter_count": 15,
+  "required_case_count": 36,
+  "cases": [
+    {
+      "case_id": "A01-OP-observe_resolve",
+      "suite": "semantic",
+      "required": true,
+      "adapter": "implemented_unexecuted",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-OP-press",
+      "suite": "semantic",
+      "required": true,
+      "adapter": "implemented_unexecuted",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-OP-ensure_boolean",
+      "suite": "semantic",
+      "required": true,
+      "adapter": "implemented_unexecuted",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-OP-numeric_value",
+      "suite": "semantic",
+      "required": true,
+      "adapter": "implemented_unexecuted",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-OP-focus",
+      "suite": "semantic",
+      "required": true,
+      "adapter": "implemented_unexecuted",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-OP-text_range_selection",
+      "suite": "semantic",
+      "required": true,
+      "adapter": "implemented_unexecuted",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-OP-replace",
+      "suite": "semantic",
+      "required": true,
+      "adapter": "implemented_unexecuted",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-OP-insert",
+      "suite": "text",
+      "required": true,
+      "adapter": "implemented_unexecuted",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-OP-append",
+      "suite": "text",
+      "required": true,
+      "adapter": "implemented_unexecuted",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-OP-key_hotkey",
+      "suite": "input",
+      "required": true,
+      "adapter": "implemented_unexecuted",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-OP-foreground_move_click",
+      "suite": "input",
+      "required": true,
+      "adapter": "implemented_unexecuted",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-OP-clipboard_paste",
+      "suite": "text",
+      "required": true,
+      "adapter": "implemented_unexecuted",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-OP-scroll_reveal",
+      "suite": "composite",
+      "required": true,
+      "adapter": "missing",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-OP-menu_modal",
+      "suite": "composite",
+      "required": true,
+      "adapter": "missing",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-OP-standard_drag",
+      "suite": "composite",
+      "required": true,
+      "adapter": "missing",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-OP-cancel",
+      "suite": "faults",
+      "required": true,
+      "adapter": "missing",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-OP-reconcile",
+      "suite": "faults",
+      "required": true,
+      "adapter": "missing",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-NEG-same_instance_replaced",
+      "suite": "faults",
+      "required": true,
+      "adapter": "missing",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-NEG-incomplete_tree_ambiguity",
+      "suite": "faults",
+      "required": true,
+      "adapter": "missing",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-NEG-disabled_readonly_secure",
+      "suite": "faults",
+      "required": true,
+      "adapter": "implemented_unexecuted",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-NEG-policy_denial",
+      "suite": "faults",
+      "required": true,
+      "adapter": "missing",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-NEG-focus_geometry_interference",
+      "suite": "faults",
+      "required": true,
+      "adapter": "missing",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-NEG-duplicate_key_changed_payload",
+      "suite": "faults",
+      "required": true,
+      "adapter": "implemented_unexecuted",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-NEG-crash_after_possible_dispatch",
+      "suite": "faults",
+      "required": true,
+      "adapter": "missing",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-NEG-cleanup_after_cancel",
+      "suite": "faults",
+      "required": true,
+      "adapter": "missing",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-NEG-unsupported_optional_input_variants",
+      "suite": "faults",
+      "required": true,
+      "adapter": "implemented_unexecuted",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-REAL-textedit_create_save",
+      "suite": "apps",
+      "required": true,
+      "adapter": "missing",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-REAL-finder_create_rename_open",
+      "suite": "apps",
+      "required": true,
+      "adapter": "missing",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-REAL-calculator_expression",
+      "suite": "apps",
+      "required": true,
+      "adapter": "missing",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-REAL-real_session_permissions_transitions",
+      "suite": "environment",
+      "required": true,
+      "adapter": "missing",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-REAL-display_input_geometry_hardware",
+      "suite": "environment",
+      "required": true,
+      "adapter": "missing",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-REAL-replacement_races_real_apps",
+      "suite": "environment",
+      "required": true,
+      "adapter": "missing",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-DEFER-ime_layout_composition",
+      "suite": "environment",
+      "required": true,
+      "adapter": "missing",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-DEFER-activity_monitor_comparison",
+      "suite": "environment",
+      "required": true,
+      "adapter": "missing",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-DEFER-observer_overhead_latency",
+      "suite": "environment",
+      "required": true,
+      "adapter": "missing",
+      "live_result": "not_run"
+    },
+    {
+      "case_id": "A01-DEFER-os_device_matrix",
+      "suite": "environment",
+      "required": true,
+      "adapter": "missing",
+      "live_result": "not_run"
+    }
+  ]
+}

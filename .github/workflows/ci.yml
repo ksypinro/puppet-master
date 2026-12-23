@@ -101,6 +101,9 @@ jobs:
         # cleanly and report honestly rather than crashing.
         run: python3 tools/doctor.py || true
 
+      - name: Build and test native macOS driver
+        run: swift test --package-path runtime/macos-driver
+
       - name: Dry run
         run: ./install.sh --list
 

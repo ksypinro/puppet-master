@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openai.com/schemas/macos-driver/phase4-scope.schema.json",
+  "title": "macOS Driver Phase 4 live qualification scope",
+  "type": "object",
+  "required": [
+    "schema",
+    "authorization_id",
+    "allowed_suites",
+    "expires_at"
+  ],
+  "properties": {
+    "schema": {
+      "const": "macos.driver.phase4_scope"
+    },
+    "authorization_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "allowed_suites": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "semantic",
+          "input",
+          "text",
+          "composite",
+          "faults",
+          "apps",
+          "environment",
+          "regression"
+        ]
+      }
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reopened_deferred_case_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      }
+    },
+    "input_source_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      }
+    }
+  },
+  "additionalProperties": false
+}

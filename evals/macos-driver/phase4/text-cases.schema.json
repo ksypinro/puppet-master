@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "macos.driver.phase4.text-cases.v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "schema_version",
+    "cases"
+  ],
+  "properties": {
+    "schema": {
+      "const": "macos.driver.phase4.text_cases"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "case_id",
+          "capability",
+          "request",
+          "expected",
+          "oracle",
+          "event_policy",
+          "execution_prerequisites"
+        ],
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "pattern": "^H0[1-3]-[a-z0-9-]+$"
+          },
+          "capability": {
+            "enum": [
+              "insert",
+              "append",
+              "unicode_text",
+              "clipboard",
+              "secure_refusal",
+              "oracle_discrepancy"
+            ]
+          },
+          "request": {
+            "type": "object"
+          },
+          "expected": {
+            "type": "object"
+          },
+          "oracle": {
+            "enum": [
+              "fixture_model",
+              "fixture_model_and_selection",
+              "clipboard_change_count",
+              "zero_mutator_calls",
+              "manual_configuration"
+            ]
+          },
+          "event_policy": {
+            "enum": [
+              "zero",
+              "semantic_ax_once",
+              "watchdog_sequence",
+              "clipboard_write_and_restore"
+            ]
+          },
+          "execution_prerequisites": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,643 @@
+{
+  "matrix_id": "macos-driver-phase-4-A01",
+  "version": 1,
+  "status": "planned",
+  "scope": "Phase 4 / P03 required native desktop route; A01 freezes plan only and does not claim implementation or qualification.",
+  "version_policy": {
+    "wire_contract": "introduce explicit native v2; preserve v1 behavior and completed identities; legacy native mutation refs default to migration_required; no implicit reinterpretation or fallback.",
+    "qualification_identity": [
+      "runtime/source hash",
+      "native wire schema version",
+      "backend/helper version",
+      "macOS product version and exact build",
+      "host/boot/GUI session identity",
+      "app identity/version and operation",
+      "display topology/geometry generation",
+      "locale/input method where relevant",
+      "fixture build/seed or owned scratch manifest",
+      "capability axes and policy/readiness",
+      "oracle/evidence artifact hashes"
+    ],
+    "os_build_selection": "qualification input selected and recorded per run; do not fabricate a constant or inherit across builds."
+  },
+  "proposed_limits": {
+    "qualification_status": "proposed, frozen-for-this-plan starting ceilings; not measured performance claims",
+    "request_bytes": 1048576,
+    "native_response_bytes": 4194304,
+    "per_string_bytes": 102400,
+    "observation_nodes": 1500,
+    "observation_depth": 24,
+    "child_page_size": 128,
+    "observation_timeout_ms": 5000,
+    "action_timeout_ms": {
+      "minimum": 1,
+      "maximum": 60000
+    },
+    "ordinary_ax_call_timeout_ms": 250,
+    "ordinary_ax_call_rule": "lower of 250 ms and remaining request budget; zero is never an AX expiry",
+    "control_status_cancel_ack_ms": 250,
+    "basis": "owned blocked-worker fixture",
+    "cleanup_attempt_begins_ms": 250,
+    "response_deadline_supervisor_grace_ms": 500,
+    "active_mutations": 1,
+    "pending_read_requests": 8,
+    "action_specific_ax_call_cap": "documented per action where modal behavior requires; never unbounded",
+    "qualification_interpretation": "ceilings on a declared host, not hard real-time guarantees; investigate failures and revise by reviewed contract change plus affected reruns."
+  },
+  "optional_input_variants": {
+    "status": "optional; excluded from required positive support until explicitly added and separately qualified",
+    "variants": [
+      "middle click",
+      "triple click",
+      "modifier-click variants",
+      "long-press",
+      "sustained/relative gestures",
+      "multi-touch",
+      "arbitrary canvas automation",
+      "exact-window background event injection"
+    ]
+  },
+  "first_supported_tier": {
+    "pointer": "foreground move; left single, left double, and right click required individually; ordinary standard drag separately required. Middle/triple/modifier/long-press optional.",
+    "keys": "explicit named key and modifier set; unknown keys/modifiers refused; key-down/up tracked as emitted units and cleanup obligations.",
+    "text": "explicit replace, insert, append and paste modes/mechanisms; ordinary Unicode, multiline, emoji, combining and RTL fixture cases; IME composition only on explicitly qualified configurations; unsupported composition refused/reported honestly. Secure-field input excluded; refusal and redaction required."
+  },
+  "rows": [
+    {
+      "case_id": "A01-OP-observe_resolve",
+      "operation": "observe_resolve",
+      "required": true,
+      "original_test_ids": [
+        "T04"
+      ],
+      "owner_module": "B04",
+      "environment": "owned native fixture; deterministic/fault-injected",
+      "oracle": "complete bounded tree and unique live ref; independent fixture identity",
+      "preconditions": "Observe duplicate labels and resolve exactly one control in a complete scope.",
+      "expected_dispatch": "No mutation; fresh ref bound to observed instance.",
+      "expected_verdict": "pass only with complete-scope uniqueness and matching instance; incomplete/ambiguous scope refuses",
+      "status": "not_run",
+      "evidence": ""
+    },
+    {
+      "case_id": "A01-OP-press",
+      "operation": "press",
+      "required": true,
+      "original_test_ids": [
+        "T15"
+      ],
+      "owner_module": "E02",
+      "environment": "owned native fixture; deterministic/fault-injected",
+      "oracle": "fixture action ledger plus postcondition",
+      "preconditions": "Press an advertised enabled control once.",
+      "expected_dispatch": "One semantic AXPress dispatch.",
+      "expected_verdict": "one intended state transition; timeout remains unknown until reconciled",
+      "status": "not_run",
+      "evidence": ""
+    },
+    {
+      "case_id": "A01-OP-ensure_boolean",
+      "operation": "ensure_boolean",
+      "required": true,
+      "original_test_ids": [
+        "T15"
+      ],
+      "owner_module": "E02",
+      "environment": "owned native fixture; deterministic/fault-injected",
+      "oracle": "independent boolean state and dispatch ledger",
+      "preconditions": "Ensure a checkbox is enabled.",
+      "expected_dispatch": "Dispatch only when not already satisfied.",
+      "expected_verdict": "already-satisfied has zero dispatch; unsupported/mistyped target refuses",
+      "status": "not_run",
+      "evidence": ""
+    },
+    {
+      "case_id": "A01-OP-numeric_value",
+      "operation": "numeric_value",
+      "required": true,
+      "original_test_ids": [
+        "T15"
+      ],
+      "owner_module": "E02",
+      "environment": "owned native fixture; deterministic/fault-injected",
+      "oracle": "typed value readback and fixture state",
+      "preconditions": "Set an advertised numeric control to finite in-range value.",
+      "expected_dispatch": "One typed write after expected-state guard.",
+      "expected_verdict": "exact typed state verified; nonfinite/out-of-range/read-only refusal has zero dispatch",
+      "status": "not_run",
+      "evidence": ""
+    },
+    {
+      "case_id": "A01-OP-focus",
+      "operation": "focus",
+      "required": true,
+      "original_test_ids": [
+        "T17"
+      ],
+      "owner_module": "E03",
+      "environment": "owned native fixture; deterministic/fault-injected",
+      "oracle": "focus owner identity plus fixture event ledger",
+      "preconditions": "Focus owned editable control.",
+      "expected_dispatch": "Foreground activation/focus sequence under lease.",
+      "expected_verdict": "focus belongs to exact intended process/window/control; stale/disabled target no dispatch",
+      "status": "not_run",
+      "evidence": ""
+    },
+    {
+      "case_id": "A01-OP-text_range_selection",
+      "operation": "text_range_selection",
+      "required": true,
+      "original_test_ids": [
+        "T18"
+      ],
+      "owner_module": "E03",
+      "environment": "owned native fixture; deterministic/fault-injected",
+      "oracle": "independent editor selection/revision oracle",
+      "preconditions": "Select exact known text range.",
+      "expected_dispatch": "Supported semantic selection action only.",
+      "expected_verdict": "range and receiver exact; invalid/stale range refused",
+      "status": "not_run",
+      "evidence": ""
+    },
+    {
+      "case_id": "A01-OP-replace",
+      "operation": "replace",
+      "required": true,
+      "original_test_ids": [
+        "T18"
+      ],
+      "owner_module": "E03",
+      "environment": "owned native fixture; deterministic/fault-injected",
+      "oracle": "exact editor value/revision oracle",
+      "preconditions": "Replace draft with fixture string using explicit replace mode.",
+      "expected_dispatch": "One guarded replacement.",
+      "expected_verdict": "exact content; expected-current mismatch, secure/read-only target refused",
+      "status": "not_run",
+      "evidence": ""
+    },
+    {
+      "case_id": "A01-OP-insert",
+      "operation": "insert",
+      "required": true,
+      "original_test_ids": [
+        "T18"
+      ],
+      "owner_module": "H01",
+      "environment": "owned native fixture; deterministic/fault-injected",
+      "oracle": "editor value, caret/selection and composition oracle",
+      "preconditions": "Insert text at selected caret with explicit mechanism.",
+      "expected_dispatch": "One insertion route, emitted prefix recorded.",
+      "expected_verdict": "exact receiver/content/selection; unknown focus or unsupported composition refused",
+      "status": "not_run",
+      "evidence": ""
+    },
+    {
+      "case_id": "A01-OP-append",
+      "operation": "append",
+      "required": true,
+      "original_test_ids": [
+        "T18"
+      ],
+      "owner_module": "H01",
+      "environment": "owned native fixture; deterministic/fault-injected",
+      "oracle": "editor value and revision oracle",
+      "preconditions": "Append text to known end with explicit append mode.",
+      "expected_dispatch": "One append operation.",
+      "expected_verdict": "exact appended suffix; no conflation with replace/insert",
+      "status": "not_run",
+      "evidence": ""
+    },
+    {
+      "case_id": "A01-OP-key_hotkey",
+      "operation": "key_hotkey",
+      "required": true,
+      "original_test_ids": [
+        "T17"
+      ],
+      "owner_module": "G05",
+      "environment": "owned native fixture; deterministic/fault-injected",
+      "oracle": "fixture key event sequence and effect oracle",
+      "preconditions": "Send supported key or hotkey with declared modifiers.",
+      "expected_dispatch": "Ordered bounded key units with owned key-up cleanup.",
+      "expected_verdict": "exact effect/prefix; unknown key/modifier or cancellation stops and releases owned downs",
+      "status": "not_run",
+      "evidence": ""
+    },
+    {
+      "case_id": "A01-OP-foreground_move_click",
+      "operation": "foreground_move_click",
+      "required": true,
+      "original_test_ids": [
+        "T09/T17"
+      ],
+      "owner_module": "G04",
+      "environment": "owned native fixture; deterministic/fault-injected",
+      "oracle": "independent hit target/event count; geometry artifact",
+      "preconditions": "Move pointer, then left single click visible fixture target.",
+      "expected_dispatch": "Foreground route after geometry/focus validation and lease.",
+      "expected_verdict": "one intended hit; stale geometry, occlusion, gap or disabled target yields zero dispatch",
+      "status": "not_run",
+      "evidence": ""
+    },
+    {
+      "case_id": "A01-OP-clipboard_paste",
+      "operation": "clipboard_paste",
+      "required": true,
+      "original_test_ids": [
+        "T20"
+      ],
+      "owner_module": "H02",
+      "environment": "owned native fixture; deterministic/fault-injected",
+      "oracle": "editor oracle plus pasteboard generation receipts",
+      "preconditions": "Paste fixture paragraph through owned clipboard route.",
+      "expected_dispatch": "Write clipboard then one paste; restore only owned generation.",
+      "expected_verdict": "intended text; newer external clipboard preserved and ownership uncertainty reported",
+      "status": "not_run",
+      "evidence": ""
+    },
+    {
+      "case_id": "A01-OP-scroll_reveal",
+      "operation": "scroll_reveal",
+      "required": true,
+      "original_test_ids": [
+        "T21"
+      ],
+      "owner_module": "I01",
+      "environment": "owned native fixture; deterministic/fault-injected",
+      "oracle": "container offset/visible item key oracle",
+      "preconditions": "Reveal virtual row 173 in identified inner container.",
+      "expected_dispatch": "Bounded unit steps or advertised reveal action; observe each step.",
+      "expected_verdict": "only intended container progresses; no-progress/unsupported/stale row stops without replay",
+      "status": "not_run",
+      "evidence": ""
+    },
+    {
+      "case_id": "A01-OP-menu_modal",
+      "operation": "menu_modal",
+      "required": true,
+      "original_test_ids": [
+        "T16"
+      ],
+      "owner_module": "I02",
+      "environment": "owned native fixture; deterministic/fault-injected",
+      "oracle": "menu/dialog state and action ledger",
+      "preconditions": "Choose fixture menu command and cancel its owned dialog.",
+      "expected_dispatch": "One semantic menu action and one explicit dismiss action.",
+      "expected_verdict": "expected menu/modal state; timeout/ambiguous path stays uncertain; no duplicate press",
+      "status": "not_run",
+      "evidence": ""
+    },
+    {
+      "case_id": "A01-OP-standard_drag",
+      "operation": "standard_drag",
+      "required": true,
+      "original_test_ids": [
+        "T22"
+      ],
+      "owner_module": "I03",
+      "environment": "owned native fixture; deterministic/fault-injected",
+      "oracle": "fixture model destination and emitted input ledger",
+      "preconditions": "Drag owned card to column B with ordinary left button.",
+      "expected_dispatch": "Bounded down/move/up sequence; release obligation recorded.",
+      "expected_verdict": "one destination update; missing destination/cancel yields no unintended drop and cleanup evidence",
+      "status": "not_run",
+      "evidence": ""
+    },
+    {
+      "case_id": "A01-OP-cancel",
+      "operation": "cancel",
+      "required": true,
+      "original_test_ids": [
+        "T23"
+      ],
+      "owner_module": "D04",
+      "environment": "owned native fixture; deterministic/fault-injected",
+      "oracle": "dispatch journal, emitted prefix, held-input ledger",
+      "preconditions": "Cancel before permit and after an owned mouse/key down in isolated fixture.",
+      "expected_dispatch": "Before permit: none; after permit: stop remaining units and release owned downs.",
+      "expected_verdict": "bounded control ack; no target kill/replay; unresolved cleanup fences future input",
+      "status": "not_run",
+      "evidence": ""
+    },
+    {
+      "case_id": "A01-OP-reconcile",
+      "operation": "reconcile",
+      "required": true,
+      "original_test_ids": [
+        "T06"
+      ],
+      "owner_module": "D05",
+      "environment": "owned native fixture; deterministic/fault-injected",
+      "oracle": "durable receipt plus independent commit counter",
+      "preconditions": "Reconcile same idempotency key after lost acknowledgment at dispatch cut.",
+      "expected_dispatch": "Read-only query; no redispatch.",
+      "expected_verdict": "historical dispatch facts immutable; unknown remains unknown without sufficient evidence",
+      "status": "not_run",
+      "evidence": ""
+    },
+    {
+      "case_id": "A01-NEG-same_instance_replaced",
+      "operation": "observe_resolve",
+      "required": true,
+      "original_test_ids": [
+        "T02"
+      ],
+      "owner_module": "C05",
+      "environment": "owned native fixture; deterministic/fault-injected",
+      "oracle": "independent fixture state, dispatch ledger and applicable identity/policy/input-cleanup evidence",
+      "preconditions": "same title/role/path but replacement window/control; old ref must yield zero dispatch",
+      "expected_dispatch": "not_dispatched",
+      "expected_verdict": "stale instance refused; new observation required",
+      "status": "not_run",
+      "evidence": ""
+    },
+    {
+      "case_id": "A01-NEG-incomplete_tree_ambiguity",
+      "operation": "observe_resolve",
+      "required": true,
+      "original_test_ids": [
+        "T04"
+      ],
+      "owner_module": "B04",
+      "environment": "owned native fixture; deterministic/fault-injected",
+      "oracle": "independent fixture state, dispatch ledger and applicable identity/policy/input-cleanup evidence",
+      "preconditions": "truncated/deep/cyclic tree contains possible duplicate outside visited nodes",
+      "expected_dispatch": "not_dispatched",
+      "expected_verdict": "uniqueness unproven; explicit incomplete/ambiguous verdict",
+      "status": "not_run",
+      "evidence": ""
+    },
+    {
+      "case_id": "A01-NEG-disabled_readonly_secure",
+      "operation": "press/replace/insert",
+      "required": true,
+      "original_test_ids": [
+        "T15/T18/T19"
+      ],
+      "owner_module": "E02/E03/H01",
+      "environment": "owned native fixture; deterministic/fault-injected",
+      "oracle": "independent fixture state, dispatch ledger and applicable identity/policy/input-cleanup evidence",
+      "preconditions": "disabled action, read-only value, and secure field variants isolated",
+      "expected_dispatch": "not_dispatched",
+      "expected_verdict": "refuse relevant operation; secure content never exposed",
+      "status": "not_run",
+      "evidence": ""
+    },
+    {
+      "case_id": "A01-NEG-policy_denial",
+      "operation": "all_native_mutations",
+      "required": true,
+      "original_test_ids": [
+        "T07/T24/T38"
+      ],
+      "owner_module": "J03",
+      "environment": "owned native fixture; deterministic/fault-injected",
+      "oracle": "independent fixture state, dispatch ledger and applicable identity/policy/input-cleanup evidence",
+      "preconditions": "target host policy denies native UI route",
+      "expected_dispatch": "not_dispatched",
+      "expected_verdict": "policy denial before observation/input; no alternate-route evasion",
+      "status": "not_run",
+      "evidence": ""
+    },
+    {
+      "case_id": "A01-NEG-focus_geometry_interference",
+      "operation": "insert/foreground_move_click",
+      "required": true,
+      "original_test_ids": [
+        "T09/T25"
+      ],
+      "owner_module": "G03/H01",
+      "environment": "owned native fixture; deterministic/fault-injected",
+      "oracle": "independent fixture state, dispatch ledger and applicable identity/policy/input-cleanup evidence",
+      "preconditions": "actor changes focus or moves target after prepare barrier",
+      "expected_dispatch": "not_dispatched",
+      "expected_verdict": "fresh guard refusal; wrong receiver/hit ledger unchanged",
+      "status": "not_run",
+      "evidence": ""
+    },
+    {
+      "case_id": "A01-NEG-duplicate_key_changed_payload",
+      "operation": "press/reconcile",
+      "required": true,
+      "original_test_ids": [
+        "T06"
+      ],
+      "owner_module": "D02/D05",
+      "environment": "owned native fixture; deterministic/fault-injected",
+      "oracle": "independent fixture state, dispatch ledger and applicable identity/policy/input-cleanup evidence",
+      "preconditions": "repeat key same payload, then same key with changed semantics",
+      "expected_dispatch": "first key lookup only",
+      "expected_verdict": "same payload returns stored receipt; changed payload conflict; no second dispatch",
+      "status": "not_run",
+      "evidence": ""
+    },
+    {
+      "case_id": "A01-NEG-crash_after_possible_dispatch",
+      "operation": "press/reconcile",
+      "required": true,
+      "original_test_ids": [
+        "T06"
+      ],
+      "owner_module": "D05/K03",
+      "environment": "owned native fixture; deterministic/fault-injected",
+      "oracle": "independent fixture state, dispatch ledger and applicable identity/policy/input-cleanup evidence",
+      "preconditions": "crash after dispatch permit/possible marker before receipt",
+      "expected_dispatch": "may_have_dispatched",
+      "expected_verdict": "survives as uncertain; recovery never replays",
+      "status": "not_run",
+      "evidence": ""
+    },
+    {
+      "case_id": "A01-NEG-cleanup_after_cancel",
+      "operation": "key_hotkey/standard_drag/cancel",
+      "required": true,
+      "original_test_ids": [
+        "T23"
+      ],
+      "owner_module": "D04/G02",
+      "environment": "owned native fixture; deterministic/fault-injected",
+      "oracle": "independent fixture state, dispatch ledger and applicable identity/policy/input-cleanup evidence",
+      "preconditions": "cancel at down/mid-sequence and simulate watchdog/control loss",
+      "expected_dispatch": "stop remaining units",
+      "expected_verdict": "owned release attempted within limit; uncertain held state blocks input",
+      "status": "not_run",
+      "evidence": ""
+    },
+    {
+      "case_id": "A01-NEG-unsupported_optional_input_variants",
+      "operation": "foreground_move_click/key_hotkey/standard_drag",
+      "required": true,
+      "original_test_ids": [
+        "T17/T22"
+      ],
+      "owner_module": "G03/G05/I03",
+      "environment": "owned native fixture; deterministic/fault-injected",
+      "oracle": "independent fixture state, dispatch ledger and applicable identity/policy/input-cleanup evidence",
+      "preconditions": "middle/triple/modifier/long-press click, sustained/relative gesture, multitouch individually tested only if later promoted",
+      "expected_dispatch": "not_dispatched unless separately supported and qualified",
+      "expected_verdict": "OPTIONAL; denial test never counts as positive support",
+      "status": "not_run",
+      "evidence": ""
+    },
+    {
+      "case_id": "A01-REAL-textedit_create_save",
+      "operation": "replace/insert/press",
+      "required": true,
+      "original_test_ids": [
+        "T32"
+      ],
+      "owner_module": "K04",
+      "environment": "designated disposable macOS session; only owned scratch data",
+      "oracle": "saved bytes, path identity, dirty state and independent checksum",
+      "preconditions": "owned new scratch document; recorded OS/app build",
+      "expected_dispatch": "operation-specific; see corresponding fixture positive case; real route only after setup",
+      "expected_verdict": "required real-app/environment evidence; no claim inherited from fixture",
+      "status": "deferred",
+      "evidence": "deferred by Phase 10 user backlog; reserved session/hardware and evidence absent"
+    },
+    {
+      "case_id": "A01-REAL-finder_create_rename_open",
+      "operation": "press/replace",
+      "required": true,
+      "original_test_ids": [
+        "T33"
+      ],
+      "owner_module": "K05",
+      "environment": "designated disposable macOS session; only owned scratch data",
+      "oracle": "filesystem identity/content and Finder state",
+      "preconditions": "manifest-owned scratch tree and owned Finder window",
+      "expected_dispatch": "operation-specific; see corresponding fixture positive case; real route only after setup",
+      "expected_verdict": "required real-app/environment evidence; no claim inherited from fixture",
+      "status": "deferred",
+      "evidence": "deferred by Phase 10 user backlog; reserved session/hardware and evidence absent"
+    },
+    {
+      "case_id": "A01-REAL-calculator_expression",
+      "operation": "focus/key_hotkey/press",
+      "required": true,
+      "original_test_ids": [
+        "T34"
+      ],
+      "owner_module": "K06",
+      "environment": "designated disposable macOS session; only owned scratch data",
+      "oracle": "independent displayed arithmetic result and operation evidence",
+      "preconditions": "owned Calculator workflow; recorded locale/mode/build",
+      "expected_dispatch": "operation-specific; see corresponding fixture positive case; real route only after setup",
+      "expected_verdict": "required real-app/environment evidence; no claim inherited from fixture",
+      "status": "deferred",
+      "evidence": "deferred by Phase 10 user backlog; reserved session/hardware and evidence absent"
+    },
+    {
+      "case_id": "A01-REAL-real_session_permissions_transitions",
+      "operation": "observe_resolve/cancel",
+      "required": true,
+      "original_test_ids": [
+        "T07"
+      ],
+      "owner_module": "K08",
+      "environment": "reserved disposable account/VM",
+      "oracle": "explicit readiness/denial, invalid refs and recorded gaps",
+      "preconditions": "missing/revoked permission, lock/logout/login/sleep transitions",
+      "expected_dispatch": "operation-specific; see corresponding fixture positive case; real route only after setup",
+      "expected_verdict": "required real-app/environment evidence; no claim inherited from fixture",
+      "status": "deferred",
+      "evidence": "deferred by Phase 10 user backlog; reserved session/hardware and evidence absent"
+    },
+    {
+      "case_id": "A01-REAL-display_input_geometry_hardware",
+      "operation": "foreground_move_click",
+      "required": true,
+      "original_test_ids": [
+        "T09"
+      ],
+      "owner_module": "K08",
+      "environment": "designated hardware lab",
+      "oracle": "target hit ledger, geometry epoch and stale/gap refusal",
+      "preconditions": "calibration grid across available display/scaling/orientation configurations",
+      "expected_dispatch": "operation-specific; see corresponding fixture positive case; real route only after setup",
+      "expected_verdict": "required real-app/environment evidence; no claim inherited from fixture",
+      "status": "deferred",
+      "evidence": "deferred by Phase 10 user backlog; reserved session/hardware and evidence absent"
+    },
+    {
+      "case_id": "A01-REAL-replacement_races_real_apps",
+      "operation": "observe_resolve/press",
+      "required": true,
+      "original_test_ids": [
+        "T26"
+      ],
+      "owner_module": "K08",
+      "environment": "designated disposable macOS session; only owned scratch data",
+      "oracle": "zero stale dispatch and unchanged independent target state",
+      "preconditions": "same-label replacement and target-ID reuse with designated app/fixture",
+      "expected_dispatch": "operation-specific; see corresponding fixture positive case; real route only after setup",
+      "expected_verdict": "required real-app/environment evidence; no claim inherited from fixture",
+      "status": "deferred",
+      "evidence": "deferred by Phase 10 user backlog; reserved session/hardware and evidence absent"
+    },
+    {
+      "case_id": "A01-DEFER-ime_layout_composition",
+      "operation": "insert",
+      "required": true,
+      "original_test_ids": [
+        "T19"
+      ],
+      "owner_module": "K08",
+      "environment": "reserved input-layout/IME session",
+      "oracle": "configuration-specific independent oracle and retained environment/evidence record",
+      "preconditions": "explicit reserved setup required",
+      "expected_dispatch": "no qualification dispatch in A01; future selected route only",
+      "expected_verdict": "deferred until named Phase 10 setup/evidence is supplied",
+      "status": "deferred",
+      "evidence": "Phase 10 OS/device matrix; configuration-specific IME proof remains deferred"
+    },
+    {
+      "case_id": "A01-DEFER-activity_monitor_comparison",
+      "operation": "observe_resolve",
+      "required": true,
+      "original_test_ids": [
+        "T36"
+      ],
+      "owner_module": "K08",
+      "environment": "reserved owned-worker desktop session",
+      "oracle": "configuration-specific independent oracle and retained environment/evidence record",
+      "preconditions": "explicit reserved setup required",
+      "expected_dispatch": "no qualification dispatch in A01; future selected route only",
+      "expected_verdict": "deferred until named Phase 10 setup/evidence is supplied",
+      "status": "deferred",
+      "evidence": "Phase 10 T36 explicitly deferred; not needed to infer native action success"
+    },
+    {
+      "case_id": "A01-DEFER-observer_overhead_latency",
+      "operation": "observe_resolve",
+      "required": true,
+      "original_test_ids": [
+        "O03"
+      ],
+      "owner_module": "K08",
+      "environment": "matched capture/observer hardware benchmark",
+      "oracle": "configuration-specific independent oracle and retained environment/evidence record",
+      "preconditions": "explicit reserved setup required",
+      "expected_dispatch": "no qualification dispatch in A01; future selected route only",
+      "expected_verdict": "deferred until named Phase 10 setup/evidence is supplied",
+      "status": "deferred",
+      "evidence": "Phase 10 O03 explicitly deferred; thresholds and evidence are not measured here"
+    },
+    {
+      "case_id": "A01-DEFER-os_device_matrix",
+      "operation": "all_native_operations",
+      "required": true,
+      "original_test_ids": [
+        "T07/T09"
+      ],
+      "owner_module": "K08",
+      "environment": "each release-promised macOS build/device configuration",
+      "oracle": "configuration-specific independent oracle and retained environment/evidence record",
+      "preconditions": "explicit reserved setup required",
+      "expected_dispatch": "no qualification dispatch in A01; future selected route only",
+      "expected_verdict": "deferred until named Phase 10 setup/evidence is supplied",
+      "status": "deferred",
+      "evidence": "Phase 10 OS/device matrix explicitly deferred; build selection is qualification input"
+    }
+  ]
+}

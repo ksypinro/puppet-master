@@ -24,7 +24,7 @@ A rule sits in context *before* the skill choice is made, so it can.
 
 | File | Covers |
 |---|---|
-| `00-ios-toolkit.md` | The routing table: symptom → skill, for all seven |
+| `00-ios-toolkit.md` | The routing table: symptom → skill |
 | `10-view-hierarchy.md` | `ios-view-hierarchy-debugger` |
 | `11-simulator-driver.md` | `ios-simulator-driver` |
 | `12-lldb-code-state.md` | `lldb-code-state-debugger` |
@@ -32,6 +32,7 @@ A rule sits in context *before* the skill choice is made, so it can.
 | `14-test-engineer.md` | `ios-test-engineer` |
 | `15-memory-debugger.md` | `ios-memory-debugger` |
 | `16-build-engineer.md` | `ios-build-engineer` |
+| `17-macos-driver.md` | `macos-driver` |
 
 Each per-skill rule carries the same two things: when to load that skill, and
 the specific way the obvious shortcut lies. They are deliberately short — this

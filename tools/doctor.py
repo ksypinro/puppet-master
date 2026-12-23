@@ -67,6 +67,10 @@ SKILL_REQUIREMENTS = {
         ["leaks", "heap", "vmmap", "malloc_history"],
         "python3 skills/ios-memory-debugger/scripts/test_selftest.py",
     ),
+    "macos-driver": (
+        ["swift"],
+        "python3 skills/macos-driver/scripts/macos_driver.py doctor",
+    ),
 }
 
 
@@ -164,6 +168,10 @@ def evaluate_skills(xcode: dict, drivers: dict) -> dict:
             continue
 
         blockers = [b for b in binaries if not have(b)]
+        if name == "macos-driver":
+            executable = REPO_ROOT / "runtime/macos-driver/.build/release/macos-driver"
+            if not executable.is_file():
+                blockers.append("native runtime not built; run swift build --package-path runtime/macos-driver -c release")
         if name == "ios-instruments-profiler" and not xcode["is_full_xcode"]:
             blockers.append("full Xcode (xctrace is not in the Command Line Tools)")
 

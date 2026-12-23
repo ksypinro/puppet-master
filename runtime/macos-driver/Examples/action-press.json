@@ -1,0 +1,20 @@
+{
+  "schema": "macos.driver.action_request",
+  "schema_version": 1,
+  "request_id": "fixture-apply-001",
+  "idempotency_key": "fixture-run-001-action-001",
+  "target": {
+    "pid": 4512,
+    "bundle_id": "com.example.DriverFixture",
+    "process_start_time_ns": "1790467200000000000",
+    "window_title": "MacOS Driver Fixture",
+    "snapshot_id": "snapshot-id-from-observation",
+    "ref": "snapshot-id-from-observation:0/1/2",
+    "expected_role": "AXButton",
+    "expected_title": "Apply",
+    "expected_identifier": "fixture.apply"
+  },
+  "action": { "kind": "press" },
+  "timeout_ms": 5000,
+  "allow_foreground": true
+}

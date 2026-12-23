@@ -2,7 +2,7 @@
 
 ## Read this before commands
 
-These are real Apple command recipes, not new commands provided by this skill. Resolve placeholders from current evidence and inspect installed help before a version-sensitive operation. Use argument arrays in a controller, never interpolate an app label, address or path into an arbitrary shell program. Validate addresses as hexadecimal values selected from the current artifact. Exact class matches require regex escaping, since `heap -addresses` accepts patterns.
+These recipes combine native Apple commands with the bundled Python helpers. Resolve placeholders from current evidence and inspect installed help before a version-sensitive operation. Use argument arrays, never interpolate app labels, addresses or paths into arbitrary shell code. Select addresses from the current artifact. Exact class matches require regex escaping, since `heap -addresses` accepts patterns; the inventory's `objectPattern` provides an escaped full-name pattern.
 
 For every operation keep stdout and stderr in separate owned files, exit status, start/end times and the complete argument array. Drain both streams concurrently; a service must enforce time, output and disk limits without deadlocking. A diagnostic exit code and a finding are separate facts. Stop only tool children owned by the operation, not the target app or every process with the tool's name.
 
@@ -28,12 +28,16 @@ Obtain the app container with `xcrun simctl get_app_container <UDID> <BUNDLE_ID>
 
 Before capture ensure the output path is absent and its parent is writable, with a configured disk/pause budget. Coordinate with any debugger owner.
 
-Prefer the bundled script, which probes the target's logging mode and picks flags accordingly:
+Prefer the bundled script. `probe` inspects identity only, leaving capture/history capability unknown; it never creates a throwaway graph. Default capture makes one structural snapshot:
 
 ```sh
 python3 scripts/memory_capture.py probe   --pid <VERIFIED_HOST_PID>
 python3 scripts/memory_capture.py capture --pid <VERIFIED_HOST_PID> --out <NEW_RUN_DIR>
 ```
+
+For Simulator binding, pass both `--udid <UDID>` and `--bundle-id <BUNDLE_ID>`, or the saved `resolve`/`probe` result with `--target-json <PATH>`. The binding must match the observed PID, executable, and start time. No container match is unresolved, not permission to select another Simulator. Host start-time evidence has limited precision; retain stronger launch evidence from the driver when available. A raw PID alone does not prove which app/device the user intended.
+
+Capture saves successful and failed attempt manifests, raw streams, before/after/final identity, timestamps, and artifact hashes. Build UUIDs, source revision, debugger ownership, and semantic checkpoint evidence remain agent-supplied context. `--wait` is retained for compatibility but no longer causes hidden captures or retries. Coordinate the checkpoint before the one-shot attempt.
 
 By hand, the baseline capture is:
 
@@ -49,12 +53,12 @@ leaks --noContent --outputGraph=<NEW_ABSOLUTE_GRAPH> <VERIFIED_HOST_PID>
 | `lite` | `[fatal] … ran with MallocStackLogging lite mode` — exit 255, **no artifact** |
 | `full` | succeeds |
 
-The failure is fatal and writes nothing, so an unconditional `--fullStackHistory` loses the capture entirely on any app you did not deliberately relaunch. `lite` is rejected by name — see §B.
+Use `capture --history` only for an explicit full-history request with known launch configuration; an unsuccessful native command may write no graph. The helper preserves failure and never silently substitutes a structural graph. Default capture does not attempt full history. `lite` is rejected by name on the inspected toolchain — see §B.
 
 Two further behaviours worth knowing by hand:
 
 - `--outputGraph=<path>` **appends `.memgraph`** when the path lacks it, so the file written may not be the path you named. Check the real path, not the requested one.
-- A capture produces `MEMGRAPH` magic with `--fullStackHistory` and a bare `bplist00` binary plist without it. Both are valid graphs. A validator demanding the documented `MEMGRAPH` signature rejects every ordinary capture.
+- The inspected captures used `MEMGRAPH` and `bplist00` signatures. Both are accepted format hints, but neither alone proves that useful stacks or an event interval were recorded.
 
 `--noContent` minimizes descriptions but is not anonymization: `--debug=contents` on a `--noContent` capture still returns field names, offsets, bitfields, allocation stacks with symbols, library paths and process identity. Content-heavy reader modes need separate review even for a minimized graph.
 
@@ -74,7 +78,7 @@ SIMCTL_CHILD_MallocStackLogging=lite xcrun simctl launch <UDID> <BUNDLE_ID>
 SIMCTL_CHILD_MallocStackLogging=full xcrun simctl launch <UDID> <BUNDLE_ID>
 ```
 
-The inspected Xcode 27 SDK manual defines `1` as lite, so do not silently use old recipes expecting full history from `1`. Environment-variable presence does not prove useful stacks; test a known allocation from that launch, or run `memory_capture.py probe`, which reports the effective mode.
+The inspected Xcode 27 SDK manual defines `1` as lite, so do not silently use old recipes expecting full history from `1`. Environment-variable presence does not prove useful stacks; query a known allocation from the saved graph. `memory_capture.py probe` does not test logging capability.
 
 `MallocStackLoggingNoCompact` and full history can be expensive. A logging directory must exist and be writable inside the target's effective environment. Do not assume a controller's host path is valid in an app sandbox. Changing diagnostics/relaunch requires authority; it may destroy the irreproducible state being investigated. Record logging overhead and keep these runs separate from production footprint/timing benchmarks.
 
@@ -103,7 +107,7 @@ Require a recognized leak summary before reading a zero as a finding — and not
 | `leaks --debug=…` | **0** | 0 |
 | `heap`, `vmmap` | 0 | 0 |
 
-Inferring "exit 0 means clean" is correct for three modes and wrong for three others on identical evidence. `scripts/memgraph_query.py` routes every `leaks` call through a helper that reports operation and finding separately and answers `unknown` rather than guessing.
+An exit status alone never establishes parser coverage. Shared reader checks reject failures/timeouts/truncated output, and leak-finding queries require a recognized summary. Layout, paths, and dominators validate their own report grammar; successful execution does not mean zero leaks.
 
 If the summary is understood but node grammar is not, expose summary facts and mark node detail partial/unsupported. Without a qualified parser, inspect a bounded raw section, attach its line offsets and state the limits. Do not manufacture parser confidence.
 
@@ -165,7 +169,7 @@ python3 scripts/memgraph_query.py retained <GRAPH> [<ADDRESS>]
 python3 scripts/memgraph_query.py biggest  <GRAPH> [--include-vm]
 ```
 
-Each line of Apple's tree carries the allocation count and **total size for that node and every node it dominates**. Measured: 2.4 s over 355,948 nodes, and it works on a capture with no `MallocStackLogging`.
+Sized rows carry the count and scanner total for a node and its dominated descendants. Some VM rows lack sizes and remain unknown. Scaled display sizes are approximate and retain original text. Ranking preserves equal-sized descendants because rounding and excluded VM parents can hide useful owners. Chain totals overlap; do not sum them. Historical application timings do not qualify the current parser on another graph/toolchain.
 
 `leaks --virtual` sizes VM regions as virtual rather than dirty+compressed — on one graph that moved the total from 978 K to 72.3 M. That is a different accounting domain, not a better number; pass `--virtual` only when the question is address space.
 
@@ -175,7 +179,7 @@ The whole reference graph is also extractable in bulk, and far faster than a per
 python3 scripts/memgraph_query.py graph <GRAPH>
 ```
 
-Measured on a real app: 967,750 edges in 10.5 s, of which 42% are `__strong` and 6% `__weak`. The per-address alternative takes 3.7 hours for the same graph. The command reports its own coverage, because a node with no layout and a node with no pointers are indistinguishable — so the edge set is a lower bound and must not be used for dominator analysis. Use `retained` for that.
+The bulk parser preserves allocation edges and deduplicates repeated LAYOUT/CONTENTS observations. It reports omitted categories, unresolved targets, and bounded samples. The outgoing-node fraction is not graph completeness: a node without layout and a node without pointers remain indistinguishable. VM/thread/synthetic roots may be omitted. Do not compute dominators from this lower-bound edge set; use the native `retained` query.
 
 ## E Compare checkpoints or inspect recorded history
 
@@ -188,6 +192,8 @@ malloc_history <GRAPH> -highWaterMark -callTree
 leaks --autoreleasePools <GRAPH>
 ```
 
+The wrapper supports address-specific provenance with `memgraph_query.py history <GRAPH> <ADDRESS>`. Global `--mode` choices cannot be combined with that address. It distinguishes current-allocation records from full event history rather than inferring either from the file signature.
+
 Compare compatible same-process checkpoints for accumulation and supplement tool differences with class-count/byte deltas in both directions. Do not assert address-based survival without addressing reuse. Across independent launches use type/stack distributions and aligned phases, not pointer joins.
 
 History queries require relevant recorded events. A recorded heap-plus-VM high-water mark is not peak physical footprint and may include logging storage. For transient timeline questions route to `ios-instruments-profiler`, discover templates and verify exported data from the actual target. Do not issue an assumed universal `xctrace` schema.
@@ -198,7 +204,7 @@ Allocator-level questions are separate from object retention:
 python3 scripts/memgraph_query.py zones <GRAPH>
 ```
 
-`heap -z` reports capacity against live payload. A zone at 1% utilisation is fragmentation or churn, and no amount of reference-graph work explains it.
+`heap -z` reports capacity against live payload. Low utilization is a signal to investigate allocator reuse, reserves, and fragmentation alongside object retention; it does not prove the mechanism or resident-page cost. A failed/unrecognized zone report is not a healthy result.
 
 For footprint over time without Instruments:
 
@@ -207,6 +213,8 @@ python3 scripts/memory_capture.py watch --pid <PID> --interval 0.5 --duration 30
 ```
 
 `footprint --sample` yields a physical-footprint series with a running peak at sub-second resolution, no trace file and no build change. Allocation churn within an interval still belongs to `ios-instruments-profiler`.
+
+`watch` reports requested duration separately from command duration, incomplete recordings as inconclusive, and missing peaks as null. Nominal sample offsets are estimates when timestamps are unavailable. A process-lifetime peak is not necessarily this scenario's peak. Pass `--out <OWNED_DIR>` to retain raw evidence.
 
 Duplicate-string analysis uses `stringdups` only after checking its installed help and obtaining an appropriate content-bearing artifact. Do not recover or expose sensitive strings merely to count duplicates. Prefer local aggregate counts and lengths where possible.
 

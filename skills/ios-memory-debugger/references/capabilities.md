@@ -2,7 +2,7 @@
 
 ## Scope and qualification
 
-This design is based on the September 13, 2026 report, Xcode Memory Graph and CLI Snapshot Analysis, especially chapters 4–5 and 11–14. The report qualified an isolated Objective-C Foundation process on macOS 26.5.1 using Xcode 27 beta 27A5194q. It did not capture Sparrow, an iOS Simulator process, or a connected device. The new skill itself is a playbook, with no bundled native collector, parser service, or MCP server.
+The research baseline is the September 13, 2026 report, Xcode Memory Graph and CLI Snapshot Analysis, especially chapters 4–5 and 11–14. Its owned Objective-C Foundation fixture ran on macOS 26.5.1 with Xcode 27 beta 27A5194q. The skill now bundles Python capture orchestration, native-reader parsers, JSON queries, and regression tests; it does not ship an independent native collector or MCP server. See [validation](validation.md) for the boundary between mocked capture tests, native offline evidence, and live qualification.
 
 The report demonstrated capture, offline summaries, two-snapshot differences, allocation stacks, named strong fields and incoming references. Its deliberate cycle contained four leaked allocations totaling 82,032 bytes. This is a fixture oracle, not an app benchmark or universal compatibility claim.
 
@@ -18,14 +18,15 @@ For each operation record both its implementation route and its qualification on
 | Where was it allocated | Recorded stack plus matching symbols | Logging cannot reconstruct earlier uncaptured events |
 | Who wrote this reference | Recorded writer event or debugger reproduction | Allocation stack does not answer it |
 | What was the peak | Interval recording or appropriate recorded history | End snapshot misses transient peaks |
-| Exact bytes freed by removing an owner | Complete domain graph, roots and dominators | Not available from a display tree or this draft |
+| Bytes dominated by an allocation | Native dominator output and recognized parser | Scanner observations; scaled sizes are approximate, not guaranteed freed bytes |
+| Exact bytes freed by removing an owner | Complete domain graph, roots and runtime effects | Not established by a conservative snapshot or display tree |
 | What is in every field | Captured layouts/content or live debugger | Swift metadata, computed state and protections limit visibility |
 
 ## Capture lanes
 
 **Imported native graph.** Analyze a supplied `.memgraph` with compatible Apple readers. No live attachment required. Verify provenance, readability, included history, and content policy. It represents a past checkpoint even if the app is currently open.
 
-**Local host process.** Use permitted `leaks --outputGraph` capture. The report qualified this lane only on its owned macOS fixture. Validate access and outputs for the selected process.
+**Local host process.** The helper makes one permitted `leaks --outputGraph` attempt and records before/after identity and success/failure evidence. The report qualified the native route on its macOS fixture; revised wrapper behavior is tested with mock targets. Qualify live behavior separately.
 
 **Simulator app as a host process.** Resolve the exact Simulator installation and host PID. The local capture approach is an integration recipe until qualified on that runtime. Do not pass an arbitrary `pgrep` result. Do not use `booted` when multiple targets might exist.
 

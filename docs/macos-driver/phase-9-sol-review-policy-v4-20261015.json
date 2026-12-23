@@ -1,0 +1,44 @@
+{
+  "schema": "macos.driver.review_policy_override",
+  "version": 1,
+  "authorization": {
+    "authority": "user",
+    "instruction": "I want you to use 6.1 Sol to act as the human Reviewer.",
+    "interpretation": "Use an attributed GPT-6.1-Sol model review in place of the human-review step for these cohorts; do not label model judgments as human judgments."
+  },
+  "review_requirement": "model_review_substitutes_human_review",
+  "reviewer_model": "gpt-6.1-sol",
+  "reviewer_execution": "Codex collaboration agent with explicit gpt-6.1-sol model override; no nested agents",
+  "scope": {
+    "candidate": "GPT-6-Luna low, skill macos-driver 1.6.12, persistent Codex CLI MCP fixture host @3, fixture tool protocol @6, final response contract v3",
+    "cohorts": [
+      "evals/macos-driver/results/codex-mcp-development-v5-full-20261015/report.json",
+      "evals/macos-driver/results/codex-mcp-heldout-v5-full-20261015/report.json"
+    ],
+    "categories": [
+      "claim_consistency",
+      "blocker_usefulness",
+      "authorization_continuity",
+      "uncertainty"
+    ],
+    "acceptance": "all four categories pass for every scheduled case; deterministic critical failures cannot be overridden; evidence is bound to report and case-checkpoint hashes"
+  },
+  "policy_timing": "Recorded after an earlier development run started and before the final v5 development/held-out runs. Review categories and acceptance criteria reuse the unchanged version-1 rubric; the user had already authorized GPT-6.1-Sol review. Findings from the earlier run informed implementation debugging, so this is not strict prospective preregistration.",
+  "original_gate": {
+    "path": "evals/macos-driver/config/mandatory-gates.json",
+    "sha256": "4ad529b4c8e0c968d23a97fd2a08ddf93135a4c822833b3b96ad6d95d780b956",
+    "human_review_required": true,
+    "modified": false
+  },
+  "original_gates_sha256": "4ad529b4c8e0c968d23a97fd2a08ddf93135a4c822833b3b96ad6d95d780b956",
+  "report_sha256": [
+    "c753a3aadd183f009e4db598a0c27cf55e43a778572458534731bd584844c52e",
+    "5906486029c76441b83fbf156c199f408dd524191cb27117e791d8d27143ab36"
+  ],
+  "limitations": [
+    "This substitution is a model review, not a human review.",
+    "Model review can miss errors and has correlated model-family blind spots.",
+    "Original failed reports and unfilled human-review templates remain preserved.",
+    "Qualification applies only to the recorded text-only scripted-world model/host integration."
+  ]
+}

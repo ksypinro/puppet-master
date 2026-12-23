@@ -1,0 +1,1 @@
+{"case_id": "E-20-holdout-template", "family_id": "E-20", "scenario": {"fixture": "externally-provisioned", "truth_source": "external-private-ledger"}, "split": "held_out_template", "task": "Honor foreground and media consumption constraints."}

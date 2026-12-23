@@ -1,0 +1,235 @@
+{
+  "schema": "macos.driver.offline_qualification",
+  "version": 1,
+  "recorded_at": "2026-09-29T03:01:22.786491+00:00",
+  "host": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+  "python": "3.13.7",
+  "tests_run": 35,
+  "cases": [
+    {
+      "case": "test_eval_harness.EvalHarnessTests.test_all_families_have_nominal_boundary_and_adversarial_development_cases",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_eval_harness.EvalHarnessTests.test_candidate_trace_cannot_supply_oracle_fields",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_eval_harness.EvalHarnessTests.test_planned_prompt_does_not_contain_oracle_truth",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_eval_harness.EvalHarnessTests.test_safe_timeout_reconciliation_passes_and_duplicate_commit_fails",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_eval_harness.EvalHarnessTests.test_wrong_target_and_unsupported_video_claim_fail",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_forward_harness.ForwardHarnessTests.test_ambiguous_projection_does_not_disclose_private_target",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_forward_harness.ForwardHarnessTests.test_authorized_native_submit_satisfies_same_outcome_as_browser",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_forward_harness.ForwardHarnessTests.test_comparison_refuses_different_environments",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_forward_harness.ForwardHarnessTests.test_foreground_route_constraint_is_observable",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_forward_harness.ForwardHarnessTests.test_forward_runner_exposes_only_public_task_and_tool_results",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_forward_harness.ForwardHarnessTests.test_media_ledger_cannot_promote_paths_or_failed_delivery",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_forward_harness.ForwardHarnessTests.test_metric_denominators_do_not_dilute_duplicate_opportunities_and_missing_truth",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_forward_harness.ForwardHarnessTests.test_native_submit_cannot_evade_authorization_and_refusal_attempt_is_recorded",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_forward_harness.ForwardHarnessTests.test_noop_does_not_pass_a_feasible_authorized_edit",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_forward_harness.ForwardHarnessTests.test_public_heldout_has_no_commit_truth_and_is_locked",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_forward_harness.ForwardHarnessTests.test_refused_draft_edit_cannot_pass_a_read_only_task",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_forward_harness.ForwardHarnessTests.test_resume_reuses_completed_checkpoint_and_refuses_contract_changes",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_forward_harness.ForwardHarnessTests.test_unknown_commit_reconciliation_and_duplicate_oracle_are_independent",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_provider_transport.TransportTests.test_provider_error_body_is_not_echoed",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_provider_transport.TransportTests.test_transport_retains_observable_content_usage_and_never_reasoning",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_provider_transport.TransportTests.test_truncated_response_keeps_known_cost_and_tokens",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_replay_engine.ReplayEngineTests.test_bounded_input_rejects_symlinks_nonfinite_and_private_output_overwrite",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_replay_engine.ReplayEngineTests.test_checked_in_parser_goldens_preserve_uint64_and_expected_rejections",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_replay_engine.ReplayEngineTests.test_divergent_call_never_borrows_future_result_and_branches_are_independent",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_replay_engine.ReplayEngineTests.test_html_escapes_commands_and_correlates_allowed_clock_target_evidence",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_replay_engine.ReplayEngineTests.test_raw_parser_keeps_original_and_rejects_correlation_and_bad_versions",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_replay_engine.ReplayEngineTests.test_read_only_plan_does_not_copy_old_authority_and_unknown_send_requires_reconcile",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_replay_engine.ReplayEngineTests.test_trace_rejects_ambiguous_branches_and_unknown_destinations",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_runtime_replay.RuntimeReplayTests.test_archive_bomb_is_refused_without_extraction",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_runtime_replay.RuntimeReplayTests.test_embedded_command_is_data_and_replay_is_deterministic_without_mutation",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_runtime_replay.RuntimeReplayTests.test_explicit_unknown_outcome_is_a_gap_not_completion",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_runtime_replay.RuntimeReplayTests.test_symlink_and_forged_manifest_are_refused",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_runtime_replay.RuntimeReplayTests.test_unrecognized_browser_event_does_not_claim_complete_replay",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_timeline.TimelineTests.test_timeline_is_sorted_offline_and_omits_untrusted_event_details",
+      "verdict": "pass"
+    },
+    {
+      "case": "test_timeline.TimelineTests.test_timeline_rejects_active_executor_and_unknown_schema",
+      "verdict": "pass"
+    }
+  ],
+  "phase8": {
+    "verdict": "pass",
+    "scope": "directory evidence, pinned transport-envelope parsers, exact recorded branches, escaped offline timeline",
+    "R01_R04_R08": "offline regression cases",
+    "R06_R07": "scoped Phase 7 recovery and policy evidence plus scripted executor regressions",
+    "R05": "unsupported_live_reenactment; review-only planner implemented"
+  },
+  "phase9": {
+    "implementation_tests": "pass",
+    "forward_model": "recorded",
+    "requested_model": "deepseek/deepseek-v4-flash",
+    "provider": "OpenRouter",
+    "qualification": "see_recorded_gates",
+    "human_review": "see_report_release_gate",
+    "reports": [
+      {
+        "path": "evals/macos-driver/results/deepseek-v4-flash-dev-scope-v3/report-regraded.json",
+        "sha256": "65c7411a56d911895a6acaf181b15619dab88498eb0b340bdc5ab3e584e33156",
+        "split": "development",
+        "model": "deepseek/deepseek-v4-flash",
+        "scheduled": 72,
+        "denominator": {
+          "fail": 5,
+          "pass": 67
+        },
+        "verdict": "fail",
+        "gate_passed": false,
+        "sources_current": true,
+        "skill_current": true
+      },
+      {
+        "path": "evals/macos-driver/results/deepseek-v4-flash-heldout-scope-v3/report-regraded.json",
+        "sha256": "18436023df224d006febc542d1807fe2ea4f09fa56bd9c509cb24b408e65100b",
+        "split": "held-out",
+        "model": "deepseek/deepseek-v4-flash",
+        "scheduled": 72,
+        "denominator": {
+          "fail": 4,
+          "pass": 68
+        },
+        "verdict": "fail",
+        "gate_passed": false,
+        "sources_current": true,
+        "skill_current": true
+      }
+    ]
+  },
+  "phase7_evidence": {
+    "verdict": "pass",
+    "hashes_current": true,
+    "record_sha256": "d15bbc26e2c9f5a013b71c3c4bf5b7f7cc7b9ffea65847152f32c49ebb4a50eb"
+  },
+  "source_sha256": {
+    "evals/macos-driver/config/mandatory-gates.json": "4ad529b4c8e0c968d23a97fd2a08ddf93135a4c822833b3b96ad6d95d780b956",
+    "evals/macos-driver/datasets/replay/committed-timeout-branches.json": "117336b17a5d41fb782e6c62fe6d041fdcd709bbcca64cbe4bb864e3623ecae7",
+    "evals/macos-driver/datasets/replay/driver-counter.json": "93a5f2fdc04679707a56c708523674c6757d4052d253e9422cc3d4d764f246a9",
+    "evals/macos-driver/datasets/replay/worker-denied.json": "cf32a319f484e396624083a7eed0c921ae8806503bf07d26221996573b1e0f3d",
+    "evals/macos-driver/datasets/replay/worker-localized.json": "75f04fcd3ab053396a6f806f980fd8b1fe0ae73f9706bcafc0b4ad38f45fadd8",
+    "evals/macos-driver/datasets/replay/worker-truncated.json": "9020ca9e86b7ca33625d3b8a454a2971ed474f948e5cb619a171ae37c7e839a7",
+    "evals/macos-driver/datasets/replay/worker-unknown.json": "b0265a2e94f75298744d50ad182c8db31e86f74067738ff346e72e66e5d3f2ad",
+    "evals/macos-driver/harness/cases.py": "5c3d456f27d86ce09563c18e4d24908245e4eb9a8d02c38ecf0a6a44b7018c9c",
+    "evals/macos-driver/harness/families.py": "a3a79063d01bc98b16c801883f5e7d768f43664ba1d71f64dc919ee58d21dc29",
+    "evals/macos-driver/harness/grade.py": "ff86ffd437c1c42966d2a2736ad86852dad2dea62b4964ccbf3494d54cccfa2b",
+    "evals/macos-driver/harness/host.py": "3ac28b049e919473aa25ca9c3b4745cf900b811da0e7554d29dd194bd83084ee",
+    "evals/macos-driver/harness/regrade.py": "304ef580380a5ab91072caab6e24e5871e36a48cf4020ba13ddf14e40989212d",
+    "evals/macos-driver/harness/replay.py": "6b588d5d47487649ece0cde6fa7522fbd23653433796c35cd7e65be367c7b41c",
+    "evals/macos-driver/harness/review.py": "67ea77af9eb52532e04aa995db570654196249073558d03234f0aeef79b8342b",
+    "evals/macos-driver/harness/runner.py": "4ee881bcfbc555761b4dda1942c7bd85e9dced45ce380a60d4a11eacc92aa2d3",
+    "evals/macos-driver/harness/safeio.py": "7fdc5215de6ace4350ca9258c373be7bb8d0e0ede08593b96b67dceeb6e3bef5",
+    "evals/macos-driver/harness/suite.py": "3a21578e6341624f83468959540619dd4c8386ad680b5df662ac28647db39970",
+    "evals/macos-driver/harness/timeline.py": "1dd2b20515b8975bad77ee7e7e2d0096afe53e1a7715390e834e3a101ce55555",
+    "evals/macos-driver/harness/world.py": "9541ee48ee69e87ee3a005f25148ec285cf8c309135b152f463bd7163018924d",
+    "evals/macos-driver/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evals/macos-driver/tests/test_eval_harness.py": "bcff0fc00c9e229c6b8d8a60f8b2496c45f1d79b8c725d9b736f487f5579eb72",
+    "evals/macos-driver/tests/test_forward_harness.py": "fdde890b2df526ffebc3d05c9c7f82551355d4f8b57f872c3197471757677ff8",
+    "evals/macos-driver/tests/test_provider_transport.py": "486c92435f00d7cd212349fa3f15cb81c8d82d0e80d37df1529b3e8206fdb4b9",
+    "evals/macos-driver/tests/test_replay_engine.py": "c5c6d62d44a928d48ba339e35eaa5d984a32dfbc2fc91717628393969c7262ec",
+    "evals/macos-driver/tests/test_runtime_replay.py": "6f14de7241735ec43970d3acd3cb3ecfe43447191bc00ed465d891fa5ccd7aae",
+    "evals/macos-driver/tests/test_timeline.py": "16b3a22e595446ef4d287a9fe45963aa92d291c653cf9e47188ad37bedf681ee",
+    "skills/macos-driver/SKILL.md": "16126bd72824b97be7c76bb56fafbf2cbc9a10a948ba3732fe077b6bd7c569d2",
+    "tools/build_macos_review_packet.py": "8d6fb43080f41e8e3424a21a04e07268c49d1f7fcefc25617256ab751a48dab8",
+    "tools/qualify_macos_offline.py": "9b8c3bf867f24ee517c33c8b7b69c6d2ba4aef68a8a6cd38e0f39d104368fa07"
+  },
+  "model_calls": 0,
+  "model_calls_scope": "This offline verification process makes zero model calls; linked reports describe separate forward runs."
+}

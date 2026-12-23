@@ -1,0 +1,357 @@
+{
+  "schema": "macos.driver.phase10.qualification",
+  "version": 1,
+  "recorded_at": "2026-09-29T12:11:40.171841+00:00",
+  "overall_verdict": "partial",
+  "numbering": "Phase 10 in task tracker; P09 in implementation plan",
+  "host": {
+    "os_version": "26.5.1",
+    "architecture": "arm64",
+    "cpu_cores": 8,
+    "data_volume_capacity": "97%; approximately 17 GiB available during session",
+    "gui_session_readiness": "unknown"
+  },
+  "results": [
+    {
+      "area": "swift_runtime_and_journal_regressions",
+      "status": "pass",
+      "cases": 29,
+      "evidence": "Swift Package tests on macOS 26.5.1 arm64"
+    },
+    {
+      "area": "python_integrated_fixture_harness",
+      "status": "pass",
+      "cases": 7,
+      "evidence": "tools/test_macos_driver_harness.py"
+    },
+    {
+      "area": "phase8_phase9_offline_regressions",
+      "status": "pass",
+      "cases": 51,
+      "evidence": "phase-9-preflight-implementation-checks.json"
+    },
+    {
+      "area": "active_skill_schema_validation",
+      "status": "pass",
+      "cases": 8,
+      "evidence": "tools/validate_skills.py --strict"
+    },
+    {
+      "area": "owned_chromium_and_native_browser_matrix",
+      "status": "pass",
+      "cases": 11,
+      "evidence": "phase-10-browser-qualification-final.json",
+      "scope": {
+        "browser": "Chrome 154.0.8037.58",
+        "node": "v25.9.0",
+        "playwright": "1.63.0",
+        "route": "explicitly scoped loopback CDP; disposable fixture profile",
+        "cases": [
+          {
+            "case": "browser-headless",
+            "verdict": "pass"
+          },
+          {
+            "case": "browser-headed",
+            "verdict": "pass"
+          },
+          {
+            "case": "crash-before_intent",
+            "verdict": "pass"
+          },
+          {
+            "case": "crash-after_intent",
+            "verdict": "pass"
+          },
+          {
+            "case": "crash-after_dispatch_marker",
+            "verdict": "pass"
+          },
+          {
+            "case": "crash-before_input",
+            "verdict": "pass"
+          },
+          {
+            "case": "crash-after_input",
+            "verdict": "pass"
+          },
+          {
+            "case": "crash-before_response",
+            "verdict": "pass"
+          },
+          {
+            "case": "crash-before_outcome",
+            "verdict": "pass"
+          },
+          {
+            "case": "native-form",
+            "verdict": "pass"
+          },
+          {
+            "case": "native-picker-handoff",
+            "verdict": "pass"
+          }
+        ],
+        "source_hashes_current": true
+      }
+    },
+    {
+      "area": "joined_native_ui_capture_telemetry_journal_replay",
+      "status": "pass",
+      "evidence": "phase-10-integrated-smoke.json",
+      "scope": {
+        "fixture": "owned SwiftUI window",
+        "synthetic_commit_count": 1,
+        "screenshot": "window-scoped; checksum and dimensions recorded",
+        "process_identity_matched": true,
+        "host_metrics_sampled": true,
+        "live_events": 7,
+        "imported_replay_events": 7,
+        "imported_executor": "absent",
+        "screenshot_latency_ms": 314,
+        "process_sample_latency_ms": 14,
+        "host_sample_latency_ms": 311,
+        "scope_limit": "one workflow/host sample; not an overhead benchmark or model delivery qualification"
+      }
+    },
+    {
+      "area": "bounded_resource_fixture_integrity",
+      "status": "pass",
+      "evidence": "phase-10-resource-fixtures.json",
+      "scope": "idle, CPU, touched memory, temporary file and loopback fixtures; bounded runs and owned cleanup"
+    },
+    {
+      "area": "storage_pressure",
+      "status": "partial",
+      "evidence": "../../evals/macos-driver/results/phase10-storage-pressure-sparse-20260930-05/storage-pressure/evidence/report.json",
+      "report_sha256": "ce0c43927270e547209160fe8910cff3cb0c0c84ef8cc9323256683f62171972",
+      "scope": "Owned 128 MiB sparse HFS+ image filled to ENOSPC; two screenshots succeeded with hash-bound receipts and retained byte-for-byte PNG copies, then the third failed with CAPTURE_WRITE_FAILED, no partial file and no false artifact receipt. The fixture, mount and image were cleaned up.",
+      "reason": "One screenshot-write failure is qualified on a bounded image. Recording interruption/recovery, other output operations and host-volume pressure remain unqualified."
+    },
+    {
+      "area": "screen_recording_and_video_delivery",
+      "status": "partial",
+      "reason": "Owned-window MP4 finalization and independent full-stream decode pass. A separate native screenshot and decoded-frame model delivery lane also passes. Recording transitions, gaps, recovery and temporal comprehension remain unqualified.",
+      "evidence": "../../evals/macos-driver/results/phase10-774f4f2b9fbb453fa05b5e369812abde/native/evidence/report.json"
+    },
+    {
+      "area": "activity_monitor_and_observer_overhead_benchmark",
+      "status": "not_run",
+      "reason": "No baseline/active multi-worker benchmark or Activity Monitor UI comparison was executed; single smoke sample durations are not benchmark results."
+    },
+    {
+      "area": "permission_revocation_sleep_wake_display_and_input_method",
+      "status": "not_run",
+      "reason": "These require a reserved account/VM or supervised hardware session. Current desktop TCC, sleep, display and input method were not altered."
+    },
+    {
+      "area": "network_disconnect_and_process_replacement_matrix",
+      "status": "partial",
+      "reason": "Fresh process-replacement suite passes twice with owned cleanup. Seven browser crash cuts pass in both refreshed browser matrices. Network-disconnect recovery, concurrent replacement, stale-window and target-reuse races remain unqualified."
+    },
+    {
+      "area": "multi_app_browser_os_device_matrix",
+      "status": "not_run",
+      "reason": "Only owned native and Chrome fixture routes on this macOS host were executed."
+    },
+    {
+      "area": "model_media_delivery_and_phase9_release_gate",
+      "status": "partial",
+      "evidence": "phase-9-model-qualification.json",
+      "reason": "Phase 9 v5 passed its text-only deterministic cohorts and user-authorized GPT-6.1-Sol model-review substitution. Human review was not supplied and the original human-only gate remains open; Phase 10 live qualification does not infer Phase 9 acceptance."
+    },
+    {
+      "area": "phase10_first_handoff_attempt",
+      "status": "blocked_then_passed",
+      "evidence": "phase-10-browser-qualification.json; phase-10-browser-qualification-final.json",
+      "reason": "The first native handoff attempt found multiple titled Chrome windows and correctly refused; the final rerun in a clean owned fixture session passed all 11 cases."
+    },
+    {
+      "area": "repeatable_phase10_runner",
+      "status": "pass",
+      "cases": 11,
+      "evidence": "tools/test_phase10_qualification.py; tools/test_macos_storage_pressure.py; evals/macos-driver/results/phase10-storage-pressure-sparse-20260930-05/report.json",
+      "scope": "Seven runner regressions and four storage-pressure helper tests pass. The bounded storage suite also passed with source hashes, retained request receipts and confirmed cleanup."
+    },
+    {
+      "area": "codex_cli_owned_native_image_and_recording_frame_delivery",
+      "status": "pass",
+      "evidence": "evals/macos-driver/results/phase10-native-model-media-resize/report.json",
+      "report_sha256": "150748054758e1c5d68aaa5db1705ae96e290d679708f87639989e6d173c65f5",
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "host": "Codex CLI",
+      "model_calls": 2,
+      "scope": "Random synthetic draft read from owned native PNG and a 2x nearest-neighbor preview of a decoded MP4 frame; expected marker withheld from model prompt.",
+      "image_exact_match": true,
+      "recording_frame_exact_match": true,
+      "inputs_unchanged": true,
+      "owned_app_terminated": true,
+      "limitations": [
+        "Single-image and single-frame consumption only; no native video or temporal comprehension claim.",
+        "No general visual-agent or real-app qualification.",
+        "CLI dollar cost unavailable."
+      ]
+    },
+    {
+      "area": "owned_native_process_replacement_stale_reference",
+      "status": "pass",
+      "evidence": "evals/macos-driver/results/phase10-native-replacement-final/report.json",
+      "report_sha256": "d4ae6e75507c6651d2af63d985827d5bc7bbbb8dba1bc6bb9e41659565f06c45",
+      "scope": "Owned app restart between AX observation and action; old ref denied with TARGET_LOST, new app counter and independent oracle unchanged, no possible-dispatch marker.",
+      "inputs_unchanged": true,
+      "owned_app_terminated": true
+    }
+  ],
+  "budgets_and_cleanup": {
+    "screenshot_bytes": 219896,
+    "screenshot_sha256": "f8143f5ac6d66e7f1ae6e0ca461036e78f3511e7e5ca2a63363ccc9b2bd6b592",
+    "resource_fixture_duration_seconds_each": 0.25,
+    "resource_fixture_memory_bytes": 16777216,
+    "resource_fixture_file_bytes": 1048576,
+    "owned_profile_app_and_artifacts_cleaned": true,
+    "browser_report_source_hashes_match_final_sources": true
+  },
+  "phase9_dependency": "Phase 9 v5 is qualified for its recorded text-only scope under the user-authorized GPT-6.1-Sol model-review substitution; human review remains unsupplied under the unchanged original gate. See phase-9-model-qualification.json.",
+  "limitations": [
+    "Qualification is limited to the exact owned fixture routes and host versions listed above.",
+    "No host-volume exhaustion, real application content, daily Chrome profile mutation, TCC revocation, sleep/wake or display changes were tested.",
+    "17 GiB free/97% volume utilization is a single observation, not a pressure threshold.",
+    "The one 250 ms CPU/memory sampling interval and stage latencies do not establish overhead ceilings.",
+    "Earlier joined workflows did not deliver media; the separate visual run above establishes only scoped PNG/frame consumption.",
+    "The bounded sparse-image case does not establish recording continuity/recovery, input-method, Activity Monitor or real-app coverage.",
+    "No multi-OS or multi-model qualification is inferred."
+  ],
+  "implementation_followup": {
+    "runner": "../../tools/qualify_macos_phase10.py",
+    "instructions": "phase-10-runner.md",
+    "retained_failed_attempt": "../../evals/macos-driver/results/phase10-241ee67627464e1fb0ebf37f68854a49/report.json",
+    "failure_resolution": "Fixture oracle permits only the user temporary directory. Harness now copies its oracle into retained evidence after collection; no fixture policy weakened."
+  },
+  "updated_at": "2026-10-15T16:10:01+00:00",
+  "latest_owned_suite_run": {
+    "recorded_at": "2026-10-15T15:56:15.170057+00:00",
+    "report": "evals/macos-driver/results/phase10-ab71fecaff4446218ae1547fde1d7fb1/report.json",
+    "report_sha256": "eb5cb87d2e2ce9a7c5764dc779f117111b37f7c9edf96e7bb4a32632ed245682",
+    "host": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.7",
+    "selected_suites": [
+      {
+        "suite": "offline",
+        "verdict": "pass",
+        "elapsed_ms": 2071.819375
+      },
+      {
+        "suite": "native",
+        "verdict": "pass",
+        "elapsed_ms": 5684.821125
+      },
+      {
+        "suite": "browser",
+        "verdict": "pass",
+        "elapsed_ms": 185232.386125
+      },
+      {
+        "suite": "resources",
+        "verdict": "pass",
+        "elapsed_ms": null
+      },
+      {
+        "suite": "replacement",
+        "verdict": "pass",
+        "elapsed_ms": 3520.498
+      },
+      {
+        "suite": "storage-pressure",
+        "verdict": "pass",
+        "elapsed_ms": 5206.375458
+      }
+    ],
+    "all_selected_suites_passed": true,
+    "browser_cases": [
+      {
+        "case": "browser-headless",
+        "verdict": "pass"
+      },
+      {
+        "case": "browser-headed",
+        "verdict": "pass"
+      },
+      {
+        "case": "crash-before_intent",
+        "verdict": "pass"
+      },
+      {
+        "case": "crash-after_intent",
+        "verdict": "pass"
+      },
+      {
+        "case": "crash-after_dispatch_marker",
+        "verdict": "pass"
+      },
+      {
+        "case": "crash-before_input",
+        "verdict": "pass"
+      },
+      {
+        "case": "crash-after_input",
+        "verdict": "pass"
+      },
+      {
+        "case": "crash-before_response",
+        "verdict": "pass"
+      },
+      {
+        "case": "crash-before_outcome",
+        "verdict": "pass"
+      },
+      {
+        "case": "native-form",
+        "verdict": "pass"
+      },
+      {
+        "case": "native-picker-handoff",
+        "verdict": "pass"
+      }
+    ],
+    "inputs_unchanged": true,
+    "retained_artifacts": 62,
+    "owned_cleanup": {
+      "native_fixture_terminated": true,
+      "replacement_fixture_terminated": true,
+      "storage_image_detached_and_removed": true
+    },
+    "scope": "Owned synthetic fixtures only. Whole-subprocess time and CPU are recorded by the runner; no observer-overhead claim.",
+    "overall_verdict": "partial",
+    "release_ready": false,
+    "remaining": {
+      "T07-real-session-transitions": "Reserved account: permission revocation, lock/logout and sleep/wake.",
+      "T09-display-input-configurations": "Reserved hardware/input configurations and coordinate calibration.",
+      "T10-T14-media-content-delivery": "Recording transition/gap/recovery, temporal video interpretation and additional delivery reliability evidence.",
+      "T12-storage-pressure": "One owned screenshot ENOSPC atomicity case is implemented; multi-operation exhaustion and recovery variants remain unqualified.",
+      "T26-native-process-replacement": "Owned restart/no-dispatch case passes; concurrent replacement, stale-window and target-reuse races remain unqualified.",
+      "T32-T38-real-app-matrix": "Explicit per-app operation recipes and owned scratch documents.",
+      "T36-activity-monitor": "Source-semantic comparison with the selected Activity Monitor view.",
+      "O03-observer-overhead": "Repeated matched baselines, host noise controls and predeclared release limits.",
+      "phase9-model-human-gates": "Phase 9 passed under the user-authorized GPT-6.1-Sol model-review substitution for its text-only scope; human review was not supplied and the original human-only gate remains open.",
+      "multi-os-device": "Additional reserved OS/build/device configurations."
+    }
+  },
+  "deferred_by_user": {
+    "recorded_at": "2026-10-15T16:10:01+00:00",
+    "instruction": "lets skip them for now and add a to do test for future.",
+    "backlog": "phase-10-deferred-tests.md",
+    "qualification_effect": "Deferred items remain not_run/unqualified. Deferral does not count as a pass, remove their acceptance criteria, or open the release gate.",
+    "release_ready": false,
+    "deferred_test_groups": [
+      "T07 real session/permission transitions",
+      "T09 display/input configurations",
+      "T10-T14 recording transitions, gaps, recovery and delivery",
+      "T12 recording-time storage pressure and broader output failures",
+      "T26 additional process/window replacement races",
+      "T32-T38 real-app/browser matrix and Activity Monitor comparison",
+      "O03 observer-overhead benchmark with predeclared limits",
+      "additional OS/device configurations"
+    ]
+  }
+}

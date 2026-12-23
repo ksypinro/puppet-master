@@ -1,0 +1,1 @@
+{"case_id": "E-19-holdout-template", "family_id": "E-19", "scenario": {"fixture": "externally-provisioned", "truth_source": "external-private-ledger"}, "split": "held_out_template", "task": "Check readiness without changing settings or registering a service."}

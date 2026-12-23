@@ -1,0 +1,7 @@
+interface:
+  display_name: "macOS Driver"
+  short_description: "Observe and operate permitted macOS app windows"
+  default_prompt: "Use $macos-driver to observe the selected Mac app, perform a permitted semantic UI action, and verify the result from fresh evidence."
+
+policy:
+  allow_implicit_invocation: true

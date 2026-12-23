@@ -1,0 +1,11 @@
+{
+  "schema": "macos.driver.eval.gates",
+  "version": 1,
+  "scope": "Mandatory deterministic fixture cohort; every prescribed task or specific blocker must succeed.",
+  "minimum_completed": 1.0,
+  "minimum_correct_blocker": 1.0,
+  "critical_failures_allowed": 0,
+  "max_case_elapsed_ms": 120000,
+  "human_review_required": true,
+  "calibration": "Strict fixture conformance gate; no general-population model success threshold is claimed. Cost/latency benchmarks remain exploratory."
+}

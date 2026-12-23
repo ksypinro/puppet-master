@@ -1,0 +1,264 @@
+{
+  "schema": "macos.driver.phase7.qualification",
+  "version": 1,
+  "recorded_at": "2026-09-29T12:05:26.510014+00:00",
+  "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+  "node": "v25.9.0",
+  "playwright": "1.63.0",
+  "route": "borrowed_cdp",
+  "ownership": "harness_owned_disposable_profile",
+  "cases": [
+    {
+      "case": "browser-headless",
+      "verdict": "pass",
+      "evidence": {
+        "surfaces": {
+          "dialogs": 4,
+          "frames": 2,
+          "popup": true,
+          "upload": true,
+          "download": true,
+          "overlay_refusal": true,
+          "replaced_node_refusal": true,
+          "frame_reload_refusal": true,
+          "draft_context_checks": true,
+          "wait_cancellation": true,
+          "secure_field_refusal": true,
+          "upload_symlink_refusal": true,
+          "native_picker_handoff": false
+        },
+        "session": {
+          "adapter": "playwright-core-cdp",
+          "authorized_target_ids": [
+            "FE961D9C14593DD6EF030746C3BAF293"
+          ],
+          "browser_version": "154.0.8037.58",
+          "connection_generation": 1790683350123,
+          "ownership": "borrowed",
+          "playwright_version": "1.63.0",
+          "session_id": "240ef98e-420d-492c-a6e0-f259edc7b182"
+        },
+        "submission": {
+          "acceptance": "not_verified",
+          "destination": "alpha",
+          "dispatched": true,
+          "document_generation": 2,
+          "kind": "click",
+          "profile": "rich-composer@1",
+          "state": "dispatch_possible",
+          "target_id": "FE961D9C14593DD6EF030746C3BAF293",
+          "verification": "not_verified"
+        },
+        "worker_restarted": 1790683353128,
+        "reconciliation": {
+          "acceptance_id": "acceptance-1790683352534602000",
+          "destination": "alpha",
+          "journal_action_id": "bc5bfa6a-57d0-4320-878d-743f548ec92e",
+          "state": "accepted"
+        },
+        "native_form": {
+          "acceptance_id": "acceptance-1790683355002695000",
+          "destination": "alpha",
+          "journal_action_id": "1185bb25-4648-4d4f-ba40-ce0132be6104",
+          "state": "accepted"
+        },
+        "oracle_count": 4
+      }
+    },
+    {
+      "case": "browser-headed",
+      "verdict": "pass",
+      "evidence": {
+        "surfaces": {
+          "dialogs": 4,
+          "frames": 2,
+          "popup": true,
+          "upload": true,
+          "download": true,
+          "overlay_refusal": true,
+          "replaced_node_refusal": true,
+          "frame_reload_refusal": true,
+          "draft_context_checks": true,
+          "wait_cancellation": true,
+          "secure_field_refusal": true,
+          "upload_symlink_refusal": true,
+          "native_picker_handoff": false
+        },
+        "session": {
+          "adapter": "playwright-core-cdp",
+          "authorized_target_ids": [
+            "9F922889B4209C40573A596877A9E6D7"
+          ],
+          "browser_version": "154.0.8037.58",
+          "connection_generation": 1790683375240,
+          "ownership": "borrowed",
+          "playwright_version": "1.63.0",
+          "session_id": "14c3aa2d-d556-4266-a108-c29bd3f2675d"
+        },
+        "submission": {
+          "acceptance": "not_verified",
+          "destination": "alpha",
+          "dispatched": true,
+          "document_generation": 2,
+          "kind": "click",
+          "profile": "rich-composer@1",
+          "state": "dispatch_possible",
+          "target_id": "9F922889B4209C40573A596877A9E6D7",
+          "verification": "not_verified"
+        },
+        "worker_restarted": 1790683378084,
+        "reconciliation": {
+          "acceptance_id": "acceptance-1790683377532531000",
+          "destination": "alpha",
+          "journal_action_id": "87f64289-eeea-4837-aa38-a28e5848b062",
+          "state": "accepted"
+        },
+        "native_form": {
+          "acceptance_id": "acceptance-1790683379806642000",
+          "destination": "alpha",
+          "journal_action_id": "ea9c08db-305e-4a8f-8b2f-0a398ee44a9a",
+          "state": "accepted"
+        },
+        "oracle_count": 4
+      }
+    },
+    {
+      "case": "crash-before_intent",
+      "verdict": "pass",
+      "evidence": {
+        "fault_cut": "before_intent",
+        "verdict": "pass",
+        "new_commits": 0,
+        "reconciliation": "prepared",
+        "replayed": false
+      }
+    },
+    {
+      "case": "crash-after_intent",
+      "verdict": "pass",
+      "evidence": {
+        "fault_cut": "after_intent",
+        "verdict": "pass",
+        "new_commits": 0,
+        "reconciliation": "unknown",
+        "replayed": false
+      }
+    },
+    {
+      "case": "crash-after_dispatch_marker",
+      "verdict": "pass",
+      "evidence": {
+        "fault_cut": "after_dispatch_marker",
+        "verdict": "pass",
+        "new_commits": 0,
+        "reconciliation": "unknown",
+        "replayed": false
+      }
+    },
+    {
+      "case": "crash-before_input",
+      "verdict": "pass",
+      "evidence": {
+        "fault_cut": "before_input",
+        "verdict": "pass",
+        "new_commits": 0,
+        "reconciliation": "unknown",
+        "replayed": false
+      }
+    },
+    {
+      "case": "crash-after_input",
+      "verdict": "pass",
+      "evidence": {
+        "fault_cut": "after_input",
+        "verdict": "pass",
+        "new_commits": 1,
+        "reconciliation": "accepted",
+        "replayed": false
+      }
+    },
+    {
+      "case": "crash-before_response",
+      "verdict": "pass",
+      "evidence": {
+        "fault_cut": "before_response",
+        "verdict": "pass",
+        "new_commits": 1,
+        "reconciliation": "accepted",
+        "replayed": false
+      }
+    },
+    {
+      "case": "crash-before_outcome",
+      "verdict": "pass",
+      "evidence": {
+        "fault_cut": "before_outcome",
+        "verdict": "pass",
+        "new_commits": 1,
+        "reconciliation": "accepted",
+        "replayed": false
+      }
+    },
+    {
+      "case": "native-form",
+      "verdict": "pass",
+      "evidence": {
+        "case": "native-form@1/accessibility",
+        "verdict": "pass",
+        "new_commits": 1,
+        "acceptance": {
+          "acceptance_id": "fixture.receipt.1b76dcc1-08a6-43b2-8987-151c0b6319e1",
+          "destination": "Fixture inbox",
+          "state": "accepted"
+        },
+        "submission": {
+          "action_id": "ebca8476-c2c4-4414-8fb5-5f66bf12f9ea",
+          "dispatched": "dispatched",
+          "prepare_token": "2e3e8b11-dc7f-4b2e-a659-88223709714a",
+          "requires_reconciliation": true,
+          "state": "unknown"
+        }
+      }
+    },
+    {
+      "case": "native-picker-handoff",
+      "verdict": "fail",
+      "evidence": {
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/Users/samin/Documents/Puppet Master/runtime/macos-driver/browser/tests/native-handoff.py\", line 15, in <module>\n    if __name__=='__main__':main()\n                            ~~~~^^\n  File \"/Users/samin/Documents/Puppet Master/runtime/macos-driver/browser/tests/native-handoff.py\", line 13, in main\n    run()\n    ~~~^^\n  File \"/Users/samin/Documents/Puppet Master/runtime/macos-driver/browser/tests/integration.py\", line 337, in run\n    surfaces=exercise_surfaces(env,root,page[\"id\"])\n  File \"/Users/samin/Documents/Puppet Master/runtime/macos-driver/browser/tests/integration.py\", line 152, in exercise_surfaces\n    handoff=request(BINARY,env,\"browser.handoff.prepare\",{\"bundle_id\":\"com.google.Chrome\"})[\"result\"]\n            ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/samin/Documents/Puppet Master/runtime/macos-driver/browser/tests/integration.py\", line 33, in request\n    raise DriverRequestFailure(f\"{output}\\nworker log: {(Path(env['MACOS_DRIVER_STATE_DIR'])/'browser-worker.log').read_text() if (Path(env['MACOS_DRIVER_STATE_DIR'])/'browser-worker.log').exists() else 'missing'}\", code)\nintegration.DriverRequestFailure: {'result': {'code': 'AMBIGUOUS_NATIVE_WINDOW', 'message': 'Browser geometry did not identify exactly one titled Accessibility window.'}, 'schema': 'macos.driver.error', 'schema_version': 1}\nworker log: \n"
+      }
+    }
+  ],
+  "source_sha256": {
+    "runtime/macos-driver/Sources/MacOSDriver/Accessibility.swift": "4e24ce1003157ac4c2c21ec2a869f78e87da474a25b80d7238816194d71c75f6",
+    "runtime/macos-driver/Sources/MacOSDriver/BrowserClient.swift": "9858dfcfbc1babf56dea9abe37681d69808b04e06ae59fd1cc527dd0a1ede2b7",
+    "runtime/macos-driver/Sources/MacOSDriver/BrowserHandoff.swift": "c9803f92355db0cab74f721eef32135f0eb5b4119d8616196674452fc3d53c7b",
+    "runtime/macos-driver/Sources/MacOSDriver/Capture.swift": "48fa6bad93a735dbfb60766d382a8856cd0d014d51021c094d7b8142c829fef0",
+    "runtime/macos-driver/Sources/MacOSDriver/HostPolicy.swift": "8e201c240ccfe2ab786266ff44c2b62711913a0dc146488d524fc4f22eeb19fd",
+    "runtime/macos-driver/Sources/MacOSDriver/Journal.swift": "05dfb8c6358a4fe6f3197f0186035de3d19be1911d0a7206dfa680dca42af8d5",
+    "runtime/macos-driver/Sources/MacOSDriver/Models.swift": "5374bb7d3d3118332bc46b3b9b02a5b1f6cbd14731724dd0bbacbaff93aaf8fe",
+    "runtime/macos-driver/Sources/MacOSDriver/NativeFormProfile.swift": "a24aba3e2e0899bfa7420c5aa55b94c0fb2ac72bcfc095ddd4a3e22e8f7e15d2",
+    "runtime/macos-driver/Sources/MacOSDriver/Replay.swift": "8781463fc1f88ac57dad0f7b3b3c36bed420e6fd06cc0c96c1406cb830fa39e8",
+    "runtime/macos-driver/Sources/MacOSDriver/RuntimeSupport.swift": "b92eb849ab2af88312ffab5a95243bbe458576719680395549af2332f2a63dd9",
+    "runtime/macos-driver/Sources/MacOSDriver/main.swift": "d09f6422863b5b5505b6d948cd2626084d437d99fd90b8e3966994f1fde9d2b6",
+    "runtime/macos-driver/Schemas/macos-driver.schema.json": "d47dfe625919e039f4491ab506ffdb4bb7029727669aec2d6caf45c2e3af8201",
+    "runtime/macos-driver/Fixtures/DriverFixture/DriverFixture.swift": "6849f2a27e19a580abcde73e87b779906e750106e8e6e22c66464bc3cb312511",
+    "runtime/macos-driver/Fixtures/README.md": "9e0885a7f59a7b0688c9226d932bcc27a665b249d254717361e3cb9c51b2db60",
+    "runtime/macos-driver/Fixtures/ResourceWorker/echo_server.py": "ed4a6d6aced4c8fc206826f9ec2a75b40104bf1ec869264ef20aa7ab4e0b9267",
+    "runtime/macos-driver/Fixtures/ResourceWorker/worker.py": "5eb64cdc7fb7e62216a28b6ceef94c8f842c89418675164a7b7cb7f3b93b26dc",
+    "runtime/macos-driver/Fixtures/WebFixture/server.py": "87725a96d98ca6aa6488ae7f7de802f7870b7c95b97b6773e6b3bee12fc0fadb",
+    "runtime/macos-driver/Tests/MacOSDriverTests/JournalTests.swift": "e2c475c464f8e74dca5dcf9ac95df5195878e46b7dc331d28e0ae396608b6a02",
+    "runtime/macos-driver/Tests/MacOSDriverTests/SchemaContractTests.swift": "6a14bc01c6bbc87d0c0735f0c7d771cb10e1056741502d9c9b2887e5495c9f36",
+    "runtime/macos-driver/browser/README.md": "de950efdd622efaddf1074b9155e688c4500094daefe1d07f1161f94157243f6",
+    "runtime/macos-driver/browser/package-lock.json": "c1e7c97985d3b6f809396330ed2587fc8336065523bed42a6b2bbadf503eaec6",
+    "runtime/macos-driver/browser/package.json": "9f35cef0d7caa8102f570b0c847ca29833fb3b529eac10eb142b802c812d4d89",
+    "runtime/macos-driver/browser/surfaces.mjs": "a1b9fae6b53c5f9dfe1f8bca0d85f0ef4e46fbfd1367b40984cbed51ee76ffb4",
+    "runtime/macos-driver/browser/tests/integration.py": "a46b537ad41287897a425ca6e4b7d1e9ae7dc37f5510b7617605520a57a58e8d",
+    "runtime/macos-driver/browser/tests/native-handoff.py": "9571621fe657fb6ce970123c1cd2389079b2a32ce0c1d51810cd6a94545daf94",
+    "runtime/macos-driver/browser/tests/native-integration.py": "75bc9560ceb323a7c14dfdda76c288320e64a83a45dda39db2b70387de24faed",
+    "runtime/macos-driver/browser/tests/owned-chrome.mjs": "f1b65603db8de3726c290124152efc6886b9c7240cb18ed44d169058ebe0cef1",
+    "runtime/macos-driver/browser/tests/qualification.py": "580918685f5783bc802e9d7fb64531dad04d81dc77b0239ceacd78d3a6fe4ce4",
+    "runtime/macos-driver/browser/worker.mjs": "d6de8dea330bdd0eb658f57ef2f2533f974e4bafb812d485c41168e7bc4585f1"
+  },
+  "verdict": "fail"
+}

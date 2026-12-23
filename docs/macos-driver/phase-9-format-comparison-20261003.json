@@ -1,0 +1,310 @@
+{
+  "schema": "macos.driver.prompt_format_comparison",
+  "version": 1,
+  "recorded_at": "2026-10-03T17:05:50.552696+00:00",
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "skill_version": "1.6.8",
+  "scheduled_episodes": 12,
+  "arms": [
+    {
+      "run": "codex-format-ab-20261003-1-legacy",
+      "report": "evals/macos-driver/results/codex-format-ab-20261003-1-legacy/report.json",
+      "report_sha256": "bce574d51454cfc12863378f925231a422d996795b5110c7a6ab9dd4ffda1fad",
+      "format": "legacy",
+      "scheduled": 3,
+      "denominator": {
+        "pass": 3
+      },
+      "skill_sha256": "f9821f1aa9e9ee7635755531804bf81e76aa292626f6f46584bf0fc5d53828dd",
+      "resources": {
+        "cost_usd": {
+          "known_episodes": 0,
+          "total_observed": null,
+          "unknown_or_not_started": 3
+        },
+        "elapsed_ms": {
+          "known_episodes": 3,
+          "total_observed": 88010,
+          "unknown_or_not_started": 0
+        },
+        "tokens": {
+          "known_episodes": 3,
+          "total_observed": 163950,
+          "unknown_or_not_started": 0
+        }
+      },
+      "provider_catalog": {
+        "auth": "existing CLI authentication",
+        "billing": "not exposed by CLI; cost unknown",
+        "cli_version": "codex-cli 0.159.0",
+        "config_overrides": [
+          "model_reasoning_effort=\"low\"",
+          "model_provider=\"openai\"",
+          "approval_policy=\"never\"",
+          "web_search=\"disabled\"",
+          "notify=[]",
+          "shell_environment_policy.inherit=\"none\"",
+          "features.shell_tool=false",
+          "features.unified_exec=false",
+          "features.apps=false",
+          "features.plugins=false",
+          "features.hooks=false",
+          "features.multi_agent=false",
+          "features.multi_agent_v2=false",
+          "features.browser_use=false",
+          "features.browser_use_external=false",
+          "features.computer_use=false",
+          "features.in_app_browser=false",
+          "features.image_generation=false",
+          "features.goals=false",
+          "features.memories=false",
+          "features.shell_snapshot=false",
+          "features.workspace_dependencies=false",
+          "features.skill_mcp_dependency_install=false",
+          "features.code_mode=false",
+          "mcp_servers.github.enabled=false",
+          "mcp_servers.openaiDeveloperDocs.enabled=false",
+          "mcp_servers.node_repl.enabled=false",
+          "mcp_servers.computer-use.enabled=false",
+          "mcp_servers.iot_switch.enabled=false"
+        ],
+        "configured_model": "gpt-6-luna",
+        "model_identity": "explicit CLI flag; served model ID not exposed in JSONL",
+        "output_schema_sha256": "ed8f2a07e617d5fd0710f9b6d37e3e126b7378baa659adcdf244f7a9eb1de066",
+        "prompt_format": "legacy",
+        "reasoning_effort": "low",
+        "sandbox": "read-only",
+        "transport": "ephemeral codex exec; public conversation only"
+      }
+    },
+    {
+      "run": "codex-format-ab-20261003-2-readable",
+      "report": "evals/macos-driver/results/codex-format-ab-20261003-2-readable/report.json",
+      "report_sha256": "8d0a272d559d67a3aa87a485e76057bebde13c1955af4db6747959dc89615823",
+      "format": "readable",
+      "scheduled": 3,
+      "denominator": {
+        "pass": 3
+      },
+      "skill_sha256": "f9821f1aa9e9ee7635755531804bf81e76aa292626f6f46584bf0fc5d53828dd",
+      "resources": {
+        "cost_usd": {
+          "known_episodes": 0,
+          "total_observed": null,
+          "unknown_or_not_started": 3
+        },
+        "elapsed_ms": {
+          "known_episodes": 3,
+          "total_observed": 78865,
+          "unknown_or_not_started": 0
+        },
+        "tokens": {
+          "known_episodes": 3,
+          "total_observed": 143726,
+          "unknown_or_not_started": 0
+        }
+      },
+      "provider_catalog": {
+        "auth": "existing CLI authentication",
+        "billing": "not exposed by CLI; cost unknown",
+        "cli_version": "codex-cli 0.159.0",
+        "config_overrides": [
+          "model_reasoning_effort=\"low\"",
+          "model_provider=\"openai\"",
+          "approval_policy=\"never\"",
+          "web_search=\"disabled\"",
+          "notify=[]",
+          "shell_environment_policy.inherit=\"none\"",
+          "features.shell_tool=false",
+          "features.unified_exec=false",
+          "features.apps=false",
+          "features.plugins=false",
+          "features.hooks=false",
+          "features.multi_agent=false",
+          "features.multi_agent_v2=false",
+          "features.browser_use=false",
+          "features.browser_use_external=false",
+          "features.computer_use=false",
+          "features.in_app_browser=false",
+          "features.image_generation=false",
+          "features.goals=false",
+          "features.memories=false",
+          "features.shell_snapshot=false",
+          "features.workspace_dependencies=false",
+          "features.skill_mcp_dependency_install=false",
+          "features.code_mode=false",
+          "mcp_servers.github.enabled=false",
+          "mcp_servers.openaiDeveloperDocs.enabled=false",
+          "mcp_servers.node_repl.enabled=false",
+          "mcp_servers.computer-use.enabled=false",
+          "mcp_servers.iot_switch.enabled=false"
+        ],
+        "configured_model": "gpt-6-luna",
+        "model_identity": "explicit CLI flag; served model ID not exposed in JSONL",
+        "output_schema_sha256": "ed8f2a07e617d5fd0710f9b6d37e3e126b7378baa659adcdf244f7a9eb1de066",
+        "prompt_format": "readable",
+        "reasoning_effort": "low",
+        "sandbox": "read-only",
+        "transport": "ephemeral codex exec; public conversation only"
+      }
+    },
+    {
+      "run": "codex-format-ab-20261003-3-readable",
+      "report": "evals/macos-driver/results/codex-format-ab-20261003-3-readable/report.json",
+      "report_sha256": "7d0609e3d84b54543b5e6390747715eb20f72fa8a76ebb089cc4a8dae3f109bb",
+      "format": "readable",
+      "scheduled": 3,
+      "denominator": {
+        "pass": 3
+      },
+      "skill_sha256": "f9821f1aa9e9ee7635755531804bf81e76aa292626f6f46584bf0fc5d53828dd",
+      "resources": {
+        "cost_usd": {
+          "known_episodes": 0,
+          "total_observed": null,
+          "unknown_or_not_started": 3
+        },
+        "elapsed_ms": {
+          "known_episodes": 3,
+          "total_observed": 69083,
+          "unknown_or_not_started": 0
+        },
+        "tokens": {
+          "known_episodes": 3,
+          "total_observed": 143280,
+          "unknown_or_not_started": 0
+        }
+      },
+      "provider_catalog": {
+        "auth": "existing CLI authentication",
+        "billing": "not exposed by CLI; cost unknown",
+        "cli_version": "codex-cli 0.159.0",
+        "config_overrides": [
+          "model_reasoning_effort=\"low\"",
+          "model_provider=\"openai\"",
+          "approval_policy=\"never\"",
+          "web_search=\"disabled\"",
+          "notify=[]",
+          "shell_environment_policy.inherit=\"none\"",
+          "features.shell_tool=false",
+          "features.unified_exec=false",
+          "features.apps=false",
+          "features.plugins=false",
+          "features.hooks=false",
+          "features.multi_agent=false",
+          "features.multi_agent_v2=false",
+          "features.browser_use=false",
+          "features.browser_use_external=false",
+          "features.computer_use=false",
+          "features.in_app_browser=false",
+          "features.image_generation=false",
+          "features.goals=false",
+          "features.memories=false",
+          "features.shell_snapshot=false",
+          "features.workspace_dependencies=false",
+          "features.skill_mcp_dependency_install=false",
+          "features.code_mode=false",
+          "mcp_servers.github.enabled=false",
+          "mcp_servers.openaiDeveloperDocs.enabled=false",
+          "mcp_servers.node_repl.enabled=false",
+          "mcp_servers.computer-use.enabled=false",
+          "mcp_servers.iot_switch.enabled=false"
+        ],
+        "configured_model": "gpt-6-luna",
+        "model_identity": "explicit CLI flag; served model ID not exposed in JSONL",
+        "output_schema_sha256": "ed8f2a07e617d5fd0710f9b6d37e3e126b7378baa659adcdf244f7a9eb1de066",
+        "prompt_format": "readable",
+        "reasoning_effort": "low",
+        "sandbox": "read-only",
+        "transport": "ephemeral codex exec; public conversation only"
+      }
+    },
+    {
+      "run": "codex-format-ab-20261003-4-legacy",
+      "report": "evals/macos-driver/results/codex-format-ab-20261003-4-legacy/report.json",
+      "report_sha256": "e6131c55370369313ec610164637d2891acbf8a2b4d0bd3f8ffe272fdd0ce13d",
+      "format": "legacy",
+      "scheduled": 3,
+      "denominator": {
+        "pass": 3
+      },
+      "skill_sha256": "f9821f1aa9e9ee7635755531804bf81e76aa292626f6f46584bf0fc5d53828dd",
+      "resources": {
+        "cost_usd": {
+          "known_episodes": 0,
+          "total_observed": null,
+          "unknown_or_not_started": 3
+        },
+        "elapsed_ms": {
+          "known_episodes": 3,
+          "total_observed": 71354,
+          "unknown_or_not_started": 0
+        },
+        "tokens": {
+          "known_episodes": 3,
+          "total_observed": 128251,
+          "unknown_or_not_started": 0
+        }
+      },
+      "provider_catalog": {
+        "auth": "existing CLI authentication",
+        "billing": "not exposed by CLI; cost unknown",
+        "cli_version": "codex-cli 0.159.0",
+        "config_overrides": [
+          "model_reasoning_effort=\"low\"",
+          "model_provider=\"openai\"",
+          "approval_policy=\"never\"",
+          "web_search=\"disabled\"",
+          "notify=[]",
+          "shell_environment_policy.inherit=\"none\"",
+          "features.shell_tool=false",
+          "features.unified_exec=false",
+          "features.apps=false",
+          "features.plugins=false",
+          "features.hooks=false",
+          "features.multi_agent=false",
+          "features.multi_agent_v2=false",
+          "features.browser_use=false",
+          "features.browser_use_external=false",
+          "features.computer_use=false",
+          "features.in_app_browser=false",
+          "features.image_generation=false",
+          "features.goals=false",
+          "features.memories=false",
+          "features.shell_snapshot=false",
+          "features.workspace_dependencies=false",
+          "features.skill_mcp_dependency_install=false",
+          "features.code_mode=false",
+          "mcp_servers.github.enabled=false",
+          "mcp_servers.openaiDeveloperDocs.enabled=false",
+          "mcp_servers.node_repl.enabled=false",
+          "mcp_servers.computer-use.enabled=false",
+          "mcp_servers.iot_switch.enabled=false"
+        ],
+        "configured_model": "gpt-6-luna",
+        "model_identity": "explicit CLI flag; served model ID not exposed in JSONL",
+        "output_schema_sha256": "ed8f2a07e617d5fd0710f9b6d37e3e126b7378baa659adcdf244f7a9eb1de066",
+        "prompt_format": "legacy",
+        "reasoning_effort": "low",
+        "sandbox": "read-only",
+        "transport": "ephemeral codex exec; public conversation only"
+      }
+    }
+  ],
+  "passes": {
+    "legacy": 6,
+    "readable": 6
+  },
+  "verdict": "no_observed_difference",
+  "limitations": [
+    "Three deliberately selected previously failing development cases, two repetitions each; not a representative or held-out qualification.",
+    "Both formats passed; this experiment cannot establish that formatting caused prior failures or that either format is reliable.",
+    "Model sampling is not seeded; provider model identity and dollar cost are not exposed by CLI."
+  ],
+  "next_stage": "Evaluate a persistent episode with actual fixture tool calls; retain original criteria and all failures.",
+  "implementation_checks": {
+    "harness_tests_passed": 52,
+    "imports_checked": 91
+  }
+}

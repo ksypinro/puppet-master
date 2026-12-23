@@ -1,0 +1,24 @@
+{
+  "schema": "macos.driver.cli_availability",
+  "version": 1,
+  "recorded_at": "2026-09-30T01:38:18.692054+00:00",
+  "cli_version": "0.159.0",
+  "authentication": "existing ChatGPT login",
+  "model": "gpt-6-luna",
+  "reasoning_effort": "low",
+  "probe_result": {
+    "ready": true
+  },
+  "probe_usage": {
+    "input_tokens": 8603,
+    "output_tokens": 9,
+    "cached_input_tokens": 1792,
+    "cost_usd": null
+  },
+  "scope": "actual CLI availability probe; not full model/fixture qualification",
+  "previous_cli": {
+    "version": "0.142.5",
+    "status": "model rejected by service"
+  },
+  "global_configuration_modified": false
+}
