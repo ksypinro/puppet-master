@@ -81,6 +81,10 @@ Other app operations remain target- and task-scoped. The runtime reports host po
 
 `replay` reads journal records in chronological order. It does not execute commands or launch processes. It is not branching model replay and does not reproduce video or browser state.
 
+## Core browsing
+
+The driver starts a separate Chrome held to a list of sites, reads pages, and uses the mouse and keyboard in it; [core browsing](core-browsing.md) describes the operations, approvals and limits. It is qualified on local test pages with and without a visible window, not on particular websites. No model has been evaluated with it yet.
+
 ## Phase 7 browser and native profiles
 
 Phase 7 is complete for the initial scoped Chromium route and owned native/rich-composer profiles. Implemented and fixture-qualified surfaces include dialogs, same-origin and cross-origin/OOPIF frame clicks, popup authorization, waits/cancellation, upload/download flows, native window handoff, and the AX native-form recipe. Headed/headless browser tests, seven crash boundaries, native form acceptance and native picker cancellation/handback pass. This qualification does not extend to unrelated applications or daily-profile consent/extension routes. See [public operations and constraints](../../../runtime/macos-driver/browser/README.md). `profile.reconcile` and `profile.native.reconcile` support observation-only profile recovery; arbitrary native actions still have no automatic reconciliation command.

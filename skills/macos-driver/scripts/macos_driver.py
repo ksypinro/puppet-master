@@ -58,26 +58,21 @@ def forward(binary: Path, arguments: list[str]) -> int:
         return 2
 
 
-def main() -> int:
+def select_binary() -> tuple[Path | None, str]:
+    """Return the runtime to use, or None and the reason there is none."""
     if platform.system() != "Darwin":
-        print("macos-driver requires macOS.", file=sys.stderr)
-        return 2
+        return None, "macos-driver requires macOS."
 
     configured_binary = os.environ.get("MACOS_DRIVER_BINARY")
     if configured_binary:
         binary = Path(configured_binary).expanduser()
         if not binary.is_absolute() or not binary.is_file() or not os.access(binary, os.X_OK):
-            print("MACOS_DRIVER_BINARY must name an absolute executable file.", file=sys.stderr)
-            return 2
-        return forward(binary, sys.argv[1:])
+            return None, "MACOS_DRIVER_BINARY must name an absolute executable file."
+        return binary, ""
 
     root = runtime_root()
     if root is None:
-        print(
-            "Runtime sources are unavailable. Set MACOS_DRIVER_ROOT to the Puppet Master checkout.",
-            file=sys.stderr,
-        )
-        return 2
+        return None, "Runtime sources are unavailable. Set MACOS_DRIVER_ROOT to the Puppet Master checkout."
 
     package = root / "runtime/macos-driver"
     binaries = [
@@ -88,17 +83,19 @@ def main() -> int:
     candidates = [path for path in binaries if path.is_file() and os.access(path, os.X_OK)]
     binary = max(candidates, key=lambda path: path.stat().st_mtime_ns, default=None)
     if binary is None:
-        print(
-            "macos-driver is not built. Run: swift build --package-path "
-            f"{package} -c release",
-            file=sys.stderr,
-        )
-        return 2
+        return None, f"macos-driver is not built. Run: swift build --package-path {package} -c release"
 
     inputs = [package / "Package.swift", * (package / "Sources").rglob("*.swift"),
               * (package / "Schemas").glob("*.json")]
     if any(path.stat().st_mtime_ns > binary.stat().st_mtime_ns for path in inputs):
-        print("Runtime binary predates current sources/schema; rebuild before forwarding requests.", file=sys.stderr)
+        return None, "Runtime binary predates current sources/schema; rebuild before forwarding requests."
+    return binary, ""
+
+
+def main() -> int:
+    binary, problem = select_binary()
+    if binary is None:
+        print(problem, file=sys.stderr)
         return 2
     return forward(binary, sys.argv[1:])
 

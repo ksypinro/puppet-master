@@ -5,6 +5,7 @@ import { createHmac, randomBytes, randomUUID } from 'node:crypto';
 import { chromium } from 'playwright-core';
 import process from 'node:process';
 import {createSurfaces} from './surfaces.mjs';
+import {createCore,coreMutations} from './core.mjs';
 
 const MAX_MESSAGE = 1_048_576;
 const socketPath = process.argv[process.argv.indexOf('--socket') + 1];
@@ -46,7 +47,7 @@ function attachPage(page, targetId) {
   page.on('framedetached', () => invalidate());
   page.on('crash', invalidate);
   page.on('close', () => { state.pages.delete(targetId); if (state.selected === targetId) state.selected = null; clearRefs(); });
-  const context=page;if(!dialogContexts.has(context)){dialogContexts.add(context);context.on('dialog',dialog=>{const source=page;const pageTarget=[...state.pages.entries()].find(([,item])=>item.page===source)?.[0];if(!pageTarget)return true;const id=random();let release;const waiter=new Promise(resolve=>{release=resolve});state.dialogs.set(id,{id,targetId:pageTarget,type:dialog.type(),parentActionID:record.lastActionID,message:isDeniedHost(page.url())?null:dialog.message().slice(0,2048),dialog,release,waiter});return waiter;});page.on('dialogclosed',({dialog})=>{for(const [id,d] of state.dialogs){if(d.dialog===dialog){state.dialogs.delete(id);d.release();}}});}
+  const context=page;if(!dialogContexts.has(context)){dialogContexts.add(context);context.on('dialog',dialog=>{const source=page;const pageTarget=[...state.pages.entries()].find(([,item])=>item.page===source)?.[0];if(!pageTarget)return true;const id=random();let release;const waiter=new Promise(resolve=>{release=resolve});state.dialogs.set(id,{id,targetId:pageTarget,type:dialog.type(),parentActionID:record.lastActionID,approved:!!record.lastApproved,message:isDeniedHost(page.url())?null:dialog.message().slice(0,2048),dialog,release,waiter});return waiter;});page.on('dialogclosed',({dialog})=>{for(const [id,d] of state.dialogs){if(d.dialog===dialog){state.dialogs.delete(id);d.release();}}});}
   surfaces.watch(page,targetId);
   return record;
 }
@@ -63,28 +64,32 @@ async function openSession(payload) {
     throw coded('INVALID_REQUEST', 'target_ids must explicitly list between 1 and 32 authorized CDP target IDs.');
   }
   state.allowed = new Set(payload.target_ids);
+  const browser = await connect(endpoint, async browser => {
+    for (const context of browser.contexts()) for (const page of context.pages()) {
+      const targetId = await pageInfo(page);
+      if (targetId && state.allowed.has(targetId)) state.pages.set(targetId, attachPage(page, targetId));
+    }
+    if ([...state.allowed].some(id => !state.pages.has(id))) throw coded('TARGET_NOT_FOUND', 'One or more explicitly authorized page targets were not found.');
+  }, payload);
+  return { session_id: state.sessionId, connection_generation: state.generation, ownership: 'borrowed', browser_version: browser.version(), adapter: 'playwright-core-cdp', playwright_version: '1.63.0', authorized_target_ids: [...state.allowed] };
+}
+async function connect(endpoint, bind, downloads) {
   let browser;
   try { browser = await chromium.connectOverCDP(endpoint, { noDefaults: true, timeout: 5000 }); }
   catch (e) { state.allowed.clear(); throw coded('BROWSER_CONNECT_FAILED', 'Could not attach to the explicitly authorized loopback endpoint.'); }
   state.browser = browser; state.endpoint = endpoint; state.sessionId = random(); state.generation += 1; state.selected = null; state.pages.clear(); clearRefs();
-  browser.on('disconnected',()=>{if(state.browser===browser){state.browser=null;state.endpoint=null;state.sessionId=null;state.selected=null;state.pages.clear();clearRefs();state.dialogs.clear();state.generation+=1;}});
-  const contexts = browser.contexts();
-  for (const context of contexts) for (const page of context.pages()) {
-    const targetId = await pageInfo(page);
-    if (targetId && state.allowed.has(targetId)) state.pages.set(targetId, attachPage(page, targetId));
-  }
-  const missing = [...state.allowed].filter(id => !state.pages.has(id));
-  if (missing.length) { await closeSession(); throw coded('TARGET_NOT_FOUND', 'One or more explicitly authorized page targets were not found.'); }
-  try{await surfaces.configureDownloads(payload);}catch(error){await closeSession();throw error;}
-  return { session_id: state.sessionId, connection_generation: state.generation, ownership: 'borrowed', browser_version: browser.version(), adapter: 'playwright-core-cdp', playwright_version: '1.63.0', authorized_target_ids: [...state.allowed] };
+  browser.on('disconnected',()=>{if(state.browser===browser){state.browser=null;state.endpoint=null;state.sessionId=null;state.selected=null;state.pages.clear();state.allowed.clear();clearRefs();state.dialogs.clear();state.generation+=1;core.closeOwned().catch(()=>{});}});
+  try { await bind(browser); await surfaces.configureDownloads(downloads); } catch (error) { await closeSession(); throw error; }
+  return browser;
 }
 async function closeSession() {
-  if(state.dialogs.size)throw coded('DIALOG_PENDING','Resolve pending browser dialogs before closing the borrowed connection.');
+  if(state.dialogs.size&&!core.isOwned())throw coded('DIALOG_PENDING','Resolve pending browser dialogs before closing the borrowed connection.');
   const browser = state.browser;
-  await surfaces.close();
+  await surfaces.close().catch(error=>{if(!core.isOwned())throw error;});
   state.browser = null; state.endpoint = null; state.sessionId = null; state.selected = null; state.pages.clear(); clearRefs(); state.allowed.clear(); state.dialogs.clear(); state.generation += 1;
-  if (browser) await browser.close(); // CDP close disconnects this client; it does not own the browser process.
-  return { closed: true, ownership: 'borrowed', connection_generation: state.generation };
+  if (browser) await browser.close(); // CDP close disconnects this client; it does not end the browser process.
+  const owned = await core.closeOwned(); // Ends Chrome only when the driver started it.
+  return { closed: true, ownership: owned ? 'owned' : 'borrowed', connection_generation: state.generation };
 }
 
 function cssPath(el) {
@@ -171,6 +176,33 @@ async function clickPoint(rec,locator,frame) {
   return point;
 }
 
+/** Run one input event while watching for a dialog, which would otherwise hold it up for ever. */
+async function dialogLane(rec, task, timeout = 3000) {
+  let done = false, error;
+  task.then(() => { done = true; }, e => { done = true; error = e; });
+  const deadline = Date.now() + timeout;
+  while (!done && Date.now() < deadline) {
+    const dialog = [...state.dialogs.values()].find(d => d.targetId === rec.targetId);
+    if (dialog) return dialog.id;
+    await new Promise(r => setTimeout(r, 10));
+  }
+  if (error) throw error;
+  if (!done) throw coded('DISPATCH_UNKNOWN', 'Pointer acknowledgement timed out; do not retry.');
+  return null;
+}
+/** Each mouse method issues one protocol event, with no locator retry loop. Returns a pending dialog id, or null. */
+async function mouseClick(rec, point, options) {
+  const mouse = rec.page.mouse;
+  await mouse.move(point.x, point.y);
+  const early = await dialogLane(rec, mouse.down(options));
+  // Keep the release alive until the dialog is resolved.
+  if (early) { state.dialogs.get(early)?.waiter.then(() => mouse.up(options)).catch(() => {}); return early; }
+  return dialogLane(rec, mouse.up(options));
+}
+const submitName = saved => /^(send|submit|post)(\b|\s)/i.test(saved.name.trim());
+/** A page with a destination contract has a safer way to submit, so it must be used. */
+const requiresProfile = async (rec, saved) => submitName(saved) && await rec.page.locator('[data-destination-context]').count() > 0;
+
 async function prepareAction(payload) {
   const {rec,locator,saved,frame}=await resolveRef(payload.ref);
   if(!['fill','click','scroll','select'].includes(payload.kind))throw coded('UNSUPPORTED','Supported browser action kinds are fill, click, and scroll.');
@@ -178,15 +210,16 @@ async function prepareAction(payload) {
   if(payload.kind==='fill' && (typeof payload.text!=='string'||payload.text.length>10000||(!['textbox'].includes(saved.role)||saved.tag==='select')))throw coded('NOT_ACTIONABLE','The reference is not a supported editable control or text is invalid.');
   if(payload.kind==='select'&&(saved.tag!=='select'||typeof payload.text!=='string'))throw coded('NOT_ACTIONABLE','Select requires a select element and option value.');
   if(payload.kind==='click') {
-    if(/^(send|submit|post)(\b|\s)/i.test(saved.name.trim()))throw coded('SUBMIT_REQUIRES_PROFILE','Submission controls must use profile.submit with a prepared destination and draft.');
+    if(await requiresProfile(rec,saved))throw coded('SUBMIT_REQUIRES_PROFILE','Submission controls must use profile.submit with a prepared destination and draft.');
     if(saved.disabled)throw coded('NOT_ACTIONABLE','The observed control is disabled.');
     await clickPoint(rec,locator,frame);
   }
-  const token=random();state.preflights.set(token,{kind:payload.kind,ref:payload.ref,targetId:rec.targetId,generation:rec.documentGeneration,created:Date.now()});return {preflight_token:token,expires_in_ms:5000};
+  const consent=payload.kind==='click'?await core.consentForClick(locator,rec):null;
+  const token=random();state.preflights.set(token,{kind:payload.kind,ref:payload.ref,targetId:rec.targetId,generation:rec.documentGeneration,consent:consent?.id,created:Date.now()});return {preflight_token:token,expires_in_ms:5000,...(consent?{confirmation:consent}:{})};
 }
 async function action(payload) {
   if(payload._phase==='prepare')return prepareAction(payload);
-  if(payload._phase==='execute') {const pf=state.preflights.get(payload._preflight_token);state.preflights.delete(payload._preflight_token);if(!pf||pf.kind!==payload.kind||pf.ref!==payload.ref||pf.created+5000<Date.now())throw coded('PREFLIGHT_EXPIRED','Action preflight is missing, mismatched, or expired.');const rec=policyChecked(pf.targetId);if(rec.documentGeneration!==pf.generation)throw coded('STALE_REF','Target changed after read-only preflight.');}
+  if(payload._phase==='execute') {const pf=state.preflights.get(payload._preflight_token);state.preflights.delete(payload._preflight_token);if(!pf||pf.kind!==payload.kind||pf.ref!==payload.ref||pf.created+5000<Date.now())throw coded('PREFLIGHT_EXPIRED','Action preflight is missing, mismatched, or expired.');const rec=policyChecked(pf.targetId);if(rec.documentGeneration!==pf.generation)throw coded('STALE_REF','Target changed after read-only preflight.');if(pf.consent&&payload._user_confirmed!==pf.consent)throw coded('CONFIRMATION_REQUIRED','This action needs the user\'s approval.');}
   const {rec,locator,saved,frame}=await resolveRef(payload.ref);
   if(payload.kind==='fill') {
     if(typeof payload.text!=='string'||payload.text.length>10000) throw coded('INVALID_REQUEST','fill text must be a string of at most 10000 characters.');
@@ -200,28 +233,10 @@ async function action(payload) {
     return {dispatched:true,kind:'scroll',target_id:rec.targetId,document_generation:rec.documentGeneration};
   }
   if(payload.kind==='click') {
-    if(/^(send|submit|post)(\b|\s)/i.test(saved.name.trim()) && payload.profileSubmitPermit!==true) throw coded('SUBMIT_REQUIRES_PROFILE','Submission controls must use profile.submit with a prepared destination and draft.');
+    if(payload.profileSubmitPermit!==true && await requiresProfile(rec,saved)) throw coded('SUBMIT_REQUIRES_PROFILE','Submission controls must use profile.submit with a prepared destination and draft.');
     if(saved.disabled) throw coded('NOT_ACTIONABLE','The observed control is disabled.');
     const point=await clickPoint(rec,locator,frame);
-    // Mouse methods issue one protocol event each, with no locator retry loop.
-    // Keep the release promise alive while the independent dialog lane runs.
-    const send=async task=>{
-      let done=false,error;
-      task.then(()=>{done=true},e=>{done=true;error=e});
-      const deadline=Date.now()+3000;
-      while(!done&&Date.now()<deadline){
-        const dialog=[...state.dialogs.values()].find(d=>d.targetId===rec.targetId);
-        if(dialog)return dialog.id;
-        await new Promise(r=>setTimeout(r,10));
-      }
-      if(error)throw error;
-      if(!done)throw coded('DISPATCH_UNKNOWN','Pointer acknowledgement timed out; do not retry.');
-      return null;
-    };
-    await rec.page.mouse.move(point.x,point.y);
-    const downDialog=await send(rec.page.mouse.down({button:'left',clickCount:1}));
-    if(downDialog){const d=state.dialogs.get(downDialog);d?.waiter.then(()=>rec.page.mouse.up({button:'left',clickCount:1})).catch(()=>{});return {dispatched:true,kind:'click',pending_dialog:downDialog,verification:'not_verified'};}
-    const pendingDialog=await send(rec.page.mouse.up({button:'left',clickCount:1}));
+    const pendingDialog=await mouseClick(rec,point,{button:'left',clickCount:1});
     if(pendingDialog)return {dispatched:true,kind:'click',pending_dialog:pendingDialog,verification:'not_verified'};
     return {dispatched:true,kind:'click',target_id:rec.targetId,document_generation:rec.documentGeneration,verification:'not_verified'};
   }
@@ -250,13 +265,16 @@ async function loadOperations() {
 }
 
 const surfaces=createSurfaces({state,coded,selectedPage,policyChecked,attachPage,pageInfo,resolveRef,locatorFor});
+const core=createCore({state,coded,random,selectedPage,policyChecked,attachPage,pageInfo,isDeniedHost,clickPoint,dialogLane,mouseClick,connect,stateDirectory:path.dirname(socketPath)});
 async function dispatchOperation(request) {
   const {operation,payload={}}=request;
   if(operation==='browser.session.open') return openSession(payload);
-  if(operation==='browser.session.status') return {open:!!state.browser,session_id:state.sessionId,connection_generation:state.generation,ownership:state.browser?'borrowed':'none',authorized_target_ids:[...state.allowed],selected_target_id:state.selected,worker_pid:process.pid};
+  if(operation==='browser.session.status') return {open:!!state.browser,session_id:state.sessionId,connection_generation:state.generation,ownership:state.browser?core.isOwned()?'owned':'borrowed':'none',...(core.isOwned()?{sites:core.siteLabels()}:{}),authorized_target_ids:[...state.allowed],selected_target_id:state.selected,worker_pid:process.pid};
   if(operation==='browser.session.close') return closeSession();
-  if(!state.browser) throw coded('BROWSER_SESSION_CLOSED','Open an explicitly scoped browser session first.');
-  if(surfaces.blocked()&&['browser.tabs.activate','browser.action','profile.prepare','profile.submit','browser.files.upload'].includes(operation))throw coded('HANDOFF_PENDING','Complete or cancel the native handoff before browser mutation.');
+  if(operation==='browser.launch') return core.dispatch(operation,payload);
+  if(!state.browser) throw coded('BROWSER_SESSION_CLOSED','Start Chrome with browser.launch, or open an explicitly scoped session, first.');
+  if(surfaces.blocked()&&['browser.tabs.activate','browser.action','profile.prepare','profile.submit','browser.files.upload',...coreMutations].includes(operation))throw coded('HANDOFF_PENDING','Complete or cancel the native handoff before browser mutation.');
+  if(operation==='browser.handoff.prepare') await core.focusOff(state.pages.get(state.selected)); // The handoff checks the real focus.
   const extension=await surfaces.dispatch(operation,{...payload,_request_id:request.request_id});if(extension!==undefined)return extension;
   if(operation==='browser.frames.list'){const rec=selectedPage();return rec.page.frames().map(frame=>({frame_id:frameID(rec,frame),parent_frame_id:frame.parentFrame()?frameID(rec,frame.parentFrame()):null,url_origin:isDeniedHost(frame.url())?null:origin(frame.url()),policy:isDeniedHost(frame.url())?'denied':'unknown',main:frame===rec.page.mainFrame()}));}
   if(operation==='browser.tabs.list') return Promise.all([...state.pages.entries()].map(async ([targetId,p])=>{
@@ -264,11 +282,12 @@ async function dispatchOperation(request) {
     return isDeniedHost(url)?{target_id:targetId,selected:targetId===state.selected,policy:'denied'}:{target_id:targetId,url_origin:origin(url),title:await p.page.title().catch(()=>''),selected:targetId===state.selected,policy:'unknown'};
   }));
   if(operation==='browser.tabs.select') { if(typeof payload.target_id!=='string')throw coded('INVALID_REQUEST','target_id is required.'); const p=allowedPage(payload.target_id); if(isDeniedHost(p.page.url()))throw coded('POLICY_DENIED','Host policy denies browser interaction with this protected service.'); state.selected=payload.target_id; return {selected_target_id:payload.target_id,url_origin:new URL(p.page.url()).origin}; }
-  if([...state.dialogs.values()].some(d=>d.targetId===state.selected)&&['browser.observe','browser.action','profile.prepare','profile.submit'].includes(operation))throw coded('DIALOG_PENDING','Resolve the pending dialog before inspecting or acting.');
+  if([...state.dialogs.values()].some(d=>d.targetId===state.selected)&&['browser.observe','browser.action','browser.navigate','profile.prepare','profile.submit'].includes(operation))throw coded('DIALOG_PENDING','Resolve the pending dialog before inspecting or acting.');
+  const answer=await core.dispatch(operation,payload);if(answer!==undefined)return answer;
   if(operation==='browser.observe') return observe(payload);
   if(operation==='browser.action') return action(payload);
   if(operation==='browser.dialog.list') return [...state.dialogs.values()].map(d=>({dialog_id:d.id,target_id:d.targetId,type:d.type,message:d.message}));
-  if(operation==='browser.dialog.handle') {const d=state.dialogs.get(payload.dialog_id);if(!d)throw coded('DIALOG_NOT_FOUND','Pending dialog was not found.');policyChecked(d.targetId);if(!['accept','dismiss'].includes(payload.decision))throw coded('INVALID_REQUEST','decision must be accept or dismiss.');if(payload._phase==='prepare'){const token=random();state.preflights.set(token,{kind:'dialog',dialog:d.id,created:Date.now()});return {preflight_token:token,parent_action_id:d.parentActionID};}const pf=state.preflights.get(payload._preflight_token);state.preflights.delete(payload._preflight_token);if(!pf||pf.dialog!==d.id||pf.created+5000<Date.now())throw coded('PREFLIGHT_EXPIRED','Dialog permit expired.');if(payload.decision==='accept')await d.dialog.accept(payload.prompt_text);else await d.dialog.dismiss();state.dialogs.delete(d.id);d.release();return {handled:true,dialog_id:d.id,decision:payload.decision};}
+  if(operation==='browser.dialog.handle') {const d=state.dialogs.get(payload.dialog_id);if(!d)throw coded('DIALOG_NOT_FOUND','Pending dialog was not found.');policyChecked(d.targetId);if(!['accept','dismiss'].includes(payload.decision))throw coded('INVALID_REQUEST','decision must be accept or dismiss.');if(payload._phase==='prepare'){const consent=payload.decision==='accept'?core.consentForDialog(d,policyChecked(d.targetId)):null,token=random();state.preflights.set(token,{kind:'dialog',dialog:d.id,consent:consent?.id,created:Date.now()});return {preflight_token:token,parent_action_id:d.parentActionID,...(consent?{confirmation:consent}:{})};}const pf=state.preflights.get(payload._preflight_token);state.preflights.delete(payload._preflight_token);if(!pf||pf.dialog!==d.id||pf.created+5000<Date.now())throw coded('PREFLIGHT_EXPIRED','Dialog permit expired.');if(pf.consent&&payload._user_confirmed!==pf.consent)throw coded('CONFIRMATION_REQUIRED','This answer needs the user\'s approval.');if(payload.decision==='accept')await d.dialog.accept(payload.prompt_text);else await d.dialog.dismiss();state.dialogs.delete(d.id);d.release();return {handled:true,dialog_id:d.id,decision:payload.decision};}
   if(operation.startsWith('profile.')) return profileOperation(operation,payload);
   throw coded('UNSUPPORTED','Browser operation is not implemented.');
 }
@@ -350,7 +369,7 @@ async function profileOperation(operation,payload) {
   throw coded('UNSUPPORTED','Supported profile operations are inspect, prepare, submit, and reconcile.');
 }
 
-const mutationOperations=new Set(['browser.tabs.activate','browser.action','browser.dialog.handle','browser.files.upload','profile.prepare','profile.submit']);
+const mutationOperations=new Set(['browser.tabs.activate','browser.action','browser.dialog.handle','browser.files.upload','profile.prepare','profile.submit',...coreMutations]);
 function payloadFingerprint(payload){const clean=Object.fromEntries(Object.entries(payload).filter(([k])=>!k.startsWith('_')).sort(([a],[b])=>a.localeCompare(b)));return digestDraft(JSON.stringify(clean));}
 async function dispatch(request){
   if(!mutationOperations.has(request.operation))return dispatchOperation(request);
@@ -364,21 +383,21 @@ async function dispatch(request){
   const permit=state.preflights.get(payload._preflight_token);
   if(payload._phase!=='execute'||!permit||permit.session!==state.sessionId||permit.operation!==request.operation||permit.fingerprint!==payloadFingerprint(payload))throw coded('PREFLIGHT_EXPIRED','Mutation permit does not bind these inputs and this connection.');
   const target=state.refs.get(payload.ref)?.targetId||state.operationResults.get(payload.prepare_token)?.targetId||payload.target_id||state.selected;
-  const rec=state.pages.get(target);if(rec&&payload._journal_action_id)rec.lastActionID=payload._journal_action_id;
+  const rec=state.pages.get(target);if(rec&&payload._journal_action_id){rec.lastActionID=payload._journal_action_id;rec.lastApproved=request.operation==='profile.submit'||!!payload._user_confirmed;}
   return dispatchOperation(request);
 }
 
 async function requestLine(line) {
-  let id;
-  try { const req=JSON.parse(line); id=req.request_id; if(!id||typeof req.operation!=='string'||!req.payload||typeof req.payload!=='object')throw coded('INVALID_REQUEST','Request requires request_id, operation, and payload.'); const result=await dispatch(req); return JSON.stringify({request_id:id,ok:true,result}); }
-  catch(e) { return JSON.stringify({request_id:id??null,ok:false,error:{code:e.code||'BROWSER_WORKER_ERROR',message:String(e.message||e).slice(0,2048)}}); }
+  let id,operation;
+  try { const req=JSON.parse(line); id=req.request_id; operation=req.operation; if(!id||typeof req.operation!=='string'||!req.payload||typeof req.payload!=='object')throw coded('INVALID_REQUEST','Request requires request_id, operation, and payload.'); const result=await dispatch(req); return JSON.stringify({request_id:id,ok:true,result}); }
+  catch(e) { return JSON.stringify({request_id:id??null,ok:false,error:{code:e.code||'BROWSER_WORKER_ERROR',message:String(e.message||e).slice(0,2048),...(coreMutations.includes(operation)?{dispatch:e.dispatch||'not_dispatched'}:{})}}); }
 }
 
 await mkdir(path.dirname(socketPath),{recursive:true,mode:0o700});
 const parent=await lstat(path.dirname(socketPath)); if(!parent.isDirectory()||parent.uid!==process.getuid()||(parent.mode&0o077)!==0)throw new Error('socket parent directory must be private (0700)');
 try { const prior=await lstat(socketPath); if(!prior.isSocket()||prior.uid!==process.getuid())throw new Error('refusing to replace a non-owned socket path'); const active=await new Promise(resolve=>{const probe=createConnection(socketPath);let settled=false;const finish=value=>{if(!settled){settled=true;probe.destroy();resolve(value)}};probe.once('connect',()=>finish(true));probe.once('error',()=>finish(false));setTimeout(()=>finish(false),250)});if(active)throw new Error('browser worker already owns the requested socket');await unlink(socketPath); } catch(e) { if(e.code!=='ENOENT')throw e; }
 await loadDraftKey();await loadOperations();
-const server=net.createServer(socket=>{let buffer='',handled=false;socket.setTimeout(15000,()=>socket.destroy());socket.setEncoding('utf8');socket.on('data',chunk=>{if(handled)return;buffer+=chunk;if(Buffer.byteLength(buffer)>MAX_MESSAGE){socket.end(JSON.stringify({ok:false,error:{code:'REQUEST_TOO_LARGE',message:'request exceeds 1 MiB'}})+'\n');return;}const i=buffer.indexOf('\n');if(i<0)return;const line=buffer.slice(0,i);buffer='';handled=true;requestLine(line).then(reply=>socket.end(reply+'\n'));});});
+const server=net.createServer(socket=>{let buffer='',handled=false;socket.setTimeout(45000,()=>socket.destroy());socket.setEncoding('utf8');socket.on('data',chunk=>{if(handled)return;buffer+=chunk;if(Buffer.byteLength(buffer)>MAX_MESSAGE){socket.end(JSON.stringify({ok:false,error:{code:'REQUEST_TOO_LARGE',message:'request exceeds 1 MiB'}})+'\n');return;}const i=buffer.indexOf('\n');if(i<0)return;const line=buffer.slice(0,i);buffer='';handled=true;requestLine(line).then(reply=>socket.end(reply+'\n'));});});
 server.listen(socketPath,()=>chmod(socketPath,0o600));
 async function shutdown(){server.close();await closeSession().catch(()=>{});try{await unlink(socketPath)}catch{}process.exit(0)}
 process.on('SIGTERM',shutdown);process.on('SIGINT',shutdown);

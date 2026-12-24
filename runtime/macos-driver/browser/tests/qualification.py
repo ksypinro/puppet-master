@@ -13,13 +13,15 @@ def main():
     args = parser.parse_args()
     cases = []
     cuts = ['before_intent','after_intent','after_dispatch_marker','before_input','after_input','before_response','before_outcome']
-    for name, script, overrides in [('browser-headless','integration.py',{}), ('browser-headed','integration.py',{'MACOS_DRIVER_HEADED':'1'})] + [(f'crash-{cut}','integration.py',{'MACOS_DRIVER_BROWSER_FAULT':cut}) for cut in cuts] + [('native-form','native-integration.py',{}),('native-picker-handoff','native-handoff.py',{})]:
+    for name, script, overrides in [('core-browsing','core.test.mjs',{}), ('core-browsing-headed','core.test.mjs',{'MACOS_DRIVER_HEADED':'1'}), ('mcp-server','mcp_integration.py',{}), ('browser-headless','integration.py',{}), ('browser-headed','integration.py',{'MACOS_DRIVER_HEADED':'1'})] + [(f'crash-{cut}','integration.py',{'MACOS_DRIVER_BROWSER_FAULT':cut}) for cut in cuts] + [('native-form','native-integration.py',{}),('native-picker-handoff','native-handoff.py',{})]:
         env = dict(os.environ)
         for key in ('MACOS_DRIVER_HEADED','MACOS_DRIVER_BROWSER_FAULT','MACOS_DRIVER_NATIVE_HANDOFF'): env.pop(key,None)
         env.update(overrides)
         try:
-            proc = subprocess.run([sys.executable,str(HERE/script)],env=env,text=True,capture_output=True,timeout=180)
-            evidence = json.loads(proc.stdout) if proc.returncode == 0 else {'stdout':proc.stdout[-4000:],'stderr':proc.stderr[-8000:]}
+            command = ['node','--test',str(HERE/script)] if script.endswith('.mjs') else [sys.executable,str(HERE/script)]
+            proc = subprocess.run(command,env=env,text=True,capture_output=True,timeout=180)
+            passed = {'summary':[line for line in proc.stdout.splitlines() if line.startswith(('✔','ℹ pass','ℹ fail'))]} if script.endswith('.mjs') else None
+            evidence = (passed or json.loads(proc.stdout)) if proc.returncode == 0 else {'stdout':proc.stdout[-4000:],'stderr':proc.stderr[-8000:]}
             verdict = evidence.get('verdict','pass') if proc.returncode == 0 else 'fail'
         except (subprocess.TimeoutExpired,json.JSONDecodeError) as error:
             evidence = {'error':str(error)}; verdict = 'fail'

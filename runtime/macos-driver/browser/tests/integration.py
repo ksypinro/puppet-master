@@ -2,7 +2,7 @@
 """Opt-in owned-profile integration for the pinned CDP worker and Swift CLI."""
 from __future__ import annotations
 import hashlib, json, os, signal, socket, subprocess, tempfile, time, urllib.request
-import shutil, sys
+import re, shutil, sys
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -220,7 +220,7 @@ def exercise_surfaces(env, root, target_id):
     saved=request(BINARY,env,"browser.downloads.save",{"download_id":download["download_id"],"output_dir":str(root),"filename":"received.txt"})["result"]
     assert (root/"received.txt").read_bytes()==b"phase seven download\n",saved
     assert saved["sha256"]==hashlib.sha256((root/"received.txt").read_bytes()).hexdigest()
-    action_named("Enable submit confirmation")
+    action_named("Require a second step")
     snapshot=request(BINARY,env,"browser.observe",{})["result"]
     draft=next(e for e in snapshot["elements"] if e["name"]=="Message draft")
     prepared=request(BINARY,env,"profile.prepare",{"ref":draft["ref"],"text":"confirmed submission","destination":"alpha","profile":"rich-composer@1","submit_mode":"button","allow_replace":True,"idempotency_key":"confirm-prepare"})["result"]
@@ -288,7 +288,12 @@ def run() -> None:
         with fixture_log.open("w") as log:
             fixture=subprocess.Popen(["python3",str(FIXTURE),"--port",str(fixture_port),"--oracle",str(oracle),"--seed-identical"],stdout=log,stderr=log)
         browser=None
-        env=os.environ|{"MACOS_DRIVER_STATE_DIR":str(state)}
+        env=os.environ|{"MACOS_DRIVER_STATE_DIR":str(state),"MACOS_DRIVER_BROWSER_CONSENT":"deny"}
+        # A crash cut leaves an unresolved action, and browser actions have no abandon command. Only this
+        # test's own Chrome receives input, so the lease and recovery index are its own too. Native
+        # handoff sends real desktop input and therefore keeps the shared ones.
+        if not os.environ.get("MACOS_DRIVER_NATIVE_HANDOFF"):
+            home=root/"home";home.mkdir(mode=0o700);env["CFFIXED_USER_HOME"]=str(home)
         try:
             ready(f"http://127.0.0.1:{fixture_port}/health")
             cdp_port=free_port()
@@ -324,6 +329,10 @@ def run() -> None:
             draft=next(e for e in snapshot["elements"] if e["name"]=="Message draft")
             submit=next(e for e in snapshot["elements"] if e["name"]=="Submit fixture message")
             expect_error(BINARY,env,"browser.action",{"kind":"click","ref":submit["ref"],"idempotency_key":"raw-submit"},"SUBMIT_REQUIRES_PROFILE")
+            # The newer route reaches the same button, so there the user is asked. This run refuses.
+            seen=request(BINARY,env,"browser.snapshot",{"view":"controls","query":"Submit fixture message"})["result"]["snapshot"]
+            core_ref=re.search(r"\[ref=(\w+)\]",seen).group(1)
+            expect_error(BINARY,env,"browser.pointer",{"kind":"click","ref":core_ref,"idempotency_key":"core-submit"},"USER_APPROVAL_UNAVAILABLE")
             expect_error(BINARY,env,"profile.prepare",{"ref":draft["ref"],"text":"phase seven receipt","destination":"beta","submit_mode":"button","profile":"rich-composer@1","idempotency_key":"wrong-destination"},"DESTINATION_MISMATCH")
             spa=next(e for e in snapshot["elements"] if e["name"]=="SPA navigation")
             request(BINARY,env,"browser.action",{"kind":"click","ref":spa["ref"],"idempotency_key":"spa-nav"})

@@ -2594,6 +2594,193 @@
               }
             }
           ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.launch"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserLaunchPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.sites.allow"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserSitesPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.snapshot"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserSnapshotPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.text"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserTextPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.screenshot"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserScreenshotPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.navigate"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserNavigatePayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.tabs.create"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserTabCreatePayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.tabs.close"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserTabClosePayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.pointer"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserPointerPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.keys"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserKeysPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.fill"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserFillPayload"
+                }
+              }
+            }
+          ]
         }
       ]
     },
@@ -3109,6 +3296,345 @@
       "required": [
         "target_id",
         "allow_foreground",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    },
+    "browserLaunchPayload": {
+      "type": "object",
+      "properties": {
+        "sites": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "profile": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "maxLength": 32
+        },
+        "headless": {
+          "type": "boolean"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "sites",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    },
+    "browserSitesPayload": {
+      "type": "object",
+      "properties": {
+        "sites": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "sites",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    },
+    "browserSnapshotPayload": {
+      "type": "object",
+      "properties": {
+        "view": {
+          "enum": [
+            "screen",
+            "controls",
+            "page"
+          ]
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "max_chars": {
+          "type": "integer",
+          "minimum": 500,
+          "maximum": 200000
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "browserTextPayload": {
+      "type": "object",
+      "properties": {
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50000000
+        },
+        "max_chars": {
+          "type": "integer",
+          "minimum": 500,
+          "maximum": 200000
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "browserScreenshotPayload": {
+      "type": "object",
+      "properties": {
+        "full_page": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "browserNavigatePayload": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "go": {
+          "enum": [
+            "back",
+            "forward",
+            "reload"
+          ]
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "idempotency_key"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "url"
+          ]
+        },
+        {
+          "required": [
+            "go"
+          ]
+        }
+      ]
+    },
+    "browserTabCreatePayload": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "url",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    },
+    "browserTabClosePayload": {
+      "type": "object",
+      "properties": {
+        "target_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "target_id",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    },
+    "browserPointerPayload": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "click",
+            "double",
+            "right",
+            "hover",
+            "drag",
+            "wheel"
+          ]
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "to_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "to_x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "to_y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "dx": {
+          "type": "integer",
+          "minimum": -20000,
+          "maximum": 20000
+        },
+        "dy": {
+          "type": "integer",
+          "minimum": -20000,
+          "maximum": 20000
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "kind",
+        "idempotency_key"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "ref"
+          ]
+        },
+        {
+          "required": [
+            "x",
+            "y"
+          ]
+        }
+      ]
+    },
+    "browserKeysPayload": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "press": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "idempotency_key"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "text"
+          ]
+        },
+        {
+          "required": [
+            "press"
+          ]
+        }
+      ]
+    },
+    "browserFillPayload": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "value": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10000
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "ref",
+        "value",
         "idempotency_key"
       ],
       "additionalProperties": false

@@ -16,6 +16,8 @@ struct Envelope<T: Encodable>: Encodable {
 struct DriverError: Error, LocalizedError {
     let code: String
     let message: String
+    /// Set when the browser worker knows whether input could have reached the page.
+    var dispatch: String? = nil
     var errorDescription: String { message }
 }
 
@@ -465,6 +467,73 @@ enum DriverRequestDecoder {
         case "browser.handoff.complete", "browser.handoff.cancel":
             try keys(payload, required: ["handoff_token"], allowed: ["handoff_token"])
             _ = try string(payload, "handoff_token", max: 128)
+        case "browser.launch":
+            try keys(payload, required: ["sites", "idempotency_key"], allowed: ["sites", "url", "profile", "headless", "idempotency_key"])
+            try sites(payload)
+            try optionalString(payload, "url", max: 2048)
+            if payload["profile"] != nil {
+                let profile = try string(payload, "profile", max: 32)
+                guard profile.range(of: "^[a-z0-9][a-z0-9-]*$", options: .regularExpression) != nil else { throw DriverError(code: "INVALID_REQUEST", message: "profile must use lowercase letters, digits and hyphens.") }
+            }
+            try optionalBoolean(payload, "headless")
+            _ = try string(payload, "idempotency_key", max: 256)
+        case "browser.sites.allow":
+            try keys(payload, required: ["sites", "idempotency_key"], allowed: ["sites", "idempotency_key"])
+            try sites(payload)
+            _ = try string(payload, "idempotency_key", max: 256)
+        case "browser.snapshot":
+            try keys(payload, required: [], allowed: ["view", "query", "max_chars"])
+            if payload["view"] != nil, !["screen", "controls", "page"].contains(try string(payload, "view", max: 16)) { throw DriverError(code: "INVALID_REQUEST", message: "view must be screen, controls or page.") }
+            try optionalString(payload, "query", max: 200)
+            try optionalInteger(payload, "max_chars", 500...200_000)
+        case "browser.text":
+            try keys(payload, required: [], allowed: ["offset", "max_chars"])
+            try optionalInteger(payload, "offset", 0...50_000_000)
+            try optionalInteger(payload, "max_chars", 500...200_000)
+        case "browser.screenshot":
+            try keys(payload, required: [], allowed: ["full_page"])
+            try optionalBoolean(payload, "full_page")
+        case "browser.navigate":
+            try keys(payload, required: ["idempotency_key"], allowed: ["url", "go", "idempotency_key"])
+            guard (payload["url"] == nil) != (payload["go"] == nil) else { throw DriverError(code: "INVALID_REQUEST", message: "Give either url or go.") }
+            if payload["url"] != nil { _ = try string(payload, "url", max: 2048) }
+            else if !["back", "forward", "reload"].contains(try string(payload, "go", max: 16)) { throw DriverError(code: "INVALID_REQUEST", message: "go must be back, forward or reload.") }
+            _ = try string(payload, "idempotency_key", max: 256)
+        case "browser.tabs.create":
+            try keys(payload, required: ["url", "idempotency_key"], allowed: ["url", "idempotency_key"])
+            _ = try string(payload, "url", max: 2048)
+            _ = try string(payload, "idempotency_key", max: 256)
+        case "browser.tabs.close":
+            try keys(payload, required: ["target_id", "idempotency_key"], allowed: ["target_id", "idempotency_key"])
+            _ = try string(payload, "target_id", max: 128)
+            _ = try string(payload, "idempotency_key", max: 256)
+        case "browser.pointer":
+            try keys(payload, required: ["kind", "idempotency_key"], allowed: ["kind", "ref", "x", "y", "to_ref", "to_x", "to_y", "dx", "dy", "idempotency_key"])
+            let kind = try string(payload, "kind", max: 16)
+            guard ["click", "double", "right", "hover", "drag", "wheel"].contains(kind) else { throw DriverError(code: "INVALID_REQUEST", message: "Pointer kind is unsupported.") }
+            try point(payload, ref: "ref", x: "x", y: "y")
+            if kind == "drag" { try point(payload, ref: "to_ref", x: "to_x", y: "to_y") }
+            else if payload["to_ref"] != nil || payload["to_x"] != nil || payload["to_y"] != nil { throw DriverError(code: "INVALID_REQUEST", message: "A destination is only valid for drag.") }
+            if kind == "wheel" {
+                guard payload["dx"] != nil || payload["dy"] != nil else { throw DriverError(code: "INVALID_REQUEST", message: "wheel needs dx or dy.") }
+                try optionalInteger(payload, "dx", -20_000...20_000)
+                try optionalInteger(payload, "dy", -20_000...20_000)
+            } else if payload["dx"] != nil || payload["dy"] != nil { throw DriverError(code: "INVALID_REQUEST", message: "dx and dy are only valid for wheel.") }
+            _ = try string(payload, "idempotency_key", max: 256)
+        case "browser.keys":
+            try keys(payload, required: ["idempotency_key"], allowed: ["ref", "text", "press", "idempotency_key"])
+            guard payload["text"] != nil || payload["press"] != nil else { throw DriverError(code: "INVALID_REQUEST", message: "Give text, press or both.") }
+            try optionalString(payload, "ref", max: 64)
+            // Typed key by key, so it is shorter than browser.fill allows.
+            try optionalString(payload, "text", max: 2000)
+            try optionalString(payload, "press", max: 64)
+            _ = try string(payload, "idempotency_key", max: 256)
+        case "browser.fill":
+            try keys(payload, required: ["ref", "value", "idempotency_key"], allowed: ["ref", "value", "idempotency_key"])
+            _ = try string(payload, "ref", max: 64)
+            // An empty value clears the field.
+            guard let value = payload["value"] as? String, value.count <= 10_000 else { throw DriverError(code: "INVALID_REQUEST", message: "value must be text of at most 10000 characters.") }
+            _ = try string(payload, "idempotency_key", max: 256)
         case "browser.action":
             try keys(payload, required: ["kind", "ref", "idempotency_key"], allowed: ["kind", "ref", "text", "idempotency_key"])
             let kind = try string(payload, "kind", max: 32)
@@ -516,6 +585,36 @@ enum DriverRequestDecoder {
         default:
             throw DriverError(code: "UNSUPPORTED", message: "The requested operation is not implemented by this runtime.")
         }
+    }
+
+    private static func sites(_ payload: [String: Any]) throws {
+        guard let list = payload["sites"] as? [String], (1...50).contains(list.count), Set(list).count == list.count,
+              list.allSatisfy({ bounded($0, max: 300) && !$0.isEmpty }) else {
+            throw DriverError(code: "INVALID_REQUEST", message: "sites must contain 1 to 50 distinct site names.")
+        }
+    }
+
+    private static func point(_ payload: [String: Any], ref: String, x: String, y: String) throws {
+        if payload[ref] != nil {
+            _ = try string(payload, ref, max: 64)
+            guard payload[x] == nil, payload[y] == nil else { throw DriverError(code: "INVALID_REQUEST", message: "Give either \(ref) or a position, not both.") }
+        } else {
+            guard payload[x] != nil, payload[y] != nil else { throw DriverError(code: "INVALID_REQUEST", message: "Give \(ref), or both \(x) and \(y).") }
+            try optionalInteger(payload, x, 0...20_000)
+            try optionalInteger(payload, y, 0...20_000)
+        }
+    }
+
+    private static func optionalInteger(_ payload: [String: Any], _ key: String, _ range: ClosedRange<Int>) throws {
+        guard let value = payload[key] else { return }
+        guard let number = value as? NSNumber, CFGetTypeID(number) != CFBooleanGetTypeID(), range.contains(number.intValue), number.doubleValue == Double(number.intValue) else {
+            throw DriverError(code: "INVALID_REQUEST", message: "\(key) must be an integer from \(range.lowerBound) to \(range.upperBound).")
+        }
+    }
+
+    private static func optionalBoolean(_ payload: [String: Any], _ key: String) throws {
+        guard let value = payload[key] else { return }
+        guard let number = value as? NSNumber, CFGetTypeID(number) == CFBooleanGetTypeID() else { throw DriverError(code: "INVALID_REQUEST", message: "\(key) must be a boolean.") }
     }
 
     private static func keys(_ object: [String: Any], required: Set<String>, allowed: Set<String>) throws {

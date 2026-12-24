@@ -104,6 +104,7 @@ def driver_environment(state: Path) -> dict[str, str]:
     environment = {key: value for key, value in os.environ.items()
                    if not key.startswith("MACOS_DRIVER_FIXTURE_")}
     environment["MACOS_DRIVER_STATE_DIR"] = str(state)
+    environment["MACOS_DRIVER_BROWSER_CONSENT"] = "deny"  # Nobody is there to answer an alert.
     return environment
 
 

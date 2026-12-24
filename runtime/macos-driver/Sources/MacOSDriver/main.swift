@@ -323,6 +323,7 @@ struct Main {
 
     private static func dispatchBrowser(_ request: DriverRequest) throws {
         let mutating = ["browser.tabs.activate", "browser.action", "browser.dialog.handle", "browser.files.upload", "profile.prepare", "profile.submit"].contains(request.operation)
+            || CoreBrowsing.mutations.contains(request.operation)
         let lease = mutating ? try MutationLease() : nil
         defer { withExtendedLifetime(lease) {} }
         if let lease, !lease.canDispatch {
@@ -332,6 +333,8 @@ struct Main {
             recoveryIndex: NativeRecoveryIndex.production, leaseEpoch: lease?.leaseEpoch)
         var action: (id: String, existing: Bool)?
         var preflightToken: String?
+        var approval: String?
+        var settled = CoreBrowsing.mutations.contains(request.operation)
         if mutating {
             if request.operation != "browser.dialog.handle" { try journal.ensureMutationAdmission() }
             guard let key = request.payload["idempotency_key"] as? String else { throw DriverError(code: "INVALID_REQUEST", message: "Browser mutation requires idempotency_key.") }
@@ -340,12 +343,25 @@ struct Main {
             do {
                 var check = request.payload
                 check["_phase"] = "prepare"
-                let prepared = try BrowserClient.request(request, payloadOverride: check) as? [String: Any]
-                if request.operation == "browser.dialog.handle" { try journal.ensureMutationAdmission(excludingBrowserAction: prepared?["parent_action_id"] as? String) }
+                var prepared = try BrowserClient.request(request, payloadOverride: check) as? [String: Any]
+                if let question = prepared?["confirmation"] as? [String: Any], let id = question["id"] as? String, let message = question["message"] as? String {
+                    try BrowserConsent.require(message)
+                    // The first permit expired while the user was reading, so check the page again.
+                    prepared = try BrowserClient.request(request, payloadOverride: check) as? [String: Any]
+                    guard (prepared?["confirmation"] as? [String: Any])?["id"] as? String == id else {
+                        throw DriverError(code: "CONFIRMATION_CHANGED", message: "The page changed while the user was deciding. Look at it again before continuing.")
+                    }
+                    approval = id
+                }
+                if request.operation == "browser.dialog.handle" {
+                    try journal.ensureMutationAdmission(excludingBrowserAction: prepared?["parent_action_id"] as? String)
+                    // With nothing unresolved behind it, answering a dialog is an ordinary browsing step.
+                    settled = (try? journal.ensureMutationAdmission()) != nil
+                }
                 preflightToken = prepared?["preflight_token"] as? String
                 guard preflightToken != nil else { throw DriverError(code: "BROWSER_PREFLIGHT_FAILED", message: "Worker did not issue an action preflight token.") }
             }
-            let started = try journal.beginBrowserAction(requestID: request.requestID, idempotencyKey: key, encodedRequest: encoded)
+            let started = try journal.beginBrowserAction(requestID: request.requestID, idempotencyKey: key, encodedRequest: encoded, settled: settled)
             guard !started.1 else { throw DriverError(code: "BROWSER_REPLAY_REFUSED", message: "This browser mutation request was already admitted; observe and reconcile its prior result instead of replaying it.") }
             action = (started.0, false)
             if request.operation == "profile.submit", let token = request.payload["prepare_token"] as? String {
@@ -357,20 +373,23 @@ struct Main {
                 }
             }
             if request.operation == "profile.submit" { browserFaultCut("after_intent") }
-            try journal.markDispatchPossible(actionID: started.0, requestID: request.requestID)
+            if !settled { try journal.markDispatchPossible(actionID: started.0, requestID: request.requestID) }
             if request.operation == "profile.submit" { browserFaultCut("after_dispatch_marker") }
         }
         do {
             var executePayload = request.payload
             if let preflightToken { executePayload["_phase"] = "execute"; executePayload["_preflight_token"] = preflightToken }
             if let action { executePayload["_journal_action_id"] = action.id }
+            if let approval { executePayload["_user_confirmed"] = approval }
             let response: Any
             if request.operation == "browser.handoff.prepare" { response = try BrowserHandoff.prepare(request) }
             else if request.operation == "browser.handoff.complete" { response = try BrowserHandoff.complete(request) }
             else { response = try BrowserClient.request(request, payloadOverride: mutating ? executePayload : nil) }
             if request.operation == "browser.downloads.save", let file = response as? [String: Any] { try journal.recordBrowserDownload(file, requestID: request.requestID) }
             if request.operation == "profile.submit" { browserFaultCut("before_outcome") }
-            if let action {
+            if let action, settled {
+                try journal.recordSettledOutcome(actionID: action.id, requestID: request.requestID, dispatch: "may_have_dispatched", outcome: "completed", code: nil)
+            } else if let action {
                 let result = response as? [String: Any]
                 let uncertainSubmit = request.operation == "profile.submit" && (result?["state"] as? String == "dispatch_possible")
                 try journal.finish(actionID: action.id, requestID: request.requestID, dispatch: "may_have_dispatched", outcome: uncertainSubmit ? "outcome_unknown" : "completed", verification: uncertainSubmit ? "not_verified" : "not_verified", message: nil)
@@ -384,7 +403,11 @@ struct Main {
             FileHandle.standardOutput.write(bytes)
             FileHandle.standardOutput.write(Data([0x0A]))
         } catch {
-            if let action {
+            if let action, settled {
+                let failure = CoreBrowsing.failure(error)
+                try? journal.recordSettledOutcome(actionID: action.id, requestID: request.requestID, dispatch: failure.dispatch, outcome: failure.outcome, code: (error as? DriverError)?.code)
+                throw failure.reported
+            } else if let action {
                 try? journal.finish(actionID: action.id, requestID: request.requestID, dispatch: "may_have_dispatched", outcome: "outcome_unknown", verification: "not_verified", message: "Browser worker returned an error after dispatch was durably marked possible.")
             }
             throw error
@@ -456,6 +479,7 @@ struct Main {
             Capability(operation: "browser.cdp", implementation: "implemented_scoped", readiness: "explicit_loopback_endpoint_and_target_ids_required", qualification: "available_untested", modelConsumption: "structured_text", hostPolicy: "protected_services_denied"),
             Capability(operation: "browser.observe", implementation: "implemented_limited", readiness: "explicitly_selected_tab_and_frame_required", qualification: "fixture_qualified_frames_and_open_shadow", modelConsumption: "structured_text", hostPolicy: "protected_services_denied"),
             Capability(operation: "browser.action", implementation: "implemented_limited", readiness: "explicitly_selected_tab_required", qualification: "fixture_qualified", modelConsumption: "structured_text", hostPolicy: "protected_services_denied"),
+            Capability(operation: "browser.core", implementation: "implemented", readiness: "node_and_chrome_required_user_approves_launch", qualification: "fixture_qualified_headless", modelConsumption: "structured_text_and_image", hostPolicy: "site_list_enforced_for_launched_chrome"),
             Capability(operation: "browser.dialog", implementation: "implemented", readiness: "pending_dialog_required", qualification: "fixture_qualified_headed_and_headless", modelConsumption: "structured_text", hostPolicy: "protected_services_denied"),
             Capability(operation: "browser.native_handoff", implementation: "implemented", readiness: axReady ? "unique_browser_window_and_native_accessibility_required" : "accessibility_permission_required", qualification: "implemented_unqualified", modelConsumption: "structured_text", hostPolicy: "protected_services_denied"),
             Capability(operation: "profile.native_form", implementation: "service_owned_v2_profile_workflow", readiness: axReady ? "service_worker_and_owned_fixture_required" : "accessibility_permission_required", qualification: "implemented_unqualified", modelConsumption: "structured_text", hostPolicy: "protected_services_denied"),

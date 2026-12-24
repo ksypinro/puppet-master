@@ -36,7 +36,7 @@ They are one toolkit, not eight independent tools. `ios-build-engineer` produces
 
 ### macOS desktop driver
 
-[`macos-driver`](skills/macos-driver) is an early native Swift implementation for permitted macOS apps. It can inspect a bounded Accessibility tree, capture one visible window, press an unambiguous semantic control, replace text in a non-secure field, journal actions, replay journal evidence, and sample basic process CPU and memory counters. The runtime is built explicitly with `swift build --package-path runtime/macos-driver -c release`; installing the skill does not build or grant macOS privacy permissions.
+[`macos-driver`](skills/macos-driver) is an early native Swift implementation for permitted macOS apps. It can inspect a bounded Accessibility tree, capture one visible window, press an unambiguous semantic control, replace text in a non-secure field, journal actions, replay journal evidence, and sample basic process CPU and memory counters. It can also start a separate Chrome, limited to sites the user approves, and let any assistant read pages and use the mouse and keyboard in it, either from a shell or through a small [MCP server](skills/macos-driver/references/core-browsing.md). The runtime is built explicitly with `swift build --package-path runtime/macos-driver -c release`; installing the skill does not build or grant macOS privacy permissions.
 
 This is an MVP slice, not the full researched plan. Browser attachment, screen recording, scroll/pointer/keyboard fallback, richer Activity Monitor metrics, and automatic recovery/evaluation remain unimplemented. The active host policy also denies `com.openai.codex` before observation, capture, or input, so this skill cannot operate the Codex app in this environment.
 

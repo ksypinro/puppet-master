@@ -36,7 +36,8 @@ enum BrowserClient {
         guard response["request_id"] as? String == request.requestID else { throw DriverError(code: "BROWSER_WORKER_IO", message: "Browser response correlation does not match the request.") }
         guard response["ok"] as? Bool == true, let result = response["result"] else {
             let error = response["error"] as? [String: Any]
-            throw DriverError(code: error?["code"] as? String ?? "BROWSER_WORKER_ERROR", message: error?["message"] as? String ?? "Browser worker rejected the request.")
+            throw DriverError(code: error?["code"] as? String ?? "BROWSER_WORKER_ERROR", message: error?["message"] as? String ?? "Browser worker rejected the request.",
+                dispatch: error?["dispatch"] as? String)
         }
         return result
     }
@@ -71,7 +72,7 @@ enum BrowserClient {
         let fd = Darwin.socket(AF_UNIX, SOCK_STREAM, 0)
         guard fd >= 0 else { throw DriverError(code: "BROWSER_WORKER_UNAVAILABLE", message: "Could not create browser worker socket.") }
         defer { Darwin.close(fd) }
-        var readTimeout = timeval(tv_sec: 15, tv_usec: 0)
+        var readTimeout = timeval(tv_sec: 40, tv_usec: 0) // Starting Chrome and opening its first page.
         _ = setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &readTimeout, socklen_t(MemoryLayout<timeval>.size))
         var address = sockaddr_un()
         address.sun_family = sa_family_t(AF_UNIX)
@@ -99,12 +100,14 @@ enum BrowserClient {
             }
         }
         var data = Data()
-        var byte: UInt8 = 0
+        var chunk = [UInt8](repeating: 0, count: 65_536)
         while data.count <= 1_048_576 {
-            let count = Darwin.read(fd, &byte, 1)
+            let count = Darwin.read(fd, &chunk, chunk.count)
+            if count < 0 && errno == EINTR { continue }
             if count <= 0 { break }
-            if byte == 0x0A { break }
-            data.append(byte)
+            // One reply per connection, ended by a newline.
+            if let end = chunk[..<count].firstIndex(of: 0x0A) { data.append(contentsOf: chunk[..<end]); break }
+            data.append(contentsOf: chunk[..<count])
         }
         guard !data.isEmpty, data.count <= 1_048_576 else { throw DriverError(code: "BROWSER_WORKER_IO", message: "Browser worker returned no bounded response.") }
         guard let object = try JSONSerialization.jsonObject(with: data) as? [String: Any] else { throw DriverError(code: "BROWSER_WORKER_IO", message: "Browser worker response was malformed.") }

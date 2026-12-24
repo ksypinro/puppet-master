@@ -154,7 +154,7 @@ def _run_integrated(root, recording_ms, model_media=False):
     state.mkdir(mode=0o700)
     oracle_directory = tempfile.TemporaryDirectory(prefix='phase10-oracle-')
     oracle = Path(oracle_directory.name) / 'oracle.jsonl'
-    env = os.environ | {'MACOS_DRIVER_STATE_DIR': str(state),
+    env = os.environ | {'MACOS_DRIVER_BROWSER_CONSENT': 'deny', 'MACOS_DRIVER_STATE_DIR': str(state),
                         'MACOS_DRIVER_FIXTURE_ORACLE_PATH': str(oracle)}
     subprocess.run(['open', '-n', '-a', str(fixture), '--env',
                     f'MACOS_DRIVER_FIXTURE_ORACLE_PATH={oracle}'], check=True)

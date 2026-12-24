@@ -20,7 +20,7 @@ PAGE = b"""<!doctype html><meta charset=utf-8><title>Driver Web Fixture</title>
 <label for=draft>Draft</label><div id=draft role=textbox aria-label="Message draft" contenteditable=true></div>
 <button id=save>Save draft</button><button id=submit>Submit fixture message</button>
 <label for=native-draft>Native form draft</label><textarea id=native-draft></textarea><button id=native-submit>Submit native form</button>
-<button id=confirm-submit>Enable submit confirmation</button><button id=alert>Open alert dialog</button><button id=prompt>Open prompt dialog</button><label>Upload file<input type=file id=upload></label><a href=/download download>Download fixture file</a><output id=upload-status></output>
+<button id=confirm-submit>Require a second step</button><button id=alert>Open alert dialog</button><button id=prompt>Open prompt dialog</button><label>Upload file<input type=file id=upload></label><a href=/download download>Download fixture file</a><output id=upload-status></output>
 <button id=spa>SPA navigation</button><button id=dialog>Open confirm dialog</button><button id=popup>Open popup</button>
 <output id=status>Ready</output><ol id=receipts aria-label="Accepted messages"></ol>
 <fixture-shadow></fixture-shadow><iframe title="Fixture frame" src="/frame"></iframe>

@@ -355,7 +355,9 @@ final class Journal {
         }
     }
 
-    func beginBrowserAction(requestID: String, idempotencyKey: String, encodedRequest: Data) throws -> (String, Bool) {
+    /// `settled` records the action from the start as "may have been sent, not verified". Use it only
+    /// for steps that later work may follow without recovery; a crash then leaves a true record and no fence.
+    func beginBrowserAction(requestID: String, idempotencyKey: String, encodedRequest: Data, settled: Bool = false) throws -> (String, Bool) {
         journalLock.lock(); defer { journalLock.unlock() }
         guard !requestID.isEmpty, requestID.count <= 128, !idempotencyKey.isEmpty, idempotencyKey.count <= 256 else {
             throw DriverError(code: "INVALID_REQUEST", message: "Browser mutation requires bounded request and idempotency identifiers.")
@@ -378,16 +380,33 @@ final class Journal {
             let attemptID = UUID().uuidString.lowercased()
             try run(
                 "INSERT INTO actions(action_id,request_id,idempotency_key,request_fingerprint,state,dispatch,created_at,run_id,session_id,episode_id,attempt_id) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
-                values: [actionID, requestID, keyedFingerprint(idempotencyKey), fingerprint, "intent_committed", "not_yet_attempted", timestamp, RuntimeCorrelation.runID, RuntimeCorrelation.sessionID, episodeID, attemptID]
+                values: [actionID, requestID, keyedFingerprint(idempotencyKey), fingerprint, settled ? CoreBrowsing.unverified : "intent_committed", settled ? "may_have_dispatched" : "not_yet_attempted", timestamp, RuntimeCorrelation.runID, RuntimeCorrelation.sessionID, episodeID, attemptID]
             )
-            try insertEvent(actionID: actionID, requestID: requestID, episodeID: episodeID, attemptID: attemptID, type: "browser.action.intent_committed", details: "{\"dispatch\":\"not_yet_attempted\"}", timestamp: timestamp)
+            if settled { try run("UPDATE actions SET outcome=? WHERE action_id=?", values: [CoreBrowsing.unverified, actionID]) }
+            try insertEvent(actionID: actionID, requestID: requestID, episodeID: episodeID, attemptID: attemptID, type: "browser.action.intent_committed", details: settled ? "{\"dispatch\":\"may_have_dispatched\"}" : "{\"dispatch\":\"not_yet_attempted\"}", timestamp: timestamp)
             try execute("COMMIT")
-            if let recoveryIndex {
+            if let recoveryIndex, !settled {
                 guard let leaseEpoch else { throw DriverError(code: "LEASE_UNAVAILABLE", message: "A durable desktop lease epoch is required before indexing a browser mutation.") }
                 try recoveryIndex.register(actionID: actionID, journalDirectory: directory, leaseEpoch: leaseEpoch)
             }
             if faultPoints.contains(.afterIntentCommit) { throw DriverError(code: "JOURNAL_INJECTED_FAILURE", message: "Injected failure after durable browser action intent.") }
             return (actionID, false)
+        } catch {
+            try? execute("ROLLBACK")
+            throw error
+        }
+    }
+
+    /// Adds the result of a step begun with `settled`. If this never runs, the first record still holds.
+    func recordSettledOutcome(actionID: String, requestID: String, dispatch: String, outcome: String, code: String?) throws {
+        journalLock.lock(); defer { journalLock.unlock() }
+        let details = try JSONSerialization.data(withJSONObject: ["dispatch": dispatch, "outcome": outcome, "verification": "not_verified", "message": code as Any? ?? NSNull()], options: [.sortedKeys])
+        try execute("BEGIN IMMEDIATE")
+        do {
+            let correlation = try actionCorrelation(actionID: actionID)
+            try run("UPDATE actions SET state=?,dispatch=?,outcome=? WHERE action_id=? AND outcome=?", values: [outcome, dispatch, outcome, actionID, CoreBrowsing.unverified])
+            try insertEvent(actionID: actionID, requestID: requestID, episodeID: correlation.episodeID, attemptID: correlation.attemptID, type: "action.outcome_committed", details: String(decoding: details, as: UTF8.self), timestamp: ISO8601DateFormatter().string(from: Date()))
+            try execute("COMMIT")
         } catch {
             try? execute("ROLLBACK")
             throw error

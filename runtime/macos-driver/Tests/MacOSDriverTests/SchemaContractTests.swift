@@ -64,6 +64,20 @@ final class SchemaContractTests: XCTestCase {
         let package = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         let schema = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: package.appendingPathComponent("Schemas/macos-driver.schema.json"))) as? [String: Any])
         let operations: [(String, [String: Any])] = [
+            ("browser.launch", ["sites": ["example.com"], "url": "https://example.com/", "profile": "work", "headless": true, "idempotency_key": "k"]),
+            ("browser.sites.allow", ["sites": ["example.com", "localhost:3000"], "idempotency_key": "k"]),
+            ("browser.snapshot", ["view": "controls", "query": "Search", "max_chars": 4000]),
+            ("browser.text", ["offset": 100, "max_chars": 4000]),
+            ("browser.screenshot", ["full_page": false]),
+            ("browser.navigate", ["url": "https://example.com/", "idempotency_key": "k"]),
+            ("browser.navigate", ["go": "back", "idempotency_key": "k"]),
+            ("browser.tabs.create", ["url": "https://example.com/", "idempotency_key": "k"]),
+            ("browser.tabs.close", ["target_id": "target-1", "idempotency_key": "k"]),
+            ("browser.pointer", ["kind": "click", "ref": "e12", "idempotency_key": "k"]),
+            ("browser.pointer", ["kind": "drag", "ref": "e12", "to_x": 10, "to_y": 20, "idempotency_key": "k"]),
+            ("browser.pointer", ["kind": "wheel", "x": 10, "y": 20, "dy": -300, "idempotency_key": "k"]),
+            ("browser.keys", ["ref": "f1e2", "text": "words", "press": "Enter", "idempotency_key": "k"]),
+            ("browser.fill", ["ref": "e12", "value": "", "idempotency_key": "k"]),
             ("browser.wait", ["ref": "snapshot:1", "predicate": "visible", "timeout_ms": 100]),
             ("browser.cancel", ["request_id": "waiting-1"]),
             ("browser.popups.list", [:]),
