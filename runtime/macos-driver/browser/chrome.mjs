@@ -37,6 +37,8 @@ export async function launchChrome({ stateDirectory, profile, headless, proxyPor
     `--proxy-server=http://127.0.0.1:${proxyPort}`, '--proxy-bypass-list=<-loopback>',
     // WebRTC would otherwise send data around the proxy.
     '--force-webrtc-ip-handling-policy=disable_non_proxied_udp', '--webrtc-ip-handling-policy=disable_non_proxied_udp',
+    // Chrome stops drawing a page, and slows its timers, when its window is covered or on another space.
+    '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling',
     ...(headless ? ['--headless=new', '--window-size=1280,900'] : []), 'about:blank',
   ], { stdio: 'ignore' });
   let exited = false;

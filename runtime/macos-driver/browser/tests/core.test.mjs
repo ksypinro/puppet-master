@@ -33,6 +33,8 @@ const pages = {
     <iframe src=/frame width=300 height=80></iframe><output id=out>nothing</output>
     <div style=height:3000px></div><button onclick="out.textContent='far'">Far button</button>
     <script>window.n=0;const out=document.getElementById('out')</script>`,
+  '/frames': `<title>Frames</title><p id=seen></p><script>let frames=0,ticks=0;const draw=()=>{frames++;requestAnimationFrame(draw)};draw();
+    setInterval(()=>{ticks++;document.getElementById('seen').textContent=frames+' '+ticks},100)</script>`,
   '/second': '<title>Second</title><h1>Second heading</h1><a href=/>Home link</a>',
   '/frame': '<button onclick="this.textContent=\'Frame clicked\'">Frame button</button><p>Frame words</p>',
   '/long': `<title>Long</title><h1>Top line</h1>${'<p>Filler line</p>'.repeat(400)}<p>Bottom line</p>`,
@@ -255,6 +257,17 @@ test('downloads are kept and can be saved', async () => {
 test('a page that never answers does not end the session', async () => {
   const slow = await good('browser.navigate', { url: `${home}/slow` }); assert.equal(slow.loaded, false); assert.equal(slow.reason, 'timeout');
   assert.equal((await open('/')).loaded, true);
+});
+
+test('a page keeps drawing while its window is on another space', { skip: headless && 'needs MACOS_DRIVER_HEADED=1; it switches spaces for a few seconds' }, async () => {
+  await open('/frames');
+  const seen = async () => (await read('browser.text')).text.trim().split(' ').map(Number), wait = ms => new Promise(done => setTimeout(done, ms));
+  const cover = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', [`--user-data-dir=${path.join(root, 'cover')}`, '--no-first-run', '--no-default-browser-check', '--start-fullscreen', 'about:blank'], { stdio: 'ignore' });
+  try {
+    await wait(6000); const [frames, ticks] = await seen(); await wait(3000); const [later, laterTicks] = await seen();
+    // Without the start options Chrome draws nothing here and runs timers once a second.
+    assert.ok(later - frames > 60, `${later - frames} frames in 3 s`); assert.ok(laterTicks - ticks > 20, `${laterTicks - ticks} timer runs in 3 s`);
+  } finally { cover.kill('SIGTERM'); await new Promise(done => cover.once('exit', done)); }
 });
 
 test('closing ends the Chrome that the driver started', async () => {

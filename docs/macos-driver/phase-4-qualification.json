@@ -213,7 +213,7 @@
     "runtime/macos-driver/Tests/MacOSDriverTests/NativeInvalidationTests.swift": "a48b4f917eaf29a406c813f1a34054967b8926482408a9d3c261b699cb513e11",
     "runtime/macos-driver/Tests/MacOSDriverTests/NativeKeyActionTests.swift": "d25a54644782fe82f69a5ab7362a0340cc0aeac10d28a6a6353d8dcf0cac40b9",
     "runtime/macos-driver/Tests/MacOSDriverTests/NativeLegacyMigrationTests.swift": "409e057a25652772b3fd852b125c85c773ce2cf32badd093ca31168a92a4f303",
-    "runtime/macos-driver/Tests/MacOSDriverTests/NativeLifecycleTests.swift": "2b8c59a424e90823538d58851e6b4b3cc3ba7767bfe24ab28505bc8316c2e5a3",
+    "runtime/macos-driver/Tests/MacOSDriverTests/NativeLifecycleTests.swift": "1d60292a3b2a56a3c7e41cf48a106968f15e604026226895411ad0ba9d31957e",
     "runtime/macos-driver/Tests/MacOSDriverTests/NativeLostJournalRecoveryTests.swift": "3e2e1f187d1f284f667ba3d623eadea1830cd76d812ada92740d40545f9b29c4",
     "runtime/macos-driver/Tests/MacOSDriverTests/NativeMenuBoundaryTests.swift": "d045561b39be08b8f2d4b0242084d5d9a08fdec6b833b64cb0e83438918522cf",
     "runtime/macos-driver/Tests/MacOSDriverTests/NativeObservationTests.swift": "226052f7a1fa8c9d7759a66b2e33588c9590dcc477cacec4f6cae6d3f3dc2022",
@@ -243,14 +243,14 @@
     "runtime/macos-driver/Tests/MacOSDriverTests/Support/NativeSemanticFixture.swift": "eb1aa553000dcef39be7792b3ce20329e1b0da13803f085f053ba5acfae5c340",
     "runtime/macos-driver/Tests/MacOSDriverTests/SystemAXBoundaryTests.swift": "68b9a56d0423d5337c80bfd216e52b53f315560012196efeac8408d42ffecb82",
     "runtime/macos-driver/browser/README.md": "1a9719cccda0fdb23234f30700217c4c5fdc0ff18a55adc0a9d231e43a348410",
-    "runtime/macos-driver/browser/chrome.mjs": "b30e4448b67777a155007f0a0fe93bb6c76c152406037f4bd6ebce368fc727a5",
+    "runtime/macos-driver/browser/chrome.mjs": "525be4af24b1839ee9150ee75ac9838b595d668e2697c54b2b741025225eaa54",
     "runtime/macos-driver/browser/consent.mjs": "e3eb88d6fb9ff98cd3f0e35a000b3b625ea6b735f1455f66335954ce6fb39207",
     "runtime/macos-driver/browser/core.mjs": "4cf82bfdb4665b362c1e384538c32f92a24c1d4d72cec771372fa7fe7c52c370",
     "runtime/macos-driver/browser/package-lock.json": "c1e7c97985d3b6f809396330ed2587fc8336065523bed42a6b2bbadf503eaec6",
     "runtime/macos-driver/browser/package.json": "9f35cef0d7caa8102f570b0c847ca29833fb3b529eac10eb142b802c812d4d89",
     "runtime/macos-driver/browser/sites.mjs": "a7fecdef45540924d60a3efee54b5c68a87b8e0c2a17b3c82125dbf0b8161708",
     "runtime/macos-driver/browser/surfaces.mjs": "a1b9fae6b53c5f9dfe1f8bca0d85f0ef4e46fbfd1367b40984cbed51ee76ffb4",
-    "runtime/macos-driver/browser/tests/core.test.mjs": "46af57f63d2885ed713ba3e2880c090a46d9448b43d7adf6404f697e1d5e56a2",
+    "runtime/macos-driver/browser/tests/core.test.mjs": "60be3bce23454fe017f3076d6b760090516038867c17884258f36b343a38209c",
     "runtime/macos-driver/browser/tests/integration.py": "c3c3a46e11813326af1c46c63317723360c8fff384b1a59338f1d914a6842d03",
     "runtime/macos-driver/browser/tests/mcp_integration.py": "924c6e14eb36f40f0c3cdc06cabdf6937516a42822163b871f7c0c67af85c0d6",
     "runtime/macos-driver/browser/tests/native-handoff.py": "9571621fe657fb6ce970123c1cd2389079b2a32ce0c1d51810cd6a94545daf94",
@@ -259,7 +259,7 @@
     "runtime/macos-driver/browser/tests/qualification.py": "8dfa23fd82d3d958bf149ae49e77179dcfc76b225d9bebe053196ffa3a5610ed",
     "runtime/macos-driver/browser/worker.mjs": "323b6c860457680d9b41bc0e31ef3c69e21880401ac6fe3f7e7696a0ec1e47a4",
     "skills/macos-driver/SKILL.md": "6fad4ab20d67ac411097fe28a5f3b7e15c3c9df8f08fe3f8613eab52a806f180",
-    "skills/macos-driver/references/core-browsing.md": "f9e2440e7e3b51102d4de967af2cf37bcecff395047efd7717219e046e6cdeec",
+    "skills/macos-driver/references/core-browsing.md": "07fb6b827a4478f075d7ff071ab2c88561369a219705a960c1a19f2f56ffb3ba",
     "skills/macos-driver/references/replay-and-evaluations.md": "91a1d6b8f9b060cd8fb9cf7e97723d0e3ad36e1b905972676f9086cdbb3c9815",
     "skills/macos-driver/references/runtime-status.md": "61d20c59969c89971c7a5f5b8d42110c6cf3161dd2207a6e27eb9f74c11d3af5",
     "skills/macos-driver/scripts/browser_mcp.py": "47e467755b23ec0448c1129b0a6178ed77586ab11e7c0aa872f8a9c7773bdb96",
@@ -354,7 +354,7 @@
     "application_acceptance": "not_established",
     "contract_id": "K-expected-unknown-v1",
     "evidence_reports": [
-      "/Users/samin/Documents/Puppet Master/evals/macos-driver/phase4/runs/2026-12-24-k-core-browsing-offline/phase4-qualification.json"
+      "/Users/samin/Documents/Puppet Master/evals/macos-driver/phase4/runs/2026-12-25-hidden-window-offline-3/phase4-qualification.json"
     ],
     "required_tests": [
       "NativeInputDispatcherTests/testLostInputIPCRemainsUnknown",
@@ -382,12 +382,12 @@
   "native_route_qualified": false,
   "phase4_complete": false,
   "real_apps_qualified": false,
-  "recorded_at": "2026-12-24T02:59:26.085869+00:00",
+  "recorded_at": "2026-12-25T07:34:58.846498+00:00",
   "release_ready": false,
   "reports": [
     {
-      "path": "/Users/samin/Documents/Puppet Master/evals/macos-driver/phase4/runs/2026-12-24-k-core-browsing-offline/phase4-qualification.json",
-      "sha256": "ff6d2959ac4fac3579927e5b83a84429f10711f0f8ef8c267fe0c4006c515043",
+      "path": "/Users/samin/Documents/Puppet Master/evals/macos-driver/phase4/runs/2026-12-25-hidden-window-offline-3/phase4-qualification.json",
+      "sha256": "f6f0f80af4be62c3f84c4253cf201940d7b13cf17a7b0427bbba883b5f2c9daf",
       "suite": "offline",
       "verdict": "pass"
     },

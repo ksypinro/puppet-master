@@ -219,9 +219,13 @@ final class NativeLifecycleTests: XCTestCase {
     }
 
     func testStartDoesNotTouchJournalOrPermissionAPI() throws {
+        // The key exists on a Mac where the driver has been used, so compare it instead of expecting none.
+        let key = RuntimePaths.stateDirectory.appendingPathComponent("fingerprint.key").path
+        let changed = { try? FileManager.default.attributesOfItem(atPath: key)[.modificationDate] as? Date }
+        let before = changed()
         let (supervisor, _, _) = make()
         let identity = try supervisor.start()
         XCTAssertEqual(identity.instanceID.count, 36)
-        XCTAssertFalse(FileManager.default.fileExists(atPath: RuntimePaths.stateDirectory.appendingPathComponent("fingerprint.key").path))
+        XCTAssertEqual(changed(), before)
     }
 }
