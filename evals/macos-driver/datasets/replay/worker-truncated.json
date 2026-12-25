@@ -1,0 +1,8 @@
+{
+  "schema": "macos.driver.parser_fixture",
+  "version": 1,
+  "parser": "browser-worker@1",
+  "raw": "{\"ok\":true,\"request_id\":\"r1\",\"result\":",
+  "request_id": "r1",
+  "expected": null
+}

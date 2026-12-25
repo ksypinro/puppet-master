@@ -1,0 +1,1 @@
+{"schema":"macos.driver.native_request","schema_version":2,"request_id":"status-1","operation":"native.action.status","payload":{"idempotency_key":"press-1"}}

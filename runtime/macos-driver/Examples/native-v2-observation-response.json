@@ -1,0 +1,68 @@
+{
+  "schema": "macos.driver.native_observation_response",
+  "schema_version": 2,
+  "request_id": "observe-1",
+  "result": {
+    "generation": 1,
+    "scope": {
+      "description": "window:main",
+      "maximum_depth": 12,
+      "maximum_nodes": 100,
+      "maximum_pages": 20,
+      "page_size": 16
+    },
+    "nodes": [
+      {
+        "token": "node-1",
+        "role": "AXTextField",
+        "attributes": [
+          {
+            "name": "AXValue",
+            "availability": "redacted"
+          },
+          {
+            "name": "AXTitle",
+            "availability": "failed",
+            "failure": {
+              "context": "attribute_read",
+              "kind": "timeout",
+              "native_code": -25204
+            }
+          }
+        ],
+        "actions": [
+          "AXPress"
+        ],
+        "child_count": 2,
+        "continuation_token": "random-opaque-token",
+        "ref": {
+          "producer_id": "producer-demo",
+          "session_epoch": "session-demo",
+          "worker_epoch": "worker-demo",
+          "process_generation": "process-demo",
+          "window_token": "window-token-demo",
+          "element_token": "element-token-demo",
+          "snapshot_generation": 1,
+          "subtree_generation": 1,
+          "expires_at_monotonic_ns": 999999999999999
+        }
+      }
+    ],
+    "coverage": {
+      "verdict": "incomplete",
+      "visited_nodes": 1,
+      "truncation_reasons": [
+        "child_read_failure"
+      ],
+      "failures": [
+        {
+          "context": "child_read",
+          "kind": "nativeFailure",
+          "native_code": -25200,
+          "node_ordinal": 1,
+          "child_index": 1
+        }
+      ]
+    }
+  }
+}

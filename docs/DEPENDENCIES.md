@@ -10,12 +10,12 @@ Check this machine:
 python3 tools/doctor.py
 ```
 
-## Required
+## Required for the iOS/Xcode skills
 
 | Dependency | Version | Why | Without it |
 |---|---|---|---|
 | **macOS** | any current | Xcode toolchain is macOS-only | Nothing works |
-| **Python** | 3.9+ | All helper scripts | Nothing works |
+| **Python** | 3.9+ | Installed skill helper scripts | Helpers cannot run |
 | **Full Xcode** | 14+ recommended | `xcrun`, `simctl`, `xcodebuild`, `lldb` | Nothing works |
 
 ### Python 3.9 is the floor, and it is already installed
@@ -29,9 +29,9 @@ shlex  shutil  signal  socket  statistics  struct  subprocess  sys  tempfile
 threading  time  types  typing  unittest  uuid  xml
 ```
 
-The only non-stdlib import is `lldb`, which is provided by Xcode's embedded Python inside the LLDB process — not from PyPI, and not something you install. `lldb-code-state-debugger` is deliberately split for this reason: the client runs on your `python3` using stdlib only, and the worker runs inside LLDB's own interpreter. That avoids the system-Python binding mismatch that breaks most LLDB automation.
+Installed skill helpers use the standard library; the local Xcode-provided `lldb` module is imported only by the debugger worker inside LLDB's embedded Python, not from PyPI. `lldb-code-state-debugger` is deliberately split for this reason: the client runs on your `python3` using stdlib only, and the worker runs inside LLDB's own interpreter. That avoids the system-Python binding mismatch that breaks most LLDB automation.
 
-The whole tree compiles under **macOS system Python 3.9.6** at `/usr/bin/python3`, which ships with the Xcode Command Line Tools. So if you have Xcode, you have a working interpreter. CI enforces the 3.9 floor.
+CI syntax-checks installed helpers against Python 3.9. Contributor-only macOS evaluation tools have a separate Python requirement below; syntax compilation alone does not prove an interpreter can execute those tools.
 
 ### Full Xcode, not the Command Line Tools
 
@@ -49,6 +49,14 @@ sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
 ```
 
 `xctrace`, the Instruments templates, and the iOS Simulator runtimes ship **only** with full Xcode. `ios-instruments-profiler` cannot work without them, and no workaround exists — `xctrace` is not redistributable.
+
+## Native macOS driver and contributor evaluations
+
+The `macos-driver` wrapper retains Python 3.9 compatibility. Its native runtime uses macOS 15+ APIs and a Swift 6 source build with the macOS SDK, Apple frameworks and system SQLite. Full iOS Simulator/Xcode tooling is not an inherent requirement for a future prebuilt core runtime; distributable artifacts remain pending Phase 11. The current qualification covers the recorded Apple-silicon host and specific operations, not every version above the API floor.
+
+Browser support requires an explicitly configured Chromium/CDP route, Node.js and the locked `playwright-core` dependency under `runtime/macos-driver/browser`; acquisition is explicit and separate from `install.sh`. Contributor replay/evaluation code requires Python 3.10+, and the Codex CLI transport and model-media lane require **Python 3.11+** for standard-library `tomllib`. Independent MP4 decoding and PNG derivative previews require locally installed `ffmpeg`/`ffprobe`. Model evaluations require the selected provider's existing authentication; installation and offline replay make no model calls.
+
+These repository-only tools do not add Python packages to installed helpers. `tools/check_imports.py` scans their local modules as well as installed helpers, rather than incorrectly identifying imports such as `host` and `safeio` as third-party packages. See the [runtime](../runtime/macos-driver/README.md), [evaluation runner](../evals/macos-driver/README.md) and [Phase 10 lanes](macos-driver/phase-10-runner.md) for commands and qualification boundaries.
 
 ## Optional
 

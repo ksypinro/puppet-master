@@ -2,7 +2,9 @@
 
 ## Minimum record for a manual investigation
 
-An agent following direct CLI recipes can maintain this record in task-owned Markdown or JSON. No service is necessary for an initial investigation. A future automated backend should validate the same fields rather than rely on prose. Unknown values are null with a reason, not zero or empty success.
+The helpers automate command evidence and selected target/snapshot fields; an agent maintains experiment intent, checkpoint/UI links, build/symbol provenance, and controller ownership in task-owned Markdown or JSON. No service is necessary. Unknown values are null with a reason, not zero or empty success.
+
+`capture` persists successful and failed attempt manifests, raw streams, identity checks, timestamps, and artifact SHA-256 when available. Query CLI results include snapshot hashes checked before/after the query and command provenance; `--evidence-dir` persists raw streams. Without that flag raw query streams are temporary and `rawEvidenceStored` is false. Preserve them for reproducible investigations. The runner uses a 64 MiB per-stream threshold checked while running (brief disk overshoot is possible); output beyond the parsing limit is rejected. This threshold does not bound the native `.memgraph` artifact: budget capture disk space separately.
 
 **Experiment:** question; expected lifetime/metric; explicit app/process/runtime domain; warm-up and repeat policy; completion predicates; permitted operations; comparison conditions; pause/disk/output limits.
 
@@ -21,7 +23,7 @@ Do not collapse these into a single success flag:
 | Dimension | Values and meaning |
 |---|---|
 | Capability | qualified, available_untested, documented, unavailable, unknown |
-| Execution | completed, failed, denied, timed_out, cancelled, not_run |
+| Execution | CLI operation `ok` means completed; failed, crashed, timed-out, or a more specific capture/target reason remain distinct |
 | Parse | recognized, partial, unrecognized, not_attempted |
 | Coverage | selected scope, known omissions, filters, history and metadata availability |
 | Conclusion | observed, inferred, inconclusive, unsupported, not_captured |
@@ -40,7 +42,7 @@ Every bounded result records requested scope, matched count if known, returned c
 
 ## Proposed service interface
 
-The following are logical operations for a future CLI/JSON/MCP adapter, not callable tools shipped with this skill:
+These are service-level names, not shipped MCP tools. Several have CLI implementations (`resolve`, `capture`, `summary`, `diff`, `layout`, `paths`, `history`); a persistent controller, scenario service, leases, and pagination remain future integration work:
 
 | Logical operation | What it provides |
 |---|---|

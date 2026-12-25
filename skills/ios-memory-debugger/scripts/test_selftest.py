@@ -17,6 +17,7 @@ import stat
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -81,8 +82,9 @@ class ArtifactClassification(unittest.TestCase):
         plist = util.classify_artifact(self.dir / "plist.memgraph")
         self.assertEqual(mem["status"], "ok")
         self.assertEqual(plist["status"], "ok")
-        self.assertTrue(mem["fullStackHistory"])
-        self.assertFalse(plist["fullStackHistory"])
+        self.assertIsNone(mem["fullStackHistory"])
+        self.assertIsNone(plist["fullStackHistory"])
+        self.assertNotEqual(mem["historyFormatHint"], plist["historyFormatHint"])
 
 
 class SignalDetection(unittest.TestCase):
@@ -110,10 +112,10 @@ class LeaksExitSemantics(unittest.TestCase):
                      ["--debug=layout"], ["--trace=0x1"], ["--traceTree=0x1"]):
             self.assertFalse(util.exit_carries_finding(mode), mode)
 
-    def test_exit_one_means_leaks_only_for_carrying_modes(self):
+    def test_exit_one_without_recognized_summary_is_unknown(self):
         found = util.interpret_leaks(
             {"exit": 1, "stdout": "", "stderr": "", "timedOut": False}, [])
-        self.assertEqual(found["finding"], "leaks-found")
+        self.assertEqual(found["finding"], "unknown")
 
     def test_exit_zero_in_a_noncarrying_mode_is_unknown_not_clean(self):
         """The trap: --referenceTree returns 0 on a graph with four leaks."""
@@ -180,18 +182,11 @@ class DominatorLineParsing(unittest.TestCase):
     ])
 
     def _rows(self):
-        rows, stack = [], []
-        for line in self.SAMPLE.splitlines():
-            m = dom.DOM_LINE.match(line)
-            self.assertIsNotNone(m, line)
-            width = len(m.group("indent"))
-            while stack and stack[-1][0] >= width:
-                stack.pop()
-            rows.append({"depth": len(stack), "rest": m.group("rest"),
-                         "size": dom.parse_size(m.group("size")),
-                         "count": int(m.group("count"))})
-            stack.append((width, len(rows) - 1))
-        return rows
+        result = {"stdout": self.SAMPLE, "stderr": "", "exit": 0, "timedOut": False}
+        with patch.object(dom, "run", return_value=result):
+            rows = dom._dominator_rows(Path("/test.memgraph"))
+        return [{"depth": r["depth"], "rest": r["text"], "size": r["retainedBytes"],
+                 "count": r["count"]} for r in rows]
 
     def test_every_line_parses(self):
         self.assertEqual(len(self._rows()), 7)
@@ -235,12 +230,13 @@ class HistoryModes(unittest.TestCase):
 
 
 class GraphChecks(unittest.TestCase):
-    """Only with --graph. Requires macOS and Xcode."""
-    graph: Path = None
+    """Only with --graph or MEMGRAPH_TEST_GRAPH. Requires compatible Apple readers."""
+    graph: Path = (Path(os.environ["MEMGRAPH_TEST_GRAPH"]).expanduser().resolve()
+                   if os.environ.get("MEMGRAPH_TEST_GRAPH") else None)
 
     def setUp(self):
         if not self.graph:
-            self.skipTest("no --graph supplied")
+            self.skipTest("no --graph or MEMGRAPH_TEST_GRAPH supplied")
 
     def test_real_graph_classifies_and_probes_clean(self):
         info = util.require_graph(self.graph)

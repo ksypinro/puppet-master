@@ -1,5 +1,5 @@
 cff-version: 1.4.0
-title: "Puppet Master: Composable Agent Skills for iOS Simulator and Device Control"
+title: "Puppet Master: Composable Agent Skills for iOS and macOS Control"
 message: "If you use these skills in your work, please cite this repository."
 type: software
 authors:
@@ -9,16 +9,16 @@ authors:
 repository-code: "https://github.com/ksypinro/puppet-master"
 url: "https://github.com/ksypinro/puppet-master"
 abstract: >-
-  Four composable Agent Skills that give LLM coding agents an evidence-based
-  closed loop over iOS applications: Simulator UI automation with verified
-  postconditions, native view hierarchy capture with geometry and constraints,
-  LLDB code-state root-cause analysis, and Instruments performance measurement
-  with bounded, reproducible evidence. Conforms to the Agent Skills open
-  specification and installs into Claude Code, Codex, Cline, and other
-  compatible agent runtimes.
+  Eight composable Agent Skills that give coding agents evidence-based workflows
+  for iOS development and macOS desktop control. The macOS driver is an early
+  native Swift MVP for bounded Accessibility observation, scoped screenshots,
+  semantic actions, process sampling, and a durable local journal. Conforms to
+  the Agent Skills open specification and installs into Claude Code, Codex,
+  Cline, and other compatible agent runtimes.
 keywords:
   - agent-skills
   - ios
+  - macos
   - simulator
   - xcode
   - lldb

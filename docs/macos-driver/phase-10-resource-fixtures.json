@@ -1,0 +1,61 @@
+{
+  "schema": "macos.driver.phase10.resource_fixture_smoke",
+  "version": 1,
+  "recorded_at": "2026-09-29T12:07:54.012287+00:00",
+  "host": {
+    "os_version": "26.5.1",
+    "architecture": "arm64"
+  },
+  "verdict": "pass",
+  "runs": [
+    {
+      "mode": "idle",
+      "duration_seconds": 0.2608,
+      "operations": 11,
+      "pid": 2953,
+      "temporary_file_removed": true,
+      "wall_ms": 261
+    },
+    {
+      "mode": "cpu",
+      "duration_seconds": 0.25,
+      "operations": 442627346250,
+      "pid": 2953,
+      "temporary_file_removed": true,
+      "wall_ms": 250
+    },
+    {
+      "mode": "memory",
+      "duration_seconds": 0.2598,
+      "operations": 11,
+      "pid": 2953,
+      "temporary_file_removed": true,
+      "wall_ms": 260
+    },
+    {
+      "mode": "file",
+      "duration_seconds": 0.2745,
+      "operations": 11,
+      "pid": 2953,
+      "temporary_file_removed": true,
+      "wall_ms": 276
+    },
+    {
+      "mode": "network",
+      "duration_seconds": 0.2669,
+      "operations": 1468,
+      "pid": 2953,
+      "temporary_file_removed": true,
+      "wall_ms": 267
+    }
+  ],
+  "worker_sha256": "5eb64cdc7fb7e62216a28b6ceef94c8f842c89418675164a7b7cb7f3b93b26dc",
+  "limits": {
+    "seconds_each": 0.25,
+    "memory_touched_bytes": 16777216,
+    "file_bytes": 1048576,
+    "network_peer": "loopback only"
+  },
+  "scope": "owned fixture integrity/cleanup smoke; not Activity Monitor validation or observer-overhead benchmark",
+  "storage_pressure_variant": "not_run; current data volume was at 97% capacity"
+}

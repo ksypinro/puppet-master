@@ -1,0 +1,21 @@
+{
+  "schema": "macos.driver.phase4_scope",
+  "authorization_id": "user-reopened-k-owned-2026-10-17",
+  "allowed_suites": [
+    "semantic",
+    "input",
+    "text",
+    "composite",
+    "faults",
+    "apps",
+    "regression",
+    "environment"
+  ],
+  "expires_at": "2026-10-18T01:36:28.671058+00:00",
+  "reopened_deferred_case_ids": [
+    "A01-REAL-textedit_create_save",
+    "A01-REAL-finder_create_rename_open",
+    "A01-REAL-calculator_expression",
+    "A01-REAL-display_input_geometry_hardware"
+  ]
+}

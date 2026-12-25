@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Verify that every script in this repository imports the standard library only.
+"""Check installed helpers and contributor tools for undeclared imports.
 
-The stdlib-only guarantee is why install.sh never touches the network and why CI
-needs no install step. It is easy to break by accident in review, so it is
-enforced here. See docs/DEPENDENCIES.md for the rationale.
+Installed skill helpers use the standard library, with the Xcode-provided lldb
+module allowed only in its embedded worker. The scan also covers contributor
+evaluation and fixture code, where repository-local imports are expected. This
+keeps local modules from being misreported as third-party dependencies. See
+docs/DEPENDENCIES.md for the split and rationale.
 
     python3 tools/check_imports.py
 
-Exit status: 0 if clean, 1 if a third-party import is found.
+Exit status: 0 if clean, 1 if an import is neither standard-library,
+toolchain-provided, nor resolvable as a repository-local module.
 """
 
 from __future__ import annotations
@@ -17,7 +20,8 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SCAN_DIRS = ("skills", "tools")
+SCAN_DIRS = ("skills", "tools", "evals/macos-driver/harness", "evals/macos-driver/tests",
+             "runtime/macos-driver/browser/tests", "runtime/macos-driver/Fixtures")
 
 # Provided by Xcode's embedded Python inside the LLDB process, never from PyPI.
 # lldb-code-state-debugger splits its client and worker precisely so that only
@@ -30,7 +34,7 @@ STDLIB_FALLBACK = {
     "__future__", "abc", "argparse", "ast", "asyncio", "base64", "binascii",
     "bisect", "builtins", "bz2", "calendar", "cmath", "cmd", "codecs",
     "collections", "colorsys", "concurrent", "configparser", "contextlib",
-    "copy", "csv", "ctypes", "dataclasses", "datetime", "decimal", "difflib",
+    "contextvars", "copy", "csv", "ctypes", "dataclasses", "datetime", "decimal", "difflib",
     "dis", "email", "enum", "errno", "faulthandler", "fcntl", "filecmp",
     "fileinput", "fnmatch", "fractions", "ftplib", "functools", "gc", "getopt",
     "getpass", "gettext", "glob", "gzip", "hashlib", "heapq", "hmac", "html",
@@ -87,16 +91,19 @@ def main() -> int:
     violations: list[str] = []
 
     for path in files:
-        for name in sorted(imported_names(path) - allowed):
+        # Contributor-only Codex transport requires Python 3.11. Installed skill
+        # helpers retain their Python 3.9 boundary; do not allow tomllib there.
+        per_file = allowed | ({'tomllib'} if path == REPO_ROOT / 'evals/macos-driver/harness/codex_host.py' else set())
+        for name in sorted(imported_names(path) - per_file):
             violations.append(f"{path.relative_to(REPO_ROOT)}: {name}")
 
     if violations:
-        print("Third-party imports found. See docs/DEPENDENCIES.md.\n")
+        print("Unresolved non-local imports found. See docs/DEPENDENCIES.md.\n")
         for violation in violations:
             print(f"  {violation}")
         return 1
 
-    print(f"stdlib-only verified across {len(files)} files")
+    print(f"stdlib and local imports verified across {len(files)} files")
     return 0
 
 

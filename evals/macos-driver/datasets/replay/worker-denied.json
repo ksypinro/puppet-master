@@ -1,0 +1,15 @@
+{
+  "schema": "macos.driver.parser_fixture",
+  "version": 1,
+  "parser": "browser-worker@1",
+  "raw": "{\"ok\":false,\"request_id\":\"r1\",\"error\":{\"code\":\"HOST_POLICY_DENIED\",\"message\":\"Target denied.\"}}",
+  "request_id": "r1",
+  "expected": {
+    "ok": false,
+    "request_id": "r1",
+    "error": {
+      "code": "HOST_POLICY_DENIED",
+      "message": "Target denied."
+    }
+  }
+}

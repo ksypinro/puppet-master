@@ -1,0 +1,9 @@
+{
+  "schema": "macos.driver.phase10.integrated_smoke",
+  "version": 1,
+  "recorded_at": "2026-09-29T11:58:42.651485+00:00",
+  "verdict": "fail",
+  "error_class": "AssertionError",
+  "error_code": null,
+  "scope": "owned synthetic native fixture; no real app content"
+}

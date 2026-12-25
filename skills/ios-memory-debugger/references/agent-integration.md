@@ -2,9 +2,9 @@
 
 ## Portable execution model
 
-An agent needs file reading, a permitted local command runner, and access to the selected evidence. Read SKILL.md and route to the relevant reference. No proprietary model SDK or conversation state is required. The skill package contains instructions, not an executable memory service; current commands run on the Mac with the Apple toolchain.
+An agent needs file reading, a permitted local command runner, and access to the selected evidence. Read SKILL.md and relevant references. No proprietary model SDK or conversation state is required. The package contains Python CLI helpers and instructions, but no persistent memory service or MCP server. Apple readers run on the Mac beside the artifacts.
 
-A host with skill discovery can load the folder through its own supported mechanism. An agent without that mechanism can be told to read the entrypoint by absolute path and resolve the linked references relative to it. A cloud or chat-only LLM needs a local executor or a human-provided validated export. Installing this draft into a particular agent's global configuration is a separate deployment choice, not a prerequisite for reviewing or manually using it.
+A host with skill discovery can load the folder through its supported mechanism. Otherwise, read the entrypoint by absolute path and resolve linked references relative to it. A cloud or chat-only LLM needs a local executor or a human-provided validated export. Installing this skill into an agent's global configuration is a separate deployment choice, not a prerequisite for manual use.
 
 An example handoff prompt is: “Read the ios-memory-debugger SKILL.md at the supplied path. Investigate why this selected feature's objects remain after dismissal. Use the established target/session and supplied artifacts. Do not relaunch, change source or expose raw contents. Return observed owners, uncertainties and the next discriminating check.” Replace the feature with the user's actual scope; do not prefill imaginary app types.
 
@@ -21,7 +21,7 @@ An example handoff prompt is: “Read the ios-memory-debugger SKILL.md at the su
 
 Resolve the actual installed sibling skill paths; do not assume they are always adjacent. If a skill or driver is missing, report the evidence it would supply and use an authorized available equivalent where possible. Missing UI automation should not block offline analysis of a supplied graph.
 
-The memory skill owns point-in-time ownership questions; the profiler owns interval allocation behavior. Existing toolkit descriptions may mention memory under profiling. This is complementary routing, not a reason to run both stacks for every query. This draft does not modify the existing five skills or their discovery settings.
+The memory skill owns point-in-time ownership questions; the profiler owns interval allocation behavior. This is complementary routing, not a reason to run both for every query. Using this skill does not modify other skill installations or discovery settings.
 
 ## Shared session and capture barrier
 
@@ -43,13 +43,13 @@ The final result combines scenario verification, memory facts, explanation, comp
 
 ## Optional CLI and MCP backend design
 
-For repeated unattended use, implement the logical operations in the evidence contract as one deterministic local engine, then expose them over CLI JSON or MCP. Avoid separate business logic per agent. Capability discovery, artifact validation, parsers, evidence storage and bounded queries belong in the engine; hypothesis selection and explanation belong in the agent.
+For unattended integration, reuse the CLI JSON helpers and tested parsers; do not duplicate their business logic per agent. A future MCP adapter can expose the same operations. Remaining controller work includes target leases, cancellation coordination, checkpoint/build evidence joins, and pagination. Hypothesis selection and explanation belong in the agent.
 
 Use operation-specific inputs rather than arbitrary shell text. Bind every object query to an immutable snapshot hash. Stream output locally, preserve stderr, enforce limits, and return recognized/partial/unrecognized parsing separately from process execution. A future whole-graph index must record root/edge completeness before advertising dominators or exact retained bytes.
 
 The protocol should support cancellation and a capture lease, but neither implies the target was restored. Return verified cleanup disposition or unknown. An MCP connection must not grant more process or content access than the local executor already permits.
 
-Build this in stages: offline graph inspection with error fixtures; controlled Simulator capture and driver coordination; signed device test diagnostics; then narrowly justified lifecycle probes or deeper extraction. This package does not implement those service stages.
+Qualify in stages: offline graph inspection and error fixtures; controlled Simulator capture and driver coordination; signed device diagnostics; then justified lifecycle probes. The package implements offline queries and one-shot local capture orchestration, not a qualified device service or automatic scenario controller. See [validation](validation.md).
 
 ## Acceptance tests for the design and future implementation
 

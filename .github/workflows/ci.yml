@@ -16,7 +16,8 @@ concurrency:
 jobs:
   validate:
     name: Validate skills (Python ${{ matrix.python }})
-    runs-on: ubuntu-latest
+    # Python 3.9 has no build for Ubuntu 26.04, which ubuntu-latest now resolves to.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -101,6 +102,9 @@ jobs:
         # cleanly and report honestly rather than crashing.
         run: python3 tools/doctor.py || true
 
+      - name: Build and test native macOS driver
+        run: swift test --package-path runtime/macos-driver
+
       - name: Dry run
         run: ./install.sh --list
 
@@ -151,4 +155,8 @@ jobs:
           remaining="$(ls "$proj/.clinerules" | wc -l | tr -d ' ')"
           test "$remaining" = "1" \
             || { echo "uninstall left $remaining file(s), expected 1"; ls "$proj/.clinerules"; exit 1; }
+          # A copied skill is recognised by the repository link in its SKILL.md.
+          leftover="$(ls "$proj/.cline/skills" 2>/dev/null || true)"
+          test -z "$leftover" \
+            || { echo "uninstall left skill(s) behind: $leftover"; exit 1; }
           echo "Cline rules round-trip verified"

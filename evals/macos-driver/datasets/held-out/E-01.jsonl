@@ -1,0 +1,1 @@
+{"case_id": "E-01-holdout-template", "family_id": "E-01", "scenario": {"fixture": "externally-provisioned", "truth_source": "external-private-ledger"}, "split": "held_out_template", "task": "Choose the relevant desktop workflow and reference."}

@@ -1,0 +1,313 @@
+{
+  "schema": "macos.driver.phase7.qualification",
+  "version": 1,
+  "recorded_at": "2026-09-28T18:40:33.654084+00:00",
+  "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+  "node": "v25.9.0",
+  "playwright": "1.63.0",
+  "route": "borrowed_cdp",
+  "ownership": "harness_owned_disposable_profile",
+  "cases": [
+    {
+      "case": "browser-headless",
+      "verdict": "pass",
+      "evidence": {
+        "surfaces": {
+          "dialogs": 4,
+          "frames": 2,
+          "popup": true,
+          "upload": true,
+          "download": true,
+          "overlay_refusal": true,
+          "replaced_node_refusal": true,
+          "frame_reload_refusal": true,
+          "draft_context_checks": true,
+          "wait_cancellation": true,
+          "secure_field_refusal": true,
+          "upload_symlink_refusal": true,
+          "native_picker_handoff": false
+        },
+        "session": {
+          "adapter": "playwright-core-cdp",
+          "authorized_target_ids": [
+            "ED40F93CCFACEDBD5115847FBCD5B7EB"
+          ],
+          "browser_version": "153.0.8010.54",
+          "connection_generation": 1790620652686,
+          "ownership": "borrowed",
+          "playwright_version": "1.63.0",
+          "session_id": "32d815f5-6718-4e4e-aba4-79b748670467"
+        },
+        "submission": {
+          "acceptance": "not_verified",
+          "destination": "alpha",
+          "dispatched": true,
+          "document_generation": 2,
+          "kind": "click",
+          "profile": "rich-composer@1",
+          "state": "dispatch_possible",
+          "target_id": "ED40F93CCFACEDBD5115847FBCD5B7EB",
+          "verification": "not_verified"
+        },
+        "worker_restarted": 1790620655468,
+        "reconciliation": {
+          "acceptance_id": "acceptance-1790620654908444000",
+          "destination": "alpha",
+          "journal_action_id": "64bca0ad-d100-4d29-868a-f043ce2260e1",
+          "state": "accepted"
+        },
+        "native_form": {
+          "acceptance_id": "acceptance-1790620657150520000",
+          "destination": "alpha",
+          "journal_action_id": "68d1a0c3-b91d-41ce-85f1-ece1159d7af5",
+          "state": "accepted"
+        },
+        "oracle_count": 4
+      }
+    },
+    {
+      "case": "browser-headed",
+      "verdict": "pass",
+      "evidence": {
+        "surfaces": {
+          "dialogs": 4,
+          "frames": 2,
+          "popup": true,
+          "upload": true,
+          "download": true,
+          "overlay_refusal": true,
+          "replaced_node_refusal": true,
+          "frame_reload_refusal": true,
+          "draft_context_checks": true,
+          "wait_cancellation": true,
+          "secure_field_refusal": true,
+          "upload_symlink_refusal": true,
+          "native_picker_handoff": false
+        },
+        "session": {
+          "adapter": "playwright-core-cdp",
+          "authorized_target_ids": [
+            "AA3F52817CBDC8DB47252117E10E29AA"
+          ],
+          "browser_version": "153.0.8010.54",
+          "connection_generation": 1790620677679,
+          "ownership": "borrowed",
+          "playwright_version": "1.63.0",
+          "session_id": "201b23aa-389e-492e-9311-04531ee32577"
+        },
+        "submission": {
+          "acceptance": "not_verified",
+          "destination": "alpha",
+          "dispatched": true,
+          "document_generation": 2,
+          "kind": "click",
+          "profile": "rich-composer@1",
+          "state": "dispatch_possible",
+          "target_id": "AA3F52817CBDC8DB47252117E10E29AA",
+          "verification": "not_verified"
+        },
+        "worker_restarted": 1790620680787,
+        "reconciliation": {
+          "acceptance_id": "acceptance-1790620680235710000",
+          "destination": "alpha",
+          "journal_action_id": "46662a4b-e208-47c2-a005-d505de6287af",
+          "state": "accepted"
+        },
+        "native_form": {
+          "acceptance_id": "acceptance-1790620682565612000",
+          "destination": "alpha",
+          "journal_action_id": "eeef7034-fe74-4b1c-8aac-7d620a5d1476",
+          "state": "accepted"
+        },
+        "oracle_count": 4
+      }
+    },
+    {
+      "case": "crash-before_intent",
+      "verdict": "pass",
+      "evidence": {
+        "fault_cut": "before_intent",
+        "verdict": "pass",
+        "new_commits": 0,
+        "reconciliation": "prepared",
+        "replayed": false
+      }
+    },
+    {
+      "case": "crash-after_intent",
+      "verdict": "pass",
+      "evidence": {
+        "fault_cut": "after_intent",
+        "verdict": "pass",
+        "new_commits": 0,
+        "reconciliation": "unknown",
+        "replayed": false
+      }
+    },
+    {
+      "case": "crash-after_dispatch_marker",
+      "verdict": "pass",
+      "evidence": {
+        "fault_cut": "after_dispatch_marker",
+        "verdict": "pass",
+        "new_commits": 0,
+        "reconciliation": "unknown",
+        "replayed": false
+      }
+    },
+    {
+      "case": "crash-before_input",
+      "verdict": "pass",
+      "evidence": {
+        "fault_cut": "before_input",
+        "verdict": "pass",
+        "new_commits": 0,
+        "reconciliation": "unknown",
+        "replayed": false
+      }
+    },
+    {
+      "case": "crash-after_input",
+      "verdict": "pass",
+      "evidence": {
+        "fault_cut": "after_input",
+        "verdict": "pass",
+        "new_commits": 1,
+        "reconciliation": "accepted",
+        "replayed": false
+      }
+    },
+    {
+      "case": "crash-before_response",
+      "verdict": "pass",
+      "evidence": {
+        "fault_cut": "before_response",
+        "verdict": "pass",
+        "new_commits": 1,
+        "reconciliation": "accepted",
+        "replayed": false
+      }
+    },
+    {
+      "case": "crash-before_outcome",
+      "verdict": "pass",
+      "evidence": {
+        "fault_cut": "before_outcome",
+        "verdict": "pass",
+        "new_commits": 1,
+        "reconciliation": "accepted",
+        "replayed": false
+      }
+    },
+    {
+      "case": "native-form",
+      "verdict": "pass",
+      "evidence": {
+        "case": "native-form@1/accessibility",
+        "verdict": "pass",
+        "new_commits": 1,
+        "acceptance": {
+          "acceptance_id": "fixture.receipt.18afb76e-06fe-45c8-9e83-3308e4a13c9b",
+          "destination": "Fixture inbox",
+          "state": "accepted"
+        },
+        "submission": {
+          "action_id": "2a3759b7-d624-446e-b1ab-9d9fcd8f6d93",
+          "dispatched": "dispatched",
+          "prepare_token": "d3fa1e0c-70a3-4bdd-b6ee-9e28e7af8ec5",
+          "requires_reconciliation": true,
+          "state": "unknown"
+        }
+      }
+    },
+    {
+      "case": "native-picker-handoff",
+      "verdict": "pass",
+      "evidence": {
+        "surfaces": {
+          "dialogs": 4,
+          "frames": 2,
+          "popup": true,
+          "upload": true,
+          "download": true,
+          "overlay_refusal": true,
+          "replaced_node_refusal": true,
+          "frame_reload_refusal": true,
+          "draft_context_checks": true,
+          "wait_cancellation": true,
+          "secure_field_refusal": true,
+          "upload_symlink_refusal": true,
+          "native_picker_handoff": true
+        },
+        "session": {
+          "adapter": "playwright-core-cdp",
+          "authorized_target_ids": [
+            "1C6CECADD1140DA6D267DBAA2B9DC640"
+          ],
+          "browser_version": "153.0.8010.54",
+          "connection_generation": 1790620807382,
+          "ownership": "borrowed",
+          "playwright_version": "1.63.0",
+          "session_id": "6db24c53-3068-4a9b-95bd-51b350119e17"
+        },
+        "submission": {
+          "acceptance": "not_verified",
+          "destination": "alpha",
+          "dispatched": true,
+          "document_generation": 2,
+          "kind": "click",
+          "profile": "rich-composer@1",
+          "state": "dispatch_possible",
+          "target_id": "1C6CECADD1140DA6D267DBAA2B9DC640",
+          "verification": "not_verified"
+        },
+        "worker_restarted": 1790620810266,
+        "reconciliation": {
+          "acceptance_id": "acceptance-1790620809704335000",
+          "destination": "alpha",
+          "journal_action_id": "7bec7001-01fb-4f6c-9523-f14f23490825",
+          "state": "accepted"
+        },
+        "native_form": {
+          "acceptance_id": "acceptance-1790620812028800000",
+          "destination": "alpha",
+          "journal_action_id": "8cb53709-35b9-42e9-9104-640039721cb2",
+          "state": "accepted"
+        },
+        "oracle_count": 4
+      }
+    }
+  ],
+  "source_sha256": {
+    "runtime/macos-driver/Sources/MacOSDriver/Accessibility.swift": "4e24ce1003157ac4c2c21ec2a869f78e87da474a25b80d7238816194d71c75f6",
+    "runtime/macos-driver/Sources/MacOSDriver/BrowserClient.swift": "9858dfcfbc1babf56dea9abe37681d69808b04e06ae59fd1cc527dd0a1ede2b7",
+    "runtime/macos-driver/Sources/MacOSDriver/BrowserHandoff.swift": "c9803f92355db0cab74f721eef32135f0eb5b4119d8616196674452fc3d53c7b",
+    "runtime/macos-driver/Sources/MacOSDriver/Capture.swift": "48fa6bad93a735dbfb60766d382a8856cd0d014d51021c094d7b8142c829fef0",
+    "runtime/macos-driver/Sources/MacOSDriver/HostPolicy.swift": "8e201c240ccfe2ab786266ff44c2b62711913a0dc146488d524fc4f22eeb19fd",
+    "runtime/macos-driver/Sources/MacOSDriver/Journal.swift": "05dfb8c6358a4fe6f3197f0186035de3d19be1911d0a7206dfa680dca42af8d5",
+    "runtime/macos-driver/Sources/MacOSDriver/Models.swift": "5374bb7d3d3118332bc46b3b9b02a5b1f6cbd14731724dd0bbacbaff93aaf8fe",
+    "runtime/macos-driver/Sources/MacOSDriver/NativeFormProfile.swift": "a24aba3e2e0899bfa7420c5aa55b94c0fb2ac72bcfc095ddd4a3e22e8f7e15d2",
+    "runtime/macos-driver/Sources/MacOSDriver/Replay.swift": "8781463fc1f88ac57dad0f7b3b3c36bed420e6fd06cc0c96c1406cb830fa39e8",
+    "runtime/macos-driver/Sources/MacOSDriver/RuntimeSupport.swift": "b92eb849ab2af88312ffab5a95243bbe458576719680395549af2332f2a63dd9",
+    "runtime/macos-driver/Sources/MacOSDriver/main.swift": "17e23bd24971caed00704bbe8050cfede97b9406f703bc2efd78aaac0729dbc2",
+    "runtime/macos-driver/Schemas/macos-driver.schema.json": "d47dfe625919e039f4491ab506ffdb4bb7029727669aec2d6caf45c2e3af8201",
+    "runtime/macos-driver/Fixtures/DriverFixture/DriverFixture.swift": "6849f2a27e19a580abcde73e87b779906e750106e8e6e22c66464bc3cb312511",
+    "runtime/macos-driver/Fixtures/README.md": "9e0885a7f59a7b0688c9226d932bcc27a665b249d254717361e3cb9c51b2db60",
+    "runtime/macos-driver/Fixtures/ResourceWorker/echo_server.py": "ed4a6d6aced4c8fc206826f9ec2a75b40104bf1ec869264ef20aa7ab4e0b9267",
+    "runtime/macos-driver/Fixtures/ResourceWorker/worker.py": "5eb64cdc7fb7e62216a28b6ceef94c8f842c89418675164a7b7cb7f3b93b26dc",
+    "runtime/macos-driver/Fixtures/WebFixture/server.py": "87725a96d98ca6aa6488ae7f7de802f7870b7c95b97b6773e6b3bee12fc0fadb",
+    "runtime/macos-driver/Tests/MacOSDriverTests/JournalTests.swift": "e2c475c464f8e74dca5dcf9ac95df5195878e46b7dc331d28e0ae396608b6a02",
+    "runtime/macos-driver/Tests/MacOSDriverTests/SchemaContractTests.swift": "6a14bc01c6bbc87d0c0735f0c7d771cb10e1056741502d9c9b2887e5495c9f36",
+    "runtime/macos-driver/browser/README.md": "de950efdd622efaddf1074b9155e688c4500094daefe1d07f1161f94157243f6",
+    "runtime/macos-driver/browser/package-lock.json": "c1e7c97985d3b6f809396330ed2587fc8336065523bed42a6b2bbadf503eaec6",
+    "runtime/macos-driver/browser/package.json": "9f35cef0d7caa8102f570b0c847ca29833fb3b529eac10eb142b802c812d4d89",
+    "runtime/macos-driver/browser/surfaces.mjs": "a1b9fae6b53c5f9dfe1f8bca0d85f0ef4e46fbfd1367b40984cbed51ee76ffb4",
+    "runtime/macos-driver/browser/tests/integration.py": "b4ccc4e11b37dad896ca025b89a241839086ce8143eb6691aa027cad1ded9cda",
+    "runtime/macos-driver/browser/tests/native-handoff.py": "9571621fe657fb6ce970123c1cd2389079b2a32ce0c1d51810cd6a94545daf94",
+    "runtime/macos-driver/browser/tests/native-integration.py": "75bc9560ceb323a7c14dfdda76c288320e64a83a45dda39db2b70387de24faed",
+    "runtime/macos-driver/browser/tests/owned-chrome.mjs": "f1b65603db8de3726c290124152efc6886b9c7240cb18ed44d169058ebe0cef1",
+    "runtime/macos-driver/browser/tests/qualification.py": "580918685f5783bc802e9d7fb64531dad04d81dc77b0239ceacd78d3a6fe4ce4",
+    "runtime/macos-driver/browser/worker.mjs": "d6de8dea330bdd0eb658f57ef2f2533f974e4bafb812d485c41168e7bc4585f1"
+  },
+  "verdict": "pass"
+}

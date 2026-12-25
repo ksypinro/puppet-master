@@ -1,7 +1,6 @@
 ---
 name: ios-memory-debugger
 description: Investigate native iOS app memory using heap snapshots, object layouts, retaining paths, allocation history, VM accounting, and repeatable lifecycle scenarios. Use for leaks, unexpected survivors, memory growth, large allocations, and analysis of supplied memgraphs. Route timeline, live code, and managed-runtime questions to their appropriate evidence sources; do not promise unrestricted access to every app or device.
-compatibility: Requires macOS, full Xcode and Python 3.9+, plus permission to inspect the target process. Simulator and local macOS capture are qualified; physical-device capture is not and must go through XCTest performance diagnostics. Allocation history requires the target to have launched with full MallocStackLogging.
 license: MIT
 metadata:
   author: Kazi Samin Yeaser
@@ -14,7 +13,7 @@ metadata:
 
 Answer a specific memory question with the strongest available evidence, identify what remains unknown, and choose the next discriminating query. This skill orchestrates Apple's own capture and readers; it is not a universal heap-access service.
 
-Apple native capture and readers require compatible macOS/Xcode tools and target permissions. Other hosts can reason over validated exports. Device capture, recorded history and runtime metadata are capability dependent.
+Requirements: macOS, compatible Apple tools, Python 3.9+, and target-inspection permission. Other hosts can reason over validated exports. Qualify live capture per target/toolchain. Devices require supplied graphs or separately qualified XCTest diagnostics. Current-allocation stacks and full allocation/free history have different prerequisites.
 
 ## Bundled scripts
 
@@ -22,26 +21,26 @@ Python 3.9+, standard library only. Resolve `SKILL_DIR` to this file's directory
 
 | Script | Role |
 |---|---|
-| `scripts/memory_capture.py` | `resolve` a process unambiguously, `probe` what it can give, `capture` with the right flags, `validate` the artifact |
+| `scripts/memory_capture.py` | `resolve` an exact process, read-only identity `probe`, explicit `capture`, artifact `validate`, and footprint `watch` |
 | `scripts/memgraph_query.py` | `summary` `classes` `objects` `layout` `paths` `diff` **`retained`** **`biggest`** `graph` `zones` `history` |
 | `scripts/memgraph_dominator.py` | dominator-tree, whole-graph and allocator analysis |
 | `scripts/memgraph_util.py` | shared classification and `leaks` exit-status interpretation |
-| `scripts/test_selftest.py` | offline self-test; no Xcode or graph needed |
+| `scripts/test_*.py` | offline regressions; optional native-graph validation in `test_selftest.py` |
 
-Use them rather than raw commands where they cover the operation. Each exists because a hand-run command fails silently in a specific, measured way:
+Use the bundled helpers where they cover the operation:
 
-- **`--fullStackHistory` is fatal without *full* `MallocStackLogging`** — exit 255 and no artifact at all. `capture` probes the mode and omits the flag rather than losing the capture.
+- **Default capture makes one structural snapshot.** `probe` reads process identity only; it does not establish capture permission or logging capability. Explicit `--history` requests one full-history capture, which can fail if full logging was not enabled. There are no hidden capture attempts, retries, or relaunches.
 - **`heap -addresses` matches the whole class name**, so a prefix returns zero at exit 0. `objects` lists real class names before reporting an empty result.
-- **`leaks` encodes the finding in its exit status for only some modes.** Every call is interpreted, never inferred from the exit code.
-- **A truncated graph aborts every Apple reader with SIGABRT**, not a clean error. Artifacts are classified before a reader sees them.
+- **Reader success and a finding are separate.** A clean leak conclusion requires a recognized summary, not an exit code or empty parser result. Query CLI exit 2 means failure; exit 3 means incomplete evidence. Objects with a recognized no-match result return 1.
+- **Reader termination does not prove graph corruption.** Preserve the actual signal and diagnostics. File signatures are format hints, not evidence that allocation history was recorded.
+- Use `--json --evidence-dir <OWNED_DIR>` for query provenance and separate raw streams. Every command has a timeout and a 64 MiB per-stream output threshold; oversized output is rejected instead of parsed as complete. Raw artifacts may contain sensitive information.
 
 ## Retained size is available
 
-`leaks --dominatorTree` is undocumented — it appears only inside another flag's
-description, and in no man page — but it computes what every "how much would
-freeing this release" question needs. Measured: 2.4 s over a 355,948-node real
-iOS app, 0.5 s over a capture taken with **no** `MallocStackLogging`, so it needs
-no instrumented relaunch.
+`leaks --dominatorTree` provides scanner-computed dominated sizes on the
+qualified fixture. It is an undocumented/version-sensitive interface: check
+the installed tool and parser output. Structural ownership analysis does not
+inherently require allocation history or an instrumented relaunch.
 
 ```sh
 python3 "$SKILL_DIR/scripts/memgraph_query.py" retained /abs/Run.memgraph 0x1030a19a0
@@ -52,7 +51,7 @@ python3 "$SKILL_DIR/scripts/memgraph_query.py" biggest  /abs/Run.memgraph
 NSMutableArray  0x1030a19a0
 referenced as: retainedCache
 own size     : 48 bytes
-DOMINATES    : 163,840 bytes across 4 allocations  (3,413x its own size)
+DOMINATES    : approximately 160 KiB across 4 allocations (display-derived)
 ```
 
 `biggest` ranks by what each node retains rather than by class total, which is
@@ -60,8 +59,11 @@ the difference between "NSMutableDictionary is numerous" and "this dictionary is
 holding 890 KB". Amplification — retained ÷ own size — finds the small object
 sitting on a large backing store.
 
-It remains a conservative scanner's view. Say **"N bytes dominated by this node
-in this capture"**, never "freeing this frees N bytes".
+Scaled native values are rounded: retain `retainedSizeText` and
+`retainedBytesApproximate`, not just the converted integer. Rankings retain
+ownership-chain members; do not add overlapping dominated totals. A dominator
+ancestor is not necessarily a direct owner. Say **"approximately N bytes
+dominated in this capture"**, never "freeing this frees N bytes".
 
 ## Choose the evidence
 
@@ -71,10 +73,11 @@ Before a first investigation on a target, read [capabilities](references/capabil
 - Record findings, compare snapshots, or consume tool output: [evidence contract](references/evidence-contract.md).
 - Plan a concrete investigation: the matching scenario in [use cases](references/use-cases.md). Search by U01–U24 or symptom.
 - Coordinate UI reproduction, LLDB, Instruments, tests, or another coding agent: [agent integration](references/agent-integration.md).
+- Validate an installation or qualification claim: [validation](references/validation.md).
 
 Reuse an existing artifact when it answers the question. Live capture is not necessary merely because the application is still running. A question about peak memory needs interval evidence; a question about why an object is alive needs reference evidence; a question about a past retaining write needs recorded events or a new debugger reproduction.
 
-Fifteen of the eighteen questions this skill answers need **no** `MallocStackLogging` at all — including retained size. Only allocation provenance, the free/alloc event stream and high-water-mark composition require it, and enabling it costs a relaunch that destroys the state under investigation. Capture structurally first, always.
+Most checkpoint ownership questions do not require allocation logging. Current-allocation stacks may exist without full event history; file magic alone proves neither. Query a selected allocation with `history <GRAPH> <ADDRESS>`. Missing events cannot be recovered retrospectively. Preserve current structural evidence before an authorized instrumented reproduction.
 
 For "does memory grow while I repeat this action", `memory_capture.py watch` samples physical footprint at sub-second resolution with no trace file and no build change. Route allocation *churn* within an interval to `ios-instruments-profiler`; footprint drift over a scenario does not need it.
 
@@ -117,7 +120,7 @@ If fixing is authorized, make the smallest evidence-supported source change and 
 
 Release only owned capture resources, verify the intended final process state, and report any unresolved stop or failed cleanup. Preserve artifacts unless the user authorizes their removal.
 
-Simulator capture and offline analysis are qualified against live processes on this toolchain. Physical-device capture is not: route it through the XCTest performance-diagnostics path in [CLI workflows](references/cli-workflows.md) and report it as unverified.
+Qualification is operation-, version-, and target-specific. The regression tests and saved macOS fixture do not qualify the revised live capture workflow on Sparrow, a Simulator runtime, or a signed device. Route devices through supplied graphs or the XCTest path in [CLI workflows](references/cli-workflows.md), and verify actual artifacts before claiming support.
 
 ## Route by symptom
 

@@ -1,0 +1,17 @@
+{
+  "schema": "macos.driver.native_receipt_replay",
+  "schema_version": 1,
+  "request_id": "action-repeat-1",
+  "historical_dispatch_receipt": {
+    "dispatch": "dispatched",
+    "outcome": "completed",
+    "verification": "verified",
+    "cleanup": "complete",
+    "emitted_units": 1,
+    "evidence_ids": ["fixture-receipt-1"]
+  },
+  "current_verification": "verified",
+  "current_evidence_ids": ["fixture-receipt-1"],
+  "legacy_incomplete": false,
+  "legacy_record": null
+}

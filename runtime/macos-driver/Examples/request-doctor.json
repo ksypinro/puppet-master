@@ -1,0 +1,7 @@
+{
+  "schema": "macos.driver.request",
+  "schema_version": 1,
+  "request_id": "doctor-check-001",
+  "operation": "system.doctor",
+  "payload": {}
+}

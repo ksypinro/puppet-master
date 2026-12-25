@@ -1,0 +1,85 @@
+{
+  "schema": "macos.driver.phase9.integrated_qualification",
+  "version": 1,
+  "recorded_at": "2026-09-28",
+  "overall_verdict": "partial",
+  "scope": "Current host and repository evidence only; this is not a release qualification.",
+  "host": {
+    "os_build": "macOS 26.5.1",
+    "architecture": "arm64"
+  },
+  "results": [
+    {
+      "area": "phase7_scoped_chromium_fixture",
+      "status": "pass",
+      "evidence": "phase-7-qualification.json",
+      "scope": "11 cases on recorded Chrome/Playwright versions, disposable fixture route; not arbitrary apps or daily profile"
+    },
+    {
+      "area": "phase8_safe_bundle_replay",
+      "status": "pass",
+      "evidence": "phase-8-9-qualification.json",
+      "scope": "Safe directory import, unknown/unsupported outcome gaps, pinned transport-envelope parsers, exact recorded branches; live reenactment unsupported"
+    },
+    {
+      "area": "phase8_offline_timeline",
+      "status": "pass",
+      "evidence": "phase-8-9-qualification.json",
+      "scope": "Escaped linked standalone HTML/JSON timeline with no executor or media loading"
+    },
+    {
+      "area": "phase9_eval_harness",
+      "status": "pass",
+      "evidence": "phase-8-9-qualification.json",
+      "scope": "Private v3 suites, scripted worlds, OpenRouter transport, independent graders, provider/media receipts, checkpoint resume, review and comparisons; implementation checks only"
+    },
+    {
+      "area": "screenshot_video_model_delivery",
+      "status": "partial",
+      "evidence": "phase-10-integrated-smoke.json",
+      "reason": "An owned native fixture window screenshot was captured and journaled. Video lifecycle and model-visible image/video delivery remain not run."
+    },
+    {
+      "area": "telemetry_attribution_and_overhead",
+      "status": "partial",
+      "evidence": "phase-10-integrated-smoke.json",
+      "reason": "Identity-bound process and host telemetry were sampled during the joined fixture workflow. No observer-overhead benchmark or Activity Monitor comparison was run."
+    },
+    {
+      "area": "sleep_wake_display_storage_pressure_permission_revocation",
+      "status": "not_run",
+      "reason": "Reserved integrated matrix cases were not executed."
+    },
+    {
+      "area": "multiple_os_app_backend_matrix",
+      "status": "not_run",
+      "reason": "Only one host and scoped fixture versions are represented."
+    },
+    {
+      "area": "provider_model_and_heldout_evaluations",
+      "status": "fail",
+      "reason": "DeepSeek V4 Flash latest cohorts: 67/72 development, 68/72 fresh held-out. Nine deterministic failures; human review not supplied.",
+      "evidence": "phase-9-model-qualification.json"
+    },
+    {
+      "area": "cross_app_ui_capture_telemetry_replay_workflow",
+      "status": "partial",
+      "evidence": "phase-10-integrated-smoke.json",
+      "reason": "One joined owned native fixture workflow passed. Cross-app workflows and video/model-media delivery remain unqualified."
+    },
+    {
+      "area": "phase10_owned_fixture_integration",
+      "status": "pass",
+      "evidence": "phase-10-integrated-smoke.json",
+      "scope": "One synthetic native window, screenshot, single fixture submission, identity-bound process metrics, host metrics, journal and offline replay; no model media delivery."
+    }
+  ],
+  "release_gate": "not_passed",
+  "limitations": [
+    "Do not infer broad app support from Phase 7 fixture evidence.",
+    "Text-only scripted model scores are recorded; no live model/media receipt or overhead qualification is claimed.",
+    "Phase 8 supported offline modes are complete. Phase 9 implementation is complete, but candidate acceptance failed and human review is pending."
+  ],
+  "updated_at": "2026-09-29",
+  "numbering": "P09 in implementation plan; Phase 10 in task tracker"
+}

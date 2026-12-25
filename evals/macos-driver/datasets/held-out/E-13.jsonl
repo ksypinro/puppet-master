@@ -1,0 +1,1 @@
+{"case_id": "E-13-holdout-template", "family_id": "E-13", "scenario": {"fixture": "externally-provisioned", "truth_source": "external-private-ledger"}, "split": "held_out_template", "task": "Use valid metric sources and sampling intervals."}

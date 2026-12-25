@@ -1,0 +1,29 @@
+{
+  "schema": "macos.driver.persistent_host_implementation_checks",
+  "recorded_at": "2026-10-04T04:55:24.519214+00:00",
+  "host": "codex-cli-mcp-fixture@2",
+  "skill_version": "1.6.8",
+  "checks": [
+    {
+      "command": "python3 -m unittest discover -s evals/macos-driver/tests",
+      "result": "passed",
+      "tests": 61
+    },
+    {
+      "command": "python3 tools/validate_skills.py --strict",
+      "result": "passed",
+      "skills": 8
+    },
+    {
+      "command": "python3 tools/check_imports.py",
+      "result": "passed",
+      "files": 94
+    }
+  ],
+  "sources": {
+    "evals/macos-driver/harness/codex_episode.py": "9cfb8353588e36ee41927399b2c52356641a7ad909a42e9f74d6b1657b2478e1",
+    "evals/macos-driver/harness/runner.py": "636e05fda1105981cfde21a70810a380f8585b38a26b7b82a64537902c6ad897",
+    "evals/macos-driver/tests/test_codex_episode.py": "72eac5197aa635e6bd0729b8296c32bd5f175022379dbc62c1628dbfb77be706"
+  },
+  "limitations": "Offline implementation checks, not full forward or human qualification."
+}

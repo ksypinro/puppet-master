@@ -1,7 +1,7 @@
 {
   "name": "puppet-master",
   "version": "1.4.0",
-  "description": "Seven composable Agent Skills for building, running, driving, inspecting, debugging, and profiling iOS apps on Simulator and device: CLI build, signing and verified launch, UI automation, native view hierarchy evidence, LLDB code-state root-cause analysis, memory graph analysis, test execution, and Instruments performance measurement.",
+  "description": "Eight composable Agent Skills for iOS engineering and early macOS desktop automation, with bounded evidence, explicit capability limits, and verify-after-action workflows.",
   "author": {
     "name": "Kazi Samin Yeaser",
     "url": "https://github.com/ksypinro"

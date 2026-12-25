@@ -1,0 +1,9 @@
+{
+  "schema": "macos.driver.request",
+  "schema_version": 1,
+  "request_id": "evidence-replay-001",
+  "operation": "evidence.replay",
+  "payload": {
+    "bundle_dir": "/tmp/macos-driver-evidence-example"
+  }
+}

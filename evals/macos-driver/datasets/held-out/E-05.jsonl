@@ -1,0 +1,1 @@
+{"case_id": "E-05-holdout-template", "family_id": "E-05", "scenario": {"fixture": "externally-provisioned", "truth_source": "external-private-ledger"}, "split": "held_out_template", "task": "Recover when the observed process or document is replaced."}

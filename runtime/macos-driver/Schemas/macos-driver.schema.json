@@ -1,0 +1,3699 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://puppet-master.dev/schemas/macos-driver/1.json",
+  "title": "Puppet Master macOS Driver Protocol v1",
+  "description": "Public JSON contract for the macos-driver executable. Nanosecond timestamps and potentially large counters are decimal strings.",
+  "$defs": {
+    "nullableString": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "decimalString": {
+      "type": "string",
+      "pattern": "^[0-9]+$",
+      "maxLength": 32
+    },
+    "baseEnvelope": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "type": "string"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "result": {}
+      },
+      "required": [
+        "schema",
+        "schema_version",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "appInfo": {
+      "type": "object",
+      "properties": {
+        "pid": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bundle_id": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "name": {
+          "type": "string"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "start_time_ns": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "start_time_clock": {
+          "type": "string"
+        },
+        "start_time_resolution_ns": {
+          "$ref": "#/$defs/decimalString"
+        },
+        "generation_token": {
+          "$ref": "#/$defs/nullableString"
+        }
+      },
+      "required": [
+        "pid",
+        "bundle_id",
+        "name",
+        "active",
+        "start_time_ns",
+        "start_time_clock",
+        "start_time_resolution_ns",
+        "generation_token"
+      ],
+      "additionalProperties": false
+    },
+    "capability": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string"
+        },
+        "implementation": {
+          "type": "string"
+        },
+        "readiness": {
+          "type": "string"
+        },
+        "qualification": {
+          "type": "string"
+        },
+        "model_consumption": {
+          "type": "string"
+        },
+        "host_policy": {
+          "type": "string",
+          "enum": [
+            "unknown",
+            "allowed",
+            "denied",
+            "protected_services_denied"
+          ]
+        }
+      },
+      "required": [
+        "operation",
+        "implementation",
+        "readiness",
+        "qualification",
+        "model_consumption",
+        "host_policy"
+      ],
+      "additionalProperties": false
+    },
+    "doctor": {
+      "type": "object",
+      "properties": {
+        "product": {
+          "const": "macos-driver"
+        },
+        "version": {
+          "type": "string"
+        },
+        "os_version": {
+          "type": "string"
+        },
+        "architecture": {
+          "type": "string"
+        },
+        "gui_session": {
+          "type": "string"
+        },
+        "accessibility_trusted": {
+          "type": "boolean"
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/capability"
+          }
+        },
+        "target_policy": {
+          "type": "object",
+          "properties": {
+            "default_decision": {
+              "enum": [
+                "unknown",
+                "allowed",
+                "denied"
+              ]
+            },
+            "explicit_denials": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "default_decision",
+            "explicit_denials"
+          ],
+          "additionalProperties": false
+        },
+        "native_session": {
+          "type": "object",
+          "properties": {
+            "ready": {
+              "type": "boolean"
+            },
+            "blockers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "ready",
+            "blockers"
+          ],
+          "additionalProperties": false
+        },
+        "mutation_admission": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "product",
+        "version",
+        "os_version",
+        "architecture",
+        "gui_session",
+        "accessibility_trusted",
+        "capabilities",
+        "target_policy"
+      ],
+      "additionalProperties": false
+    },
+    "frame": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0
+        },
+        "space": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height",
+        "space"
+      ],
+      "additionalProperties": false
+    },
+    "uiElement": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "role": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "subrole": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "title": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "identifier": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "help": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "value": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "enabled": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "focused": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "frame": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/frame"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unknown_reasons": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 128
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/uiElement"
+          },
+          "maxItems": 1500
+        }
+      },
+      "required": [
+        "ref",
+        "role",
+        "subrole",
+        "title",
+        "identifier",
+        "help",
+        "value",
+        "enabled",
+        "focused",
+        "frame",
+        "unknown_reasons",
+        "actions",
+        "children"
+      ],
+      "additionalProperties": false
+    },
+    "observation": {
+      "type": "object",
+      "properties": {
+        "snapshot_id": {
+          "type": "string"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "process": {
+          "$ref": "#/$defs/appInfo"
+        },
+        "window_title": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/uiElement"
+          },
+          "maxItems": 1
+        },
+        "coverage": {
+          "type": "object",
+          "properties": {
+            "max_nodes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "returned_nodes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1500
+            },
+            "truncated": {
+              "type": "boolean"
+            },
+            "scope": {
+              "const": "one_window"
+            }
+          },
+          "required": [
+            "max_nodes",
+            "returned_nodes",
+            "truncated",
+            "scope"
+          ],
+          "additionalProperties": false
+        },
+        "coordinate_space": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "observed_at",
+        "process",
+        "window_title",
+        "elements",
+        "coverage",
+        "coordinate_space"
+      ],
+      "additionalProperties": false
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "artifact_id": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "mime_type": {
+          "enum": [
+            "image/png",
+            "video/mp4"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "screenshot",
+            "recording"
+          ]
+        },
+        "bundle_id": {
+          "type": "string"
+        },
+        "pid": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "process_start_time_ns": {
+          "$ref": "#/$defs/decimalString"
+        },
+        "window_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "window_frame": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "display_topology": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "capture_started_uptime_ns": {
+          "$ref": "#/$defs/decimalString"
+        },
+        "capture_finished_uptime_ns": {
+          "$ref": "#/$defs/decimalString"
+        },
+        "duration_ms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recording_ready_uptime_ns": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "finalization_started_uptime_ns": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "finalization_finished_uptime_ns": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "path",
+        "mime_type",
+        "kind",
+        "bundle_id",
+        "pid",
+        "process_start_time_ns",
+        "window_id",
+        "window_frame",
+        "display_topology",
+        "capture_started_uptime_ns",
+        "capture_finished_uptime_ns",
+        "width",
+        "height",
+        "sha256",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "hostMetrics": {
+      "type": "object",
+      "properties": {
+        "sampled_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sample_started_uptime_ns": {
+          "$ref": "#/$defs/decimalString"
+        },
+        "sample_finished_uptime_ns": {
+          "$ref": "#/$defs/decimalString"
+        },
+        "interval_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5000
+        },
+        "host": {
+          "type": "string"
+        },
+        "os_version": {
+          "type": "string"
+        },
+        "page_size_bytes": {
+          "$ref": "#/$defs/decimalString"
+        },
+        "cpu_ticks": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/decimalString"
+          }
+        },
+        "cpu_tick_unit": {
+          "type": "string"
+        },
+        "cpu_semantics": {
+          "type": "string"
+        },
+        "cpu_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "memory_bytes": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/decimalString"
+          }
+        },
+        "memory_semantics": {
+          "type": "string"
+        },
+        "disk": {
+          "$ref": "#/$defs/unavailableMetric"
+        },
+        "network": {
+          "$ref": "#/$defs/unavailableMetric"
+        },
+        "energy": {
+          "$ref": "#/$defs/unavailableMetric"
+        },
+        "driver_process_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "capture_overhead_included": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "sampled_at",
+        "sample_started_uptime_ns",
+        "sample_finished_uptime_ns",
+        "interval_ms",
+        "host",
+        "os_version",
+        "page_size_bytes",
+        "cpu_ticks",
+        "cpu_tick_unit",
+        "cpu_semantics",
+        "memory_bytes",
+        "memory_semantics",
+        "disk",
+        "network",
+        "energy",
+        "driver_process_id",
+        "capture_overhead_included"
+      ],
+      "additionalProperties": false
+    },
+    "unavailableMetric": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "reason",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "actionRequest": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "macos.driver.action_request"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "episode_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "target": {
+          "type": "object",
+          "properties": {
+            "pid": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "bundle_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "process_start_time_ns": {
+              "$ref": "#/$defs/decimalString"
+            },
+            "window_title": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 1024
+            },
+            "snapshot_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "ref": {
+              "type": "string",
+              "maxLength": 512
+            },
+            "expected_role": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "expected_title": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 1024
+            },
+            "expected_identifier": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 1024
+            }
+          },
+          "required": [
+            "bundle_id",
+            "process_start_time_ns",
+            "snapshot_id",
+            "ref",
+            "expected_role"
+          ],
+          "additionalProperties": false
+        },
+        "action": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "press"
+                }
+              },
+              "required": [
+                "kind"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "replace_text"
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 100000
+                },
+                "expected_value": {
+                  "type": "string",
+                  "maxLength": 100000
+                }
+              },
+              "required": [
+                "kind",
+                "text",
+                "expected_value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "scroll_to_visible"
+                }
+              },
+              "required": [
+                "kind"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60000
+        },
+        "allow_foreground": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schema",
+        "schema_version",
+        "request_id",
+        "idempotency_key",
+        "target",
+        "action",
+        "timeout_ms",
+        "allow_foreground"
+      ],
+      "additionalProperties": false
+    },
+    "actionResult": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string"
+        },
+        "action_id": {
+          "type": "string"
+        },
+        "dispatch": {
+          "type": "string"
+        },
+        "outcome": {
+          "type": "string"
+        },
+        "verification": {
+          "type": "string"
+        },
+        "message": {
+          "$ref": "#/$defs/nullableString"
+        }
+      },
+      "required": [
+        "request_id",
+        "action_id",
+        "dispatch",
+        "outcome",
+        "verification"
+      ],
+      "additionalProperties": false
+    },
+    "processMetrics": {
+      "type": "object",
+      "properties": {
+        "sampled_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "process": {
+          "$ref": "#/$defs/appInfo"
+        },
+        "cpu": {
+          "type": "object",
+          "properties": {
+            "user_ns": {
+              "$ref": "#/$defs/decimalString"
+            },
+            "system_ns": {
+              "$ref": "#/$defs/decimalString"
+            },
+            "clock": {
+              "type": "string"
+            },
+            "cumulative": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "user_ns",
+            "system_ns",
+            "clock",
+            "cumulative"
+          ],
+          "additionalProperties": false
+        },
+        "memory": {
+          "type": "object",
+          "properties": {
+            "resident_bytes": {
+              "$ref": "#/$defs/decimalString"
+            },
+            "virtual_bytes": {
+              "$ref": "#/$defs/decimalString"
+            },
+            "pageins": {
+              "$ref": "#/$defs/decimalString"
+            },
+            "source": {
+              "type": "string"
+            },
+            "page_size_bytes": {
+              "$ref": "#/$defs/decimalString"
+            },
+            "resident_semantics": {
+              "type": "string"
+            },
+            "virtual_semantics": {
+              "type": "string"
+            },
+            "pageins_semantics": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "resident_bytes",
+            "virtual_bytes",
+            "pageins",
+            "source",
+            "page_size_bytes",
+            "resident_semantics",
+            "virtual_semantics",
+            "pageins_semantics"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "sampled_at",
+        "process",
+        "cpu",
+        "memory"
+      ],
+      "additionalProperties": false
+    },
+    "journalRecord": {
+      "type": "object",
+      "properties": {
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "event_id": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "session_id": {
+          "type": "string"
+        },
+        "episode_id": {
+          "type": "string"
+        },
+        "attempt_id": {
+          "type": "string"
+        },
+        "action_id": {
+          "type": "string"
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "event_type": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "monotonic_ns": {
+          "$ref": "#/$defs/decimalString"
+        },
+        "clock": {
+          "type": "string"
+        },
+        "details": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sequence",
+        "event_id",
+        "run_id",
+        "session_id",
+        "episode_id",
+        "attempt_id",
+        "action_id",
+        "request_id",
+        "event_type",
+        "timestamp",
+        "monotonic_ns",
+        "clock",
+        "details"
+      ],
+      "additionalProperties": false
+    },
+    "episodeSummary": {
+      "type": "object",
+      "properties": {
+        "episode_id": {
+          "type": "string"
+        },
+        "event_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "action_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "outcome_counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "event_types": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "has_uncertain_dispatch": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "episode_id",
+        "event_count",
+        "action_count",
+        "outcome_counts",
+        "event_types",
+        "has_uncertain_dispatch"
+      ],
+      "additionalProperties": false
+    },
+    "artifactManifestRecord": {
+      "type": "object",
+      "properties": {
+        "artifact_id": {
+          "type": "string"
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "mime_type": {
+          "type": "string"
+        },
+        "width": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "height": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "provenance_json": {
+          "type": "string",
+          "maxLength": 8192
+        }
+      },
+      "required": [
+        "artifact_id",
+        "request_id",
+        "path",
+        "mime_type",
+        "width",
+        "height",
+        "sha256",
+        "created_at",
+        "provenance_json"
+      ],
+      "additionalProperties": false
+    },
+    "replay": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "const": "evidence_playback"
+        },
+        "executor": {
+          "const": "absent"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/journalRecord"
+          },
+          "maxItems": 500
+        }
+      },
+      "required": [
+        "mode",
+        "executor",
+        "events"
+      ],
+      "additionalProperties": false
+    },
+    "replayAction": {
+      "type": "object",
+      "properties": {
+        "action_id": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "dispatch": {
+          "type": "string"
+        },
+        "outcome": {
+          "type": "string"
+        },
+        "verification": {
+          "$ref": "#/$defs/nullableString"
+        }
+      },
+      "required": [
+        "action_id",
+        "state",
+        "dispatch",
+        "outcome"
+      ],
+      "additionalProperties": false
+    },
+    "replayArtifact": {
+      "type": "object",
+      "properties": {
+        "artifact_id": {
+          "type": "string"
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "relative_path": {
+          "type": "string"
+        },
+        "mime_type": {
+          "type": "string"
+        },
+        "size_bytes": {
+          "$ref": "#/$defs/decimalString"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "request_id",
+        "relative_path",
+        "mime_type",
+        "size_bytes",
+        "sha256",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "evidenceReplay": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "const": "evidence_playback"
+        },
+        "executor": {
+          "const": "absent"
+        },
+        "source": {
+          "type": "string"
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/replayAction"
+          }
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/replayArtifact"
+          },
+          "maxItems": 500
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/journalRecord"
+          },
+          "maxItems": 500
+        }
+      },
+      "required": [
+        "mode",
+        "executor",
+        "source",
+        "complete",
+        "gaps",
+        "actions",
+        "artifacts",
+        "events"
+      ],
+      "additionalProperties": false
+    },
+    "evidenceExport": {
+      "type": "object",
+      "properties": {
+        "bundle_path": {
+          "type": "string"
+        },
+        "event_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 500
+        },
+        "artifact_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 500
+        },
+        "missing_artifact_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "bundle_path",
+        "event_count",
+        "artifact_count",
+        "missing_artifact_ids",
+        "manifest_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "bundleArtifact": {
+      "type": "object",
+      "properties": {
+        "artifact_id": {
+          "type": "string"
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "relative_path": {
+          "type": "string"
+        },
+        "mime_type": {
+          "type": "string"
+        },
+        "size_bytes": {
+          "$ref": "#/$defs/decimalString"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "provenance_json": {
+          "type": "string",
+          "maxLength": 8192
+        }
+      },
+      "required": [
+        "artifact_id",
+        "request_id",
+        "relative_path",
+        "mime_type",
+        "size_bytes",
+        "sha256",
+        "created_at",
+        "provenance_json"
+      ],
+      "additionalProperties": false
+    },
+    "bundleClockMapping": {
+      "type": "object",
+      "properties": {
+        "clock_id": {
+          "type": "string"
+        },
+        "source": {
+          "const": "journal_event"
+        },
+        "mapping": {
+          "const": "UTC and monotonic timestamp are paired per event only; no cross-session clock conversion"
+        }
+      },
+      "required": [
+        "clock_id",
+        "source",
+        "mapping"
+      ],
+      "additionalProperties": false
+    },
+    "evidenceBundleManifest": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "macos.driver.evidence_bundle"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "event_schema_version": {
+          "const": 1
+        },
+        "reducer_version": {
+          "const": 1
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source": {
+          "const": "local_journal"
+        },
+        "events_path": {
+          "const": "events.json"
+        },
+        "events_size_bytes": {
+          "$ref": "#/$defs/decimalString"
+        },
+        "events_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "events_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 500
+        },
+        "event_window_may_be_truncated": {
+          "type": "boolean"
+        },
+        "redaction_state": {
+          "enum": [
+            "journal_metadata_policy_applied_media_unredacted",
+            "journal_metadata_policy_applied_artifacts_unredacted"
+          ]
+        },
+        "clock_mappings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bundleClockMapping"
+          },
+          "maxItems": 16
+        },
+        "missing_artifacts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 500
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bundleArtifact"
+          },
+          "maxItems": 500
+        }
+      },
+      "required": [
+        "schema",
+        "schema_version",
+        "event_schema_version",
+        "reducer_version",
+        "created_at",
+        "source",
+        "events_path",
+        "events_size_bytes",
+        "events_sha256",
+        "events_count",
+        "event_window_may_be_truncated",
+        "redaction_state",
+        "clock_mappings",
+        "missing_artifacts",
+        "artifacts"
+      ],
+      "additionalProperties": false
+    },
+    "doctorEnvelope": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "macos.driver.doctor"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "result": {
+          "$ref": "#/$defs/doctor"
+        }
+      },
+      "required": [
+        "schema",
+        "schema_version",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "appsEnvelope": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "macos.driver.app_list"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "result": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/appInfo"
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "schema_version",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "observationEnvelope": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "macos.driver.observation"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "result": {
+          "$ref": "#/$defs/observation"
+        }
+      },
+      "required": [
+        "schema",
+        "schema_version",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "artifactEnvelope": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "macos.driver.artifact"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "result": {
+          "$ref": "#/$defs/artifact"
+        }
+      },
+      "required": [
+        "schema",
+        "schema_version",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "actionResultEnvelope": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "macos.driver.action_result"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "result": {
+          "$ref": "#/$defs/actionResult"
+        }
+      },
+      "required": [
+        "schema",
+        "schema_version",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "processEnvelope": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "macos.driver.process_metrics"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "result": {
+          "$ref": "#/$defs/processMetrics"
+        }
+      },
+      "required": [
+        "schema",
+        "schema_version",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "hostMetricsEnvelope": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "macos.driver.host_metrics"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "result": {
+          "$ref": "#/$defs/hostMetrics"
+        }
+      },
+      "required": [
+        "schema",
+        "schema_version",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "journalEnvelope": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "macos.driver.event_export"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "result": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/journalRecord"
+          },
+          "maxItems": 500
+        }
+      },
+      "required": [
+        "schema",
+        "schema_version",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "episodeSummaryEnvelope": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "macos.driver.episode_summary"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "result": {
+          "$ref": "#/$defs/episodeSummary"
+        }
+      },
+      "required": [
+        "schema",
+        "schema_version",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "artifactManifestEnvelope": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "macos.driver.artifact_manifest"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "result": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/artifactManifestRecord"
+          },
+          "maxItems": 500
+        }
+      },
+      "required": [
+        "schema",
+        "schema_version",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "replayEnvelope": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "macos.driver.replay"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "result": {
+          "$ref": "#/$defs/replay"
+        }
+      },
+      "required": [
+        "schema",
+        "schema_version",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "evidenceReplayEnvelope": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "macos.driver.evidence_replay"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "result": {
+          "$ref": "#/$defs/evidenceReplay"
+        }
+      },
+      "required": [
+        "schema",
+        "schema_version",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "evidenceExportEnvelope": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "macos.driver.evidence_export"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "result": {
+          "$ref": "#/$defs/evidenceExport"
+        }
+      },
+      "required": [
+        "schema",
+        "schema_version",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "errorEnvelope": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "macos.driver.error"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "result": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "schema_version",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "emptyPayload": {
+      "type": "object",
+      "maxProperties": 0,
+      "additionalProperties": false
+    },
+    "requestBase": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "macos.driver.request"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "operation": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "schema_version",
+        "request_id",
+        "operation",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "observePayload": {
+      "type": "object",
+      "properties": {
+        "bundle_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "pid": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "window_title": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "include_values": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "bundle_id"
+      ],
+      "additionalProperties": false
+    },
+    "screenshotPayload": {
+      "type": "object",
+      "properties": {
+        "bundle_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "output_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "pid": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "window_title": {
+          "type": "string",
+          "maxLength": 1024
+        }
+      },
+      "required": [
+        "bundle_id",
+        "output_path"
+      ],
+      "additionalProperties": false
+    },
+    "recordingPayload": {
+      "type": "object",
+      "properties": {
+        "bundle_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "pid": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "window_title": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "output_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 250,
+          "maximum": 60000
+        }
+      },
+      "required": [
+        "bundle_id",
+        "output_path",
+        "duration_ms"
+      ],
+      "additionalProperties": false
+    },
+    "systemSamplePayload": {
+      "type": "object",
+      "properties": {
+        "interval_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5000
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidenceExportPayload": {
+      "type": "object",
+      "properties": {
+        "output_dir": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "output_dir"
+      ],
+      "additionalProperties": false
+    },
+    "evidenceReplayPayload": {
+      "type": "object",
+      "properties": {
+        "bundle_dir": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "bundle_dir"
+      ],
+      "additionalProperties": false
+    },
+    "processPayload": {
+      "type": "object",
+      "properties": {
+        "bundle_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "pid": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "process_start_time_ns": {
+          "$ref": "#/$defs/decimalString"
+        }
+      },
+      "required": [
+        "bundle_id",
+        "pid",
+        "process_start_time_ns"
+      ],
+      "additionalProperties": false
+    },
+    "limitPayload": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        }
+      },
+      "additionalProperties": false
+    },
+    "episodePayload": {
+      "type": "object",
+      "properties": {
+        "episode_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        }
+      },
+      "required": [
+        "episode_id"
+      ],
+      "additionalProperties": false
+    },
+    "driverRequest": {
+      "oneOf": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "system.doctor"
+                },
+                "payload": {
+                  "$ref": "#/$defs/emptyPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "apps.list"
+                },
+                "payload": {
+                  "$ref": "#/$defs/emptyPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "ui.observe"
+                },
+                "payload": {
+                  "$ref": "#/$defs/observePayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "capture.screenshot"
+                },
+                "payload": {
+                  "$ref": "#/$defs/screenshotPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "capture.recording"
+                },
+                "payload": {
+                  "$ref": "#/$defs/recordingPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "system.sample"
+                },
+                "payload": {
+                  "$ref": "#/$defs/systemSamplePayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "evidence.export"
+                },
+                "payload": {
+                  "$ref": "#/$defs/evidenceExportPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "evidence.replay"
+                },
+                "payload": {
+                  "$ref": "#/$defs/evidenceReplayPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "ui.action"
+                },
+                "payload": {
+                  "$ref": "#/$defs/actionRequest"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "process.sample"
+                },
+                "payload": {
+                  "$ref": "#/$defs/processPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "journal.list"
+                },
+                "payload": {
+                  "$ref": "#/$defs/limitPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "journal.replay"
+                },
+                "payload": {
+                  "$ref": "#/$defs/limitPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "journal.summary"
+                },
+                "payload": {
+                  "$ref": "#/$defs/episodePayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "journal.artifacts"
+                },
+                "payload": {
+                  "$ref": "#/$defs/limitPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.session.open"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserOpenPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.session.status"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserEmptyPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.session.close"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserEmptyPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.tabs.list"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserEmptyPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.tabs.select"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserTargetPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.observe"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserObservePayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.action"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserActionPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.dialog.list"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserEmptyPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.dialog.handle"
+                },
+                "payload": {
+                  "$ref": "#/$defs/dialogHandlePayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "profile.inspect"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserEmptyPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "profile.prepare"
+                },
+                "payload": {
+                  "$ref": "#/$defs/profilePreparePayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "profile.submit"
+                },
+                "payload": {
+                  "$ref": "#/$defs/profileTokenPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "profile.reconcile"
+                },
+                "payload": {
+                  "$ref": "#/$defs/profileTokenPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.frames.list"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserEmptyPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.popups.list"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browser_popups_listPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.downloads.list"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browser_downloads_listPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.popups.authorize"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browser_popups_authorizePayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.wait"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browser_waitPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.files.upload"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browser_files_uploadPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.downloads.save"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browser_downloads_savePayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.handoff.prepare"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browser_handoff_preparePayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.handoff.complete"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browser_handoff_completePayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.handoff.cancel"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browser_handoff_cancelPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "profile.native.prepare"
+                },
+                "payload": {
+                  "$ref": "#/$defs/profile_native_preparePayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "profile.native.submit"
+                },
+                "payload": {
+                  "$ref": "#/$defs/profile_native_submitPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "profile.native.reconcile"
+                },
+                "payload": {
+                  "$ref": "#/$defs/profile_native_reconcilePayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.cancel"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserCancelPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.tabs.activate"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserActivatePayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.launch"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserLaunchPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.sites.allow"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserSitesPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.snapshot"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserSnapshotPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.text"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserTextPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.screenshot"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserScreenshotPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.navigate"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserNavigatePayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.tabs.create"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserTabCreatePayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.tabs.close"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserTabClosePayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.pointer"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserPointerPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.keys"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserKeysPayload"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/requestBase"
+            },
+            {
+              "properties": {
+                "operation": {
+                  "const": "browser.fill"
+                },
+                "payload": {
+                  "$ref": "#/$defs/browserFillPayload"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "browserResult": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "macos.driver.browser"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "result": {}
+      },
+      "required": [
+        "schema",
+        "schema_version",
+        "request_id",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "browserOpenPayload": {
+      "type": "object",
+      "properties": {
+        "endpoint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "target_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128
+          }
+        },
+        "download_dir": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "download_scope": {
+          "const": "default_context"
+        },
+        "prior_download_behavior": {
+          "const": "default"
+        }
+      },
+      "required": [
+        "endpoint",
+        "target_ids"
+      ],
+      "additionalProperties": false
+    },
+    "browserEmptyPayload": {
+      "type": "object",
+      "maxProperties": 0,
+      "additionalProperties": false
+    },
+    "browserTargetPayload": {
+      "type": "object",
+      "properties": {
+        "target_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "target_id"
+      ],
+      "additionalProperties": false
+    },
+    "browserActionPayload": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "fill",
+            "click",
+            "scroll",
+            "select"
+          ]
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 10000
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "kind",
+        "ref",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    },
+    "profilePreparePayload": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 10000
+        },
+        "destination": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "submit_mode": {
+          "const": "button"
+        },
+        "allow_replace": {
+          "type": "boolean"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "profile": {
+          "enum": [
+            "native-form@1",
+            "rich-composer@1"
+          ]
+        }
+      },
+      "required": [
+        "ref",
+        "text",
+        "destination",
+        "submit_mode",
+        "idempotency_key",
+        "profile"
+      ],
+      "additionalProperties": false
+    },
+    "profileTokenPayload": {
+      "type": "object",
+      "properties": {
+        "prepare_token": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "prepare_token"
+      ],
+      "additionalProperties": false
+    },
+    "dialogHandlePayload": {
+      "type": "object",
+      "properties": {
+        "dialog_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "decision": {
+          "enum": [
+            "accept",
+            "dismiss"
+          ]
+        },
+        "prompt_text": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "dialog_id",
+        "decision",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    },
+    "browserObservePayload": {
+      "type": "object",
+      "properties": {
+        "include_values": {
+          "type": "boolean"
+        },
+        "frame_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "additionalProperties": false
+    },
+    "browser_popups_listPayload": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "browser_downloads_listPayload": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "browser_popups_authorizePayload": {
+      "type": "object",
+      "properties": {
+        "target_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "opener_target_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "target_id",
+        "opener_target_id"
+      ],
+      "additionalProperties": false
+    },
+    "browser_waitPayload": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "predicate": {
+          "enum": [
+            "visible",
+            "enabled",
+            "value_equals"
+          ]
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000
+        }
+      },
+      "required": [
+        "ref",
+        "predicate",
+        "timeout_ms"
+      ],
+      "additionalProperties": false
+    },
+    "browser_files_uploadPayload": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "source_root": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "ref",
+        "source_root",
+        "path",
+        "sha256",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    },
+    "browser_downloads_savePayload": {
+      "type": "object",
+      "properties": {
+        "download_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "output_dir": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "filename": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "required": [
+        "download_id",
+        "output_dir",
+        "filename"
+      ],
+      "additionalProperties": false
+    },
+    "browser_handoff_preparePayload": {
+      "type": "object",
+      "properties": {
+        "bundle_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "bundle_id"
+      ],
+      "additionalProperties": false
+    },
+    "browser_handoff_completePayload": {
+      "type": "object",
+      "properties": {
+        "handoff_token": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "handoff_token"
+      ],
+      "additionalProperties": false
+    },
+    "browser_handoff_cancelPayload": {
+      "type": "object",
+      "properties": {
+        "handoff_token": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "handoff_token"
+      ],
+      "additionalProperties": false
+    },
+    "profile_native_preparePayload": {
+      "type": "object",
+      "properties": {
+        "bundle_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "pid": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "window_title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000
+        },
+        "destination": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "allow_foreground": {
+          "const": true
+        },
+        "allow_replace": {
+          "type": "boolean"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "bundle_id",
+        "pid",
+        "window_title",
+        "text",
+        "destination",
+        "allow_foreground",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    },
+    "profile_native_submitPayload": {
+      "type": "object",
+      "properties": {
+        "prepare_token": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "allow_foreground": {
+          "const": true
+        }
+      },
+      "required": [
+        "prepare_token",
+        "idempotency_key",
+        "allow_foreground"
+      ],
+      "additionalProperties": false
+    },
+    "profile_native_reconcilePayload": {
+      "type": "object",
+      "properties": {
+        "prepare_token": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "prepare_token"
+      ],
+      "additionalProperties": false
+    },
+    "browserCancelPayload": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "request_id"
+      ],
+      "additionalProperties": false
+    },
+    "browserActivatePayload": {
+      "type": "object",
+      "properties": {
+        "target_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "allow_foreground": {
+          "const": true
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "target_id",
+        "allow_foreground",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    },
+    "browserLaunchPayload": {
+      "type": "object",
+      "properties": {
+        "sites": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "profile": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "maxLength": 32
+        },
+        "headless": {
+          "type": "boolean"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "sites",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    },
+    "browserSitesPayload": {
+      "type": "object",
+      "properties": {
+        "sites": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "sites",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    },
+    "browserSnapshotPayload": {
+      "type": "object",
+      "properties": {
+        "view": {
+          "enum": [
+            "screen",
+            "controls",
+            "page"
+          ]
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "max_chars": {
+          "type": "integer",
+          "minimum": 500,
+          "maximum": 200000
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "browserTextPayload": {
+      "type": "object",
+      "properties": {
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50000000
+        },
+        "max_chars": {
+          "type": "integer",
+          "minimum": 500,
+          "maximum": 200000
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "browserScreenshotPayload": {
+      "type": "object",
+      "properties": {
+        "full_page": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "browserNavigatePayload": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "go": {
+          "enum": [
+            "back",
+            "forward",
+            "reload"
+          ]
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "idempotency_key"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "url"
+          ]
+        },
+        {
+          "required": [
+            "go"
+          ]
+        }
+      ]
+    },
+    "browserTabCreatePayload": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "url",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    },
+    "browserTabClosePayload": {
+      "type": "object",
+      "properties": {
+        "target_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "target_id",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    },
+    "browserPointerPayload": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "click",
+            "double",
+            "right",
+            "hover",
+            "drag",
+            "wheel"
+          ]
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "to_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "to_x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "to_y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "dx": {
+          "type": "integer",
+          "minimum": -20000,
+          "maximum": 20000
+        },
+        "dy": {
+          "type": "integer",
+          "minimum": -20000,
+          "maximum": 20000
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "kind",
+        "idempotency_key"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "ref"
+          ]
+        },
+        {
+          "required": [
+            "x",
+            "y"
+          ]
+        }
+      ]
+    },
+    "browserKeysPayload": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "press": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "idempotency_key"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "text"
+          ]
+        },
+        {
+          "required": [
+            "press"
+          ]
+        }
+      ]
+    },
+    "browserFillPayload": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "value": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10000
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "ref",
+        "value",
+        "idempotency_key"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/driverRequest"
+    },
+    {
+      "$ref": "#/$defs/actionRequest"
+    },
+    {
+      "$ref": "#/$defs/doctorEnvelope"
+    },
+    {
+      "$ref": "#/$defs/appsEnvelope"
+    },
+    {
+      "$ref": "#/$defs/observationEnvelope"
+    },
+    {
+      "$ref": "#/$defs/artifactEnvelope"
+    },
+    {
+      "$ref": "#/$defs/actionResultEnvelope"
+    },
+    {
+      "$ref": "#/$defs/processEnvelope"
+    },
+    {
+      "$ref": "#/$defs/hostMetricsEnvelope"
+    },
+    {
+      "$ref": "#/$defs/journalEnvelope"
+    },
+    {
+      "$ref": "#/$defs/episodeSummaryEnvelope"
+    },
+    {
+      "$ref": "#/$defs/artifactManifestEnvelope"
+    },
+    {
+      "$ref": "#/$defs/replayEnvelope"
+    },
+    {
+      "$ref": "#/$defs/evidenceReplayEnvelope"
+    },
+    {
+      "$ref": "#/$defs/evidenceExportEnvelope"
+    },
+    {
+      "$ref": "#/$defs/evidenceBundleManifest"
+    },
+    {
+      "$ref": "#/$defs/errorEnvelope"
+    },
+    {
+      "$ref": "#/$defs/browserResult"
+    }
+  ]
+}

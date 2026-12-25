@@ -1,6 +1,6 @@
 # Puppet Master
 
-**Seven composable [Agent Skills](https://agentskills.io) that let a coding agent build, run, drive, test, inspect, debug, and profile iOS apps — with evidence instead of guesses.**
+**Eight composable [Agent Skills](https://agentskills.io) that let a coding agent build, run, drive, test, inspect, debug, and profile iOS apps, plus a native macOS desktop driver — with evidence instead of guesses.**
 
 [![CI](https://github.com/ksypinro/puppet-master/actions/workflows/ci.yml/badge.svg)](https://github.com/ksypinro/puppet-master/actions/workflows/ci.yml)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-spec%20compliant-6b46c1)](https://agentskills.io/specification)
@@ -32,7 +32,13 @@ That detects every coding agent on your machine and installs into each. It downl
 | **[ios-memory-debugger](skills/ios-memory-debugger)** | "Why is this *still alive*?" | Reference graph, dominator tree, retained size |
 | **[ios-test-engineer](skills/ios-test-engineer)** | "Did it pass, and is that failure real?" | Result bundles, flake classification, region-aware coverage |
 
-They are one toolkit, not seven independent tools. `ios-build-engineer` produces the running app every other skill assumes; `ios-simulator-driver` is the actuator, and the diagnostic skills call into it to reach a screen and reproduce a scenario.
+They are one toolkit, not eight independent tools. `ios-build-engineer` produces the running app every other iOS skill assumes; `ios-simulator-driver` is the iOS actuator, and `macos-driver` provides a separately scoped macOS desktop path.
+
+### macOS desktop driver
+
+[`macos-driver`](skills/macos-driver) is an early native Swift implementation for permitted macOS apps. It can inspect a bounded Accessibility tree, capture one visible window, press an unambiguous semantic control, replace text in a non-secure field, journal actions, replay journal evidence, and sample basic process CPU and memory counters. It can also start a separate Chrome, limited to sites the user approves, and let any assistant read pages and use the mouse and keyboard in it, either from a shell or through a small [MCP server](skills/macos-driver/references/core-browsing.md). The runtime is built explicitly with `swift build --package-path runtime/macos-driver -c release`; installing the skill does not build or grant macOS privacy permissions.
+
+This is an MVP slice, not the full researched plan. Browser attachment, screen recording, scroll/pointer/keyboard fallback, richer Activity Monitor metrics, and automatic recovery/evaluation remain unimplemented. The active host policy also denies `com.openai.codex` before observation, capture, or input, so this skill cannot operate the Codex app in this environment.
 
 ```
                     ios-build-engineer
@@ -189,7 +195,7 @@ Check your machine at any time:
 python3 tools/doctor.py
 ```
 
-It reports which of the four skills can actually run here and what is missing for the rest. In Claude Code, `/ios-doctor` does the same.
+It reports which of the eight skills can actually run here and what is missing for the rest. In Claude Code, `/ios-doctor` does the same.
 
 ## Repository layout
 
@@ -225,6 +231,8 @@ One skill tree, three distribution manifests over it, no duplication and no buil
 | [docs/RUNTIMES.md](docs/RUNTIMES.md) | Discovery paths per agent, with sources |
 | [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) | Full dependency audit and rationale |
 | [docs/RESEARCH.md](docs/RESEARCH.md) | The deep-research reports behind each skill |
+| [macOS driver implementation plan](docs/macos-driver/implementation-and-validation.md) | Phased technical backlog, dependencies, test lanes, and release gates |
+| [macOS driver task tracker](docs/macos-driver/task.md) | Current phase status, completed work, verification, and next steps |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Adding or changing a skill |
 | [SECURITY.md](SECURITY.md) | Threat model and reporting |
 

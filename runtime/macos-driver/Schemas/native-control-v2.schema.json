@@ -1,0 +1,3741 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openai.com/schemas/macos-driver/native-control-v2.schema.json",
+  "title": "macOS Driver Native Control v2",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/requestEnvelope"
+    },
+    {
+      "$ref": "#/$defs/responseEnvelope"
+    },
+    {
+      "$ref": "#/$defs/observationResponseEnvelope"
+    },
+    {
+      "$ref": "#/$defs/verifierResponseEnvelope"
+    },
+    {
+      "$ref": "#/$defs/receiptReplayEnvelope"
+    },
+    {
+      "$ref": "#/$defs/reconciliationResponseEnvelope"
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "ref": {
+      "type": "object",
+      "required": [
+        "producer_id",
+        "session_epoch",
+        "worker_epoch",
+        "process_generation",
+        "window_token",
+        "element_token",
+        "snapshot_generation",
+        "subtree_generation",
+        "expires_at_monotonic_ns"
+      ],
+      "properties": {
+        "producer_id": {
+          "$ref": "#/$defs/id"
+        },
+        "session_epoch": {
+          "$ref": "#/$defs/id"
+        },
+        "worker_epoch": {
+          "$ref": "#/$defs/id"
+        },
+        "process_generation": {
+          "$ref": "#/$defs/id"
+        },
+        "window_token": {
+          "$ref": "#/$defs/id"
+        },
+        "element_token": {
+          "$ref": "#/$defs/id"
+        },
+        "snapshot_generation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "subtree_generation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "expires_at_monotonic_ns": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "delivery": {
+      "type": "object",
+      "required": [
+        "delivery",
+        "allow_foreground"
+      ],
+      "properties": {
+        "delivery": {
+          "enum": [
+            "semantic_ax",
+            "foreground_input",
+            "clipboard"
+          ]
+        },
+        "allow_foreground": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "geometry": {
+      "type": "object",
+      "required": [
+        "coordinate_space",
+        "geometry_generation",
+        "x",
+        "y"
+      ],
+      "properties": {
+        "coordinate_space": {
+          "enum": [
+            "accessibility_screen_points",
+            "cocoa_screen_points",
+            "desktop_points_top_left",
+            "window_local_points",
+            "image_pixels"
+          ]
+        },
+        "geometry_generation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "x": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        }
+      },
+      "additionalProperties": false
+    },
+    "point": {
+      "type": "object",
+      "required": [
+        "geometry"
+      ],
+      "properties": {
+        "geometry": {
+          "$ref": "#/$defs/geometry"
+        },
+        "ref": {
+          "$ref": "#/$defs/ref"
+        }
+      },
+      "additionalProperties": false
+    },
+    "text": {
+      "type": "object",
+      "required": [
+        "mode",
+        "mechanism",
+        "text"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "replace",
+            "insert",
+            "append",
+            "paste"
+          ]
+        },
+        "mechanism": {
+          "enum": [
+            "accessibility_value",
+            "selected_text",
+            "unicode_text",
+            "clipboard_paste"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 102400
+        },
+        "expected_current": {
+          "type": "string",
+          "maxLength": 102400
+        },
+        "clipboard_preservation": {
+          "const": "supported_best_effort"
+        }
+      },
+      "additionalProperties": false
+    },
+    "observe": {
+      "type": "object",
+      "required": [
+        "bundle_id",
+        "include_values",
+        "max_nodes",
+        "max_depth"
+      ],
+      "properties": {
+        "bundle_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "pid": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "window_title": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "include_values": {
+          "type": "boolean"
+        },
+        "max_nodes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1500
+        },
+        "max_depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 24
+        }
+      },
+      "additionalProperties": false
+    },
+    "expand": {
+      "type": "object",
+      "required": [
+        "continuation_token",
+        "limit"
+      ],
+      "properties": {
+        "continuation_token": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        }
+      },
+      "additionalProperties": false
+    },
+    "action": {
+      "type": "object",
+      "required": [
+        "kind",
+        "ref",
+        "idempotency_key",
+        "timeout_ms",
+        "delivery"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "press",
+            "ensure_boolean",
+            "set_numeric",
+            "focus",
+            "select_range",
+            "replace",
+            "insert",
+            "append",
+            "key",
+            "hotkey",
+            "move",
+            "click",
+            "paste",
+            "scroll",
+            "reveal",
+            "menu",
+            "modal",
+            "drag",
+            "select_item"
+          ]
+        },
+        "ref": {
+          "$ref": "#/$defs/ref"
+        },
+        "idempotency_key": {
+          "$ref": "#/$defs/id"
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60000
+        },
+        "delivery": {
+          "$ref": "#/$defs/delivery"
+        },
+        "expected_value": {
+          "type": "string",
+          "maxLength": 102400
+        },
+        "expected_boolean": {
+          "type": "boolean"
+        },
+        "expected_number": {
+          "type": "number",
+          "minimum": -1000000000000,
+          "maximum": 1000000000000
+        },
+        "boolean_value": {
+          "type": "boolean"
+        },
+        "number_value": {
+          "type": "number",
+          "minimum": -1000000000000,
+          "maximum": 1000000000000
+        },
+        "range_start": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "range_length": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "modifiers": {
+          "type": "array",
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "command",
+              "shift",
+              "option",
+              "control"
+            ]
+          }
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "geometry": {
+          "$ref": "#/$defs/geometry"
+        },
+        "button": {
+          "enum": [
+            "left",
+            "right"
+          ]
+        },
+        "click_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "scroll_axis": {
+          "enum": [
+            "horizontal",
+            "vertical"
+          ]
+        },
+        "scroll_direction": {
+          "enum": [
+            "up",
+            "down",
+            "left",
+            "right"
+          ]
+        },
+        "scroll_amount": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000000
+        },
+        "scroll_units": {
+          "enum": [
+            "pixels",
+            "lines",
+            "pages"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/point"
+        },
+        "destination": {
+          "$ref": "#/$defs/point"
+        },
+        "modal_action": {
+          "enum": [
+            "accept",
+            "dismiss"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "kind": {
+              "const": "press"
+            },
+            "delivery": {
+              "properties": {
+                "delivery": {
+                  "const": "semantic_ax"
+                }
+              }
+            }
+          },
+          "required": [],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "boolean_value"
+                ]
+              },
+              {
+                "required": [
+                  "button"
+                ]
+              },
+              {
+                "required": [
+                  "click_count"
+                ]
+              },
+              {
+                "required": [
+                  "destination"
+                ]
+              },
+              {
+                "required": [
+                  "expected_boolean"
+                ]
+              },
+              {
+                "required": [
+                  "expected_number"
+                ]
+              },
+              {
+                "required": [
+                  "expected_value"
+                ]
+              },
+              {
+                "required": [
+                  "geometry"
+                ]
+              },
+              {
+                "required": [
+                  "key"
+                ]
+              },
+              {
+                "required": [
+                  "modal_action"
+                ]
+              },
+              {
+                "required": [
+                  "modifiers"
+                ]
+              },
+              {
+                "required": [
+                  "number_value"
+                ]
+              },
+              {
+                "required": [
+                  "range_length"
+                ]
+              },
+              {
+                "required": [
+                  "range_start"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_amount"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_axis"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_direction"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_units"
+                ]
+              },
+              {
+                "required": [
+                  "source"
+                ]
+              },
+              {
+                "required": [
+                  "text"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "focus"
+            },
+            "delivery": {
+              "properties": {
+                "delivery": {
+                  "const": "semantic_ax"
+                }
+              }
+            }
+          },
+          "required": [],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "boolean_value"
+                ]
+              },
+              {
+                "required": [
+                  "button"
+                ]
+              },
+              {
+                "required": [
+                  "click_count"
+                ]
+              },
+              {
+                "required": [
+                  "destination"
+                ]
+              },
+              {
+                "required": [
+                  "expected_boolean"
+                ]
+              },
+              {
+                "required": [
+                  "expected_number"
+                ]
+              },
+              {
+                "required": [
+                  "expected_value"
+                ]
+              },
+              {
+                "required": [
+                  "geometry"
+                ]
+              },
+              {
+                "required": [
+                  "key"
+                ]
+              },
+              {
+                "required": [
+                  "modal_action"
+                ]
+              },
+              {
+                "required": [
+                  "modifiers"
+                ]
+              },
+              {
+                "required": [
+                  "number_value"
+                ]
+              },
+              {
+                "required": [
+                  "range_length"
+                ]
+              },
+              {
+                "required": [
+                  "range_start"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_amount"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_axis"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_direction"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_units"
+                ]
+              },
+              {
+                "required": [
+                  "source"
+                ]
+              },
+              {
+                "required": [
+                  "text"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "reveal"
+            },
+            "delivery": {
+              "properties": {
+                "delivery": {
+                  "const": "semantic_ax"
+                }
+              }
+            }
+          },
+          "required": [],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "boolean_value"
+                ]
+              },
+              {
+                "required": [
+                  "button"
+                ]
+              },
+              {
+                "required": [
+                  "click_count"
+                ]
+              },
+              {
+                "required": [
+                  "destination"
+                ]
+              },
+              {
+                "required": [
+                  "expected_boolean"
+                ]
+              },
+              {
+                "required": [
+                  "expected_number"
+                ]
+              },
+              {
+                "required": [
+                  "expected_value"
+                ]
+              },
+              {
+                "required": [
+                  "geometry"
+                ]
+              },
+              {
+                "required": [
+                  "key"
+                ]
+              },
+              {
+                "required": [
+                  "modal_action"
+                ]
+              },
+              {
+                "required": [
+                  "modifiers"
+                ]
+              },
+              {
+                "required": [
+                  "number_value"
+                ]
+              },
+              {
+                "required": [
+                  "range_length"
+                ]
+              },
+              {
+                "required": [
+                  "range_start"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_amount"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_axis"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_direction"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_units"
+                ]
+              },
+              {
+                "required": [
+                  "source"
+                ]
+              },
+              {
+                "required": [
+                  "text"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "menu"
+            },
+            "delivery": {
+              "properties": {
+                "delivery": {
+                  "const": "semantic_ax"
+                }
+              }
+            }
+          },
+          "required": [],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "boolean_value"
+                ]
+              },
+              {
+                "required": [
+                  "button"
+                ]
+              },
+              {
+                "required": [
+                  "click_count"
+                ]
+              },
+              {
+                "required": [
+                  "destination"
+                ]
+              },
+              {
+                "required": [
+                  "expected_boolean"
+                ]
+              },
+              {
+                "required": [
+                  "expected_number"
+                ]
+              },
+              {
+                "required": [
+                  "expected_value"
+                ]
+              },
+              {
+                "required": [
+                  "geometry"
+                ]
+              },
+              {
+                "required": [
+                  "key"
+                ]
+              },
+              {
+                "required": [
+                  "modal_action"
+                ]
+              },
+              {
+                "required": [
+                  "modifiers"
+                ]
+              },
+              {
+                "required": [
+                  "number_value"
+                ]
+              },
+              {
+                "required": [
+                  "range_length"
+                ]
+              },
+              {
+                "required": [
+                  "range_start"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_amount"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_axis"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_direction"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_units"
+                ]
+              },
+              {
+                "required": [
+                  "source"
+                ]
+              },
+              {
+                "required": [
+                  "text"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "ensure_boolean"
+            },
+            "delivery": {
+              "properties": {
+                "delivery": {
+                  "const": "semantic_ax"
+                }
+              }
+            }
+          },
+          "required": [
+            "boolean_value",
+            "expected_boolean"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "button"
+                ]
+              },
+              {
+                "required": [
+                  "click_count"
+                ]
+              },
+              {
+                "required": [
+                  "destination"
+                ]
+              },
+              {
+                "required": [
+                  "expected_number"
+                ]
+              },
+              {
+                "required": [
+                  "expected_value"
+                ]
+              },
+              {
+                "required": [
+                  "geometry"
+                ]
+              },
+              {
+                "required": [
+                  "key"
+                ]
+              },
+              {
+                "required": [
+                  "modal_action"
+                ]
+              },
+              {
+                "required": [
+                  "modifiers"
+                ]
+              },
+              {
+                "required": [
+                  "number_value"
+                ]
+              },
+              {
+                "required": [
+                  "range_length"
+                ]
+              },
+              {
+                "required": [
+                  "range_start"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_amount"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_axis"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_direction"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_units"
+                ]
+              },
+              {
+                "required": [
+                  "source"
+                ]
+              },
+              {
+                "required": [
+                  "text"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "set_numeric"
+            },
+            "delivery": {
+              "properties": {
+                "delivery": {
+                  "const": "semantic_ax"
+                }
+              }
+            }
+          },
+          "required": [
+            "number_value",
+            "expected_number"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "boolean_value"
+                ]
+              },
+              {
+                "required": [
+                  "button"
+                ]
+              },
+              {
+                "required": [
+                  "click_count"
+                ]
+              },
+              {
+                "required": [
+                  "destination"
+                ]
+              },
+              {
+                "required": [
+                  "expected_boolean"
+                ]
+              },
+              {
+                "required": [
+                  "expected_value"
+                ]
+              },
+              {
+                "required": [
+                  "geometry"
+                ]
+              },
+              {
+                "required": [
+                  "key"
+                ]
+              },
+              {
+                "required": [
+                  "modal_action"
+                ]
+              },
+              {
+                "required": [
+                  "modifiers"
+                ]
+              },
+              {
+                "required": [
+                  "range_length"
+                ]
+              },
+              {
+                "required": [
+                  "range_start"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_amount"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_axis"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_direction"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_units"
+                ]
+              },
+              {
+                "required": [
+                  "source"
+                ]
+              },
+              {
+                "required": [
+                  "text"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "select_range"
+            },
+            "delivery": {
+              "properties": {
+                "delivery": {
+                  "const": "semantic_ax"
+                }
+              }
+            }
+          },
+          "required": [
+            "range_start",
+            "range_length"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "boolean_value"
+                ]
+              },
+              {
+                "required": [
+                  "button"
+                ]
+              },
+              {
+                "required": [
+                  "click_count"
+                ]
+              },
+              {
+                "required": [
+                  "destination"
+                ]
+              },
+              {
+                "required": [
+                  "expected_boolean"
+                ]
+              },
+              {
+                "required": [
+                  "expected_number"
+                ]
+              },
+              {
+                "required": [
+                  "expected_value"
+                ]
+              },
+              {
+                "required": [
+                  "geometry"
+                ]
+              },
+              {
+                "required": [
+                  "key"
+                ]
+              },
+              {
+                "required": [
+                  "modal_action"
+                ]
+              },
+              {
+                "required": [
+                  "modifiers"
+                ]
+              },
+              {
+                "required": [
+                  "number_value"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_amount"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_axis"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_direction"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_units"
+                ]
+              },
+              {
+                "required": [
+                  "source"
+                ]
+              },
+              {
+                "required": [
+                  "text"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "replace"
+            },
+            "delivery": {
+              "properties": {
+                "delivery": {
+                  "const": "semantic_ax"
+                }
+              }
+            },
+            "text": {
+              "properties": {
+                "mode": {
+                  "const": "replace"
+                },
+                "mechanism": {
+                  "enum": [
+                    "accessibility_value",
+                    "unicode_text"
+                  ]
+                }
+              },
+              "required": [
+                "expected_current"
+              ]
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "boolean_value"
+                ]
+              },
+              {
+                "required": [
+                  "button"
+                ]
+              },
+              {
+                "required": [
+                  "click_count"
+                ]
+              },
+              {
+                "required": [
+                  "destination"
+                ]
+              },
+              {
+                "required": [
+                  "expected_boolean"
+                ]
+              },
+              {
+                "required": [
+                  "expected_number"
+                ]
+              },
+              {
+                "required": [
+                  "expected_value"
+                ]
+              },
+              {
+                "required": [
+                  "geometry"
+                ]
+              },
+              {
+                "required": [
+                  "key"
+                ]
+              },
+              {
+                "required": [
+                  "modal_action"
+                ]
+              },
+              {
+                "required": [
+                  "modifiers"
+                ]
+              },
+              {
+                "required": [
+                  "number_value"
+                ]
+              },
+              {
+                "required": [
+                  "range_length"
+                ]
+              },
+              {
+                "required": [
+                  "range_start"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_amount"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_axis"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_direction"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_units"
+                ]
+              },
+              {
+                "required": [
+                  "source"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "insert"
+            },
+            "delivery": {
+              "properties": {
+                "delivery": {
+                  "const": "semantic_ax"
+                }
+              }
+            },
+            "text": {
+              "properties": {
+                "mode": {
+                  "const": "insert"
+                },
+                "mechanism": {
+                  "enum": [
+                    "selected_text",
+                    "unicode_text"
+                  ]
+                }
+              },
+              "required": [
+                "text",
+                "expected_current"
+              ]
+            }
+          },
+          "required": [
+            "text",
+            "range_start",
+            "range_length"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "boolean_value"
+                ]
+              },
+              {
+                "required": [
+                  "button"
+                ]
+              },
+              {
+                "required": [
+                  "click_count"
+                ]
+              },
+              {
+                "required": [
+                  "destination"
+                ]
+              },
+              {
+                "required": [
+                  "expected_boolean"
+                ]
+              },
+              {
+                "required": [
+                  "expected_number"
+                ]
+              },
+              {
+                "required": [
+                  "expected_value"
+                ]
+              },
+              {
+                "required": [
+                  "geometry"
+                ]
+              },
+              {
+                "required": [
+                  "key"
+                ]
+              },
+              {
+                "required": [
+                  "modal_action"
+                ]
+              },
+              {
+                "required": [
+                  "modifiers"
+                ]
+              },
+              {
+                "required": [
+                  "number_value"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_amount"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_axis"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_direction"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_units"
+                ]
+              },
+              {
+                "required": [
+                  "source"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "append"
+            },
+            "delivery": {
+              "properties": {
+                "delivery": {
+                  "const": "semantic_ax"
+                }
+              }
+            },
+            "text": {
+              "properties": {
+                "mode": {
+                  "const": "append"
+                },
+                "mechanism": {
+                  "enum": [
+                    "selected_text",
+                    "unicode_text"
+                  ]
+                }
+              },
+              "required": [
+                "expected_current"
+              ]
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "boolean_value"
+                ]
+              },
+              {
+                "required": [
+                  "button"
+                ]
+              },
+              {
+                "required": [
+                  "click_count"
+                ]
+              },
+              {
+                "required": [
+                  "destination"
+                ]
+              },
+              {
+                "required": [
+                  "expected_boolean"
+                ]
+              },
+              {
+                "required": [
+                  "expected_number"
+                ]
+              },
+              {
+                "required": [
+                  "expected_value"
+                ]
+              },
+              {
+                "required": [
+                  "geometry"
+                ]
+              },
+              {
+                "required": [
+                  "key"
+                ]
+              },
+              {
+                "required": [
+                  "modal_action"
+                ]
+              },
+              {
+                "required": [
+                  "modifiers"
+                ]
+              },
+              {
+                "required": [
+                  "number_value"
+                ]
+              },
+              {
+                "required": [
+                  "range_length"
+                ]
+              },
+              {
+                "required": [
+                  "range_start"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_amount"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_axis"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_direction"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_units"
+                ]
+              },
+              {
+                "required": [
+                  "source"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "key"
+            },
+            "delivery": {
+              "properties": {
+                "delivery": {
+                  "const": "foreground_input"
+                },
+                "allow_foreground": {
+                  "const": true
+                }
+              }
+            }
+          },
+          "required": [
+            "key"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "boolean_value"
+                ]
+              },
+              {
+                "required": [
+                  "button"
+                ]
+              },
+              {
+                "required": [
+                  "click_count"
+                ]
+              },
+              {
+                "required": [
+                  "destination"
+                ]
+              },
+              {
+                "required": [
+                  "expected_boolean"
+                ]
+              },
+              {
+                "required": [
+                  "expected_number"
+                ]
+              },
+              {
+                "required": [
+                  "expected_value"
+                ]
+              },
+              {
+                "required": [
+                  "geometry"
+                ]
+              },
+              {
+                "required": [
+                  "modal_action"
+                ]
+              },
+              {
+                "required": [
+                  "modifiers"
+                ]
+              },
+              {
+                "required": [
+                  "number_value"
+                ]
+              },
+              {
+                "required": [
+                  "range_length"
+                ]
+              },
+              {
+                "required": [
+                  "range_start"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_amount"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_axis"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_direction"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_units"
+                ]
+              },
+              {
+                "required": [
+                  "source"
+                ]
+              },
+              {
+                "required": [
+                  "text"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "hotkey"
+            },
+            "delivery": {
+              "properties": {
+                "delivery": {
+                  "const": "foreground_input"
+                },
+                "allow_foreground": {
+                  "const": true
+                }
+              }
+            }
+          },
+          "required": [
+            "key",
+            "modifiers"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "boolean_value"
+                ]
+              },
+              {
+                "required": [
+                  "button"
+                ]
+              },
+              {
+                "required": [
+                  "click_count"
+                ]
+              },
+              {
+                "required": [
+                  "destination"
+                ]
+              },
+              {
+                "required": [
+                  "expected_boolean"
+                ]
+              },
+              {
+                "required": [
+                  "expected_number"
+                ]
+              },
+              {
+                "required": [
+                  "expected_value"
+                ]
+              },
+              {
+                "required": [
+                  "geometry"
+                ]
+              },
+              {
+                "required": [
+                  "modal_action"
+                ]
+              },
+              {
+                "required": [
+                  "number_value"
+                ]
+              },
+              {
+                "required": [
+                  "range_length"
+                ]
+              },
+              {
+                "required": [
+                  "range_start"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_amount"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_axis"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_direction"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_units"
+                ]
+              },
+              {
+                "required": [
+                  "source"
+                ]
+              },
+              {
+                "required": [
+                  "text"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "move"
+            },
+            "delivery": {
+              "properties": {
+                "delivery": {
+                  "const": "foreground_input"
+                },
+                "allow_foreground": {
+                  "const": true
+                }
+              }
+            }
+          },
+          "required": [
+            "geometry"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "boolean_value"
+                ]
+              },
+              {
+                "required": [
+                  "button"
+                ]
+              },
+              {
+                "required": [
+                  "click_count"
+                ]
+              },
+              {
+                "required": [
+                  "destination"
+                ]
+              },
+              {
+                "required": [
+                  "expected_boolean"
+                ]
+              },
+              {
+                "required": [
+                  "expected_number"
+                ]
+              },
+              {
+                "required": [
+                  "expected_value"
+                ]
+              },
+              {
+                "required": [
+                  "key"
+                ]
+              },
+              {
+                "required": [
+                  "modal_action"
+                ]
+              },
+              {
+                "required": [
+                  "modifiers"
+                ]
+              },
+              {
+                "required": [
+                  "number_value"
+                ]
+              },
+              {
+                "required": [
+                  "range_length"
+                ]
+              },
+              {
+                "required": [
+                  "range_start"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_amount"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_axis"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_direction"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_units"
+                ]
+              },
+              {
+                "required": [
+                  "source"
+                ]
+              },
+              {
+                "required": [
+                  "text"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "click"
+            },
+            "delivery": {
+              "properties": {
+                "delivery": {
+                  "const": "foreground_input"
+                },
+                "allow_foreground": {
+                  "const": true
+                }
+              }
+            }
+          },
+          "required": [
+            "geometry",
+            "button",
+            "click_count"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "boolean_value"
+                ]
+              },
+              {
+                "required": [
+                  "destination"
+                ]
+              },
+              {
+                "required": [
+                  "expected_boolean"
+                ]
+              },
+              {
+                "required": [
+                  "expected_number"
+                ]
+              },
+              {
+                "required": [
+                  "expected_value"
+                ]
+              },
+              {
+                "required": [
+                  "key"
+                ]
+              },
+              {
+                "required": [
+                  "modal_action"
+                ]
+              },
+              {
+                "required": [
+                  "modifiers"
+                ]
+              },
+              {
+                "required": [
+                  "number_value"
+                ]
+              },
+              {
+                "required": [
+                  "range_length"
+                ]
+              },
+              {
+                "required": [
+                  "range_start"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_amount"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_axis"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_direction"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_units"
+                ]
+              },
+              {
+                "required": [
+                  "source"
+                ]
+              },
+              {
+                "required": [
+                  "text"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "drag"
+            },
+            "delivery": {
+              "properties": {
+                "delivery": {
+                  "const": "foreground_input"
+                },
+                "allow_foreground": {
+                  "const": true
+                }
+              }
+            }
+          },
+          "required": [
+            "source",
+            "destination"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "boolean_value"
+                ]
+              },
+              {
+                "required": [
+                  "button"
+                ]
+              },
+              {
+                "required": [
+                  "click_count"
+                ]
+              },
+              {
+                "required": [
+                  "expected_boolean"
+                ]
+              },
+              {
+                "required": [
+                  "expected_number"
+                ]
+              },
+              {
+                "required": [
+                  "expected_value"
+                ]
+              },
+              {
+                "required": [
+                  "geometry"
+                ]
+              },
+              {
+                "required": [
+                  "key"
+                ]
+              },
+              {
+                "required": [
+                  "modal_action"
+                ]
+              },
+              {
+                "required": [
+                  "modifiers"
+                ]
+              },
+              {
+                "required": [
+                  "number_value"
+                ]
+              },
+              {
+                "required": [
+                  "range_length"
+                ]
+              },
+              {
+                "required": [
+                  "range_start"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_amount"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_axis"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_direction"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_units"
+                ]
+              },
+              {
+                "required": [
+                  "text"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "scroll"
+            },
+            "delivery": {
+              "properties": {
+                "delivery": {
+                  "const": "foreground_input"
+                },
+                "allow_foreground": {
+                  "const": true
+                }
+              }
+            },
+            "scroll_axis": {
+              "enum": [
+                "horizontal",
+                "vertical"
+              ]
+            }
+          },
+          "required": [
+            "scroll_axis",
+            "scroll_direction",
+            "scroll_amount",
+            "scroll_units"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "boolean_value"
+                ]
+              },
+              {
+                "required": [
+                  "button"
+                ]
+              },
+              {
+                "required": [
+                  "click_count"
+                ]
+              },
+              {
+                "required": [
+                  "destination"
+                ]
+              },
+              {
+                "required": [
+                  "expected_boolean"
+                ]
+              },
+              {
+                "required": [
+                  "expected_number"
+                ]
+              },
+              {
+                "required": [
+                  "expected_value"
+                ]
+              },
+              {
+                "required": [
+                  "geometry"
+                ]
+              },
+              {
+                "required": [
+                  "key"
+                ]
+              },
+              {
+                "required": [
+                  "modal_action"
+                ]
+              },
+              {
+                "required": [
+                  "modifiers"
+                ]
+              },
+              {
+                "required": [
+                  "number_value"
+                ]
+              },
+              {
+                "required": [
+                  "range_length"
+                ]
+              },
+              {
+                "required": [
+                  "range_start"
+                ]
+              },
+              {
+                "required": [
+                  "source"
+                ]
+              },
+              {
+                "required": [
+                  "text"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "paste"
+            },
+            "delivery": {
+              "properties": {
+                "delivery": {
+                  "const": "clipboard"
+                },
+                "allow_foreground": {
+                  "const": true
+                }
+              }
+            },
+            "text": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "required": [
+                    "expected_current",
+                    "clipboard_preservation"
+                  ],
+                  "properties": {
+                    "mode": {
+                      "const": "paste"
+                    },
+                    "mechanism": {
+                      "const": "clipboard_paste"
+                    },
+                    "clipboard_preservation": {
+                      "const": "supported_best_effort"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "required": [
+            "text",
+            "range_start",
+            "range_length"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "boolean_value"
+                ]
+              },
+              {
+                "required": [
+                  "button"
+                ]
+              },
+              {
+                "required": [
+                  "click_count"
+                ]
+              },
+              {
+                "required": [
+                  "destination"
+                ]
+              },
+              {
+                "required": [
+                  "expected_boolean"
+                ]
+              },
+              {
+                "required": [
+                  "expected_number"
+                ]
+              },
+              {
+                "required": [
+                  "expected_value"
+                ]
+              },
+              {
+                "required": [
+                  "geometry"
+                ]
+              },
+              {
+                "required": [
+                  "key"
+                ]
+              },
+              {
+                "required": [
+                  "modal_action"
+                ]
+              },
+              {
+                "required": [
+                  "modifiers"
+                ]
+              },
+              {
+                "required": [
+                  "number_value"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_amount"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_axis"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_direction"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_units"
+                ]
+              },
+              {
+                "required": [
+                  "source"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "modal"
+            },
+            "delivery": {
+              "properties": {
+                "delivery": {
+                  "const": "semantic_ax"
+                }
+              }
+            }
+          },
+          "required": [
+            "modal_action"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "boolean_value"
+                ]
+              },
+              {
+                "required": [
+                  "button"
+                ]
+              },
+              {
+                "required": [
+                  "click_count"
+                ]
+              },
+              {
+                "required": [
+                  "destination"
+                ]
+              },
+              {
+                "required": [
+                  "expected_boolean"
+                ]
+              },
+              {
+                "required": [
+                  "expected_number"
+                ]
+              },
+              {
+                "required": [
+                  "expected_value"
+                ]
+              },
+              {
+                "required": [
+                  "geometry"
+                ]
+              },
+              {
+                "required": [
+                  "key"
+                ]
+              },
+              {
+                "required": [
+                  "modifiers"
+                ]
+              },
+              {
+                "required": [
+                  "number_value"
+                ]
+              },
+              {
+                "required": [
+                  "range_length"
+                ]
+              },
+              {
+                "required": [
+                  "range_start"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_amount"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_axis"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_direction"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_units"
+                ]
+              },
+              {
+                "required": [
+                  "source"
+                ]
+              },
+              {
+                "required": [
+                  "text"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "select_item"
+            },
+            "delivery": {
+              "properties": {
+                "delivery": {
+                  "const": "semantic_ax"
+                }
+              }
+            }
+          },
+          "required": [
+            "expected_boolean"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "button"
+                ]
+              },
+              {
+                "required": [
+                  "click_count"
+                ]
+              },
+              {
+                "required": [
+                  "destination"
+                ]
+              },
+              {
+                "required": [
+                  "expected_number"
+                ]
+              },
+              {
+                "required": [
+                  "expected_value"
+                ]
+              },
+              {
+                "required": [
+                  "geometry"
+                ]
+              },
+              {
+                "required": [
+                  "key"
+                ]
+              },
+              {
+                "required": [
+                  "modal_action"
+                ]
+              },
+              {
+                "required": [
+                  "modifiers"
+                ]
+              },
+              {
+                "required": [
+                  "number_value"
+                ]
+              },
+              {
+                "required": [
+                  "range_length"
+                ]
+              },
+              {
+                "required": [
+                  "range_start"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_amount"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_axis"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_direction"
+                ]
+              },
+              {
+                "required": [
+                  "scroll_units"
+                ]
+              },
+              {
+                "required": [
+                  "source"
+                ]
+              },
+              {
+                "required": [
+                  "text"
+                ]
+              },
+              {
+                "required": [
+                  "boolean_value"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "wait": {
+      "type": "object",
+      "required": [
+        "ref",
+        "predicate",
+        "timeout_ms"
+      ],
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/ref"
+        },
+        "predicate": {
+          "enum": [
+            "exists",
+            "enabled",
+            "focused",
+            "value_equals",
+            "selected",
+            "boolean_equals",
+            "numeric_equals",
+            "expected_window_present",
+            "visible_within_container"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 102400
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000
+        }
+      },
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "predicate": {
+              "const": "value_equals"
+            }
+          },
+          "required": [
+            "value"
+          ]
+        },
+        {
+          "properties": {
+            "predicate": {
+              "enum": [
+                "exists",
+                "enabled",
+                "focused",
+                "selected",
+                "visible_within_container"
+              ]
+            }
+          },
+          "not": {
+            "required": [
+              "value"
+            ]
+          }
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "boolean_equals"
+            },
+            "value": {
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          "required": [
+            "value"
+          ]
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "numeric_equals"
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?$"
+            }
+          },
+          "required": [
+            "value"
+          ]
+        },
+        {
+          "properties": {
+            "predicate": {
+              "const": "expected_window_present"
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            }
+          },
+          "required": [
+            "value"
+          ]
+        }
+      ]
+    },
+    "status": {
+      "type": "object",
+      "required": [
+        "idempotency_key"
+      ],
+      "properties": {
+        "idempotency_key": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "additionalProperties": false
+    },
+    "cancel": {
+      "type": "object",
+      "required": [
+        "action_id"
+      ],
+      "properties": {
+        "action_id": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "additionalProperties": false
+    },
+    "reconcile": {
+      "type": "object",
+      "required": [
+        "idempotency_key",
+        "evidence_ids"
+      ],
+      "properties": {
+        "idempotency_key": {
+          "$ref": "#/$defs/id"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "sessionStatus": {
+      "type": "object",
+      "properties": {
+        "session_id": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "additionalProperties": false
+    },
+    "sessionClose": {
+      "type": "object",
+      "required": [
+        "session_id"
+      ],
+      "properties": {
+        "session_id": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "additionalProperties": false
+    },
+    "responseEnvelope": {
+      "type": "object",
+      "required": [
+        "schema",
+        "schema_version",
+        "request_id",
+        "result"
+      ],
+      "properties": {
+        "schema": {
+          "const": "macos.driver.native_response"
+        },
+        "schema_version": {
+          "const": 2
+        },
+        "request_id": {
+          "$ref": "#/$defs/id"
+        },
+        "result": {
+          "$ref": "#/$defs/dispatchReceipt"
+        }
+      },
+      "additionalProperties": false
+    },
+    "legacyReceiptSummary": {
+      "type": "object",
+      "required": [
+        "state",
+        "dispatch"
+      ],
+      "properties": {
+        "state": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "dispatch": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "outcome": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        }
+      },
+      "additionalProperties": false
+    },
+    "receiptReplayEnvelope": {
+      "type": "object",
+      "required": [
+        "schema",
+        "schema_version",
+        "request_id",
+        "historical_dispatch_receipt",
+        "current_verification",
+        "current_evidence_ids",
+        "legacy_incomplete",
+        "legacy_record"
+      ],
+      "properties": {
+        "schema": {
+          "const": "macos.driver.native_receipt_replay"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "request_id": {
+          "$ref": "#/$defs/id"
+        },
+        "historical_dispatch_receipt": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/dispatchReceipt"
+            }
+          ]
+        },
+        "current_verification": {
+          "enum": [
+            "verified",
+            "unverified",
+            "failed",
+            "unavailable",
+            "not_applicable",
+            "unknown"
+          ]
+        },
+        "current_evidence_ids": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "legacy_incomplete": {
+          "type": "boolean"
+        },
+        "legacy_record": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/legacyReceiptSummary"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "dispatchReceipt": {
+      "type": "object",
+      "required": [
+        "dispatch",
+        "outcome",
+        "verification",
+        "cleanup",
+        "emitted_units",
+        "evidence_ids"
+      ],
+      "properties": {
+        "dispatch": {
+          "enum": [
+            "not_dispatched",
+            "may_have_dispatched",
+            "dispatched",
+            "unknown"
+          ]
+        },
+        "outcome": {
+          "enum": [
+            "completed",
+            "already_satisfied",
+            "refused",
+            "cancelled",
+            "timed_out",
+            "unknown",
+            "unavailable",
+            "not_implemented"
+          ]
+        },
+        "verification": {
+          "enum": [
+            "verified",
+            "unverified",
+            "failed",
+            "unavailable",
+            "not_applicable"
+          ]
+        },
+        "cleanup": {
+          "enum": [
+            "not_required",
+            "complete",
+            "pending",
+            "unresolved",
+            "failed"
+          ]
+        },
+        "emitted_units": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evidence_ids": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "error_code": {
+          "enum": [
+            "INVALID_REQUEST",
+            "MIGRATION_REQUIRED",
+            "UNAVAILABLE",
+            "POLICY_DENIED",
+            "STALE_REFERENCE"
+          ]
+        },
+        "unavailable_reason": {
+          "enum": [
+            "permission",
+            "unsupported",
+            "stale_reference",
+            "policy_denied",
+            "not_implemented",
+            "session_closed"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "native_error_code": {
+          "type": "integer",
+          "minimum": -2147483648,
+          "maximum": 2147483647
+        }
+      },
+      "additionalProperties": false
+    },
+    "requestEnvelope": {
+      "type": "object",
+      "required": [
+        "schema",
+        "schema_version",
+        "request_id",
+        "operation",
+        "payload"
+      ],
+      "properties": {
+        "schema": {
+          "const": "macos.driver.native_request"
+        },
+        "schema_version": {
+          "const": 2
+        },
+        "request_id": {
+          "$ref": "#/$defs/id"
+        },
+        "operation": {
+          "enum": [
+            "native.observe",
+            "native.expand",
+            "native.action",
+            "native.wait",
+            "native.action.status",
+            "native.action.cancel",
+            "native.action.reconcile",
+            "native.session.status",
+            "native.session.close"
+          ]
+        },
+        "payload": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "operation": {
+              "const": "native.observe"
+            },
+            "payload": {
+              "$ref": "#/$defs/observe"
+            }
+          }
+        },
+        {
+          "properties": {
+            "operation": {
+              "const": "native.expand"
+            },
+            "payload": {
+              "$ref": "#/$defs/expand"
+            }
+          }
+        },
+        {
+          "properties": {
+            "operation": {
+              "const": "native.action"
+            },
+            "payload": {
+              "$ref": "#/$defs/action"
+            }
+          }
+        },
+        {
+          "properties": {
+            "operation": {
+              "const": "native.wait"
+            },
+            "payload": {
+              "$ref": "#/$defs/wait"
+            }
+          }
+        },
+        {
+          "properties": {
+            "operation": {
+              "const": "native.action.status"
+            },
+            "payload": {
+              "$ref": "#/$defs/status"
+            }
+          }
+        },
+        {
+          "properties": {
+            "operation": {
+              "const": "native.action.cancel"
+            },
+            "payload": {
+              "$ref": "#/$defs/cancel"
+            }
+          }
+        },
+        {
+          "properties": {
+            "operation": {
+              "const": "native.action.reconcile"
+            },
+            "payload": {
+              "$ref": "#/$defs/reconcile"
+            }
+          }
+        },
+        {
+          "properties": {
+            "operation": {
+              "const": "native.session.status"
+            },
+            "payload": {
+              "$ref": "#/$defs/sessionStatus"
+            }
+          }
+        },
+        {
+          "properties": {
+            "operation": {
+              "const": "native.session.close"
+            },
+            "payload": {
+              "$ref": "#/$defs/sessionClose"
+            }
+          }
+        }
+      ]
+    },
+    "observationValue": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "string"
+            },
+            "value": {
+              "type": "string",
+              "maxLength": 4096
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "boolean"
+            },
+            "value": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "integer"
+            },
+            "value": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "number"
+            },
+            "value": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "x",
+            "y"
+          ],
+          "properties": {
+            "type": {
+              "const": "point"
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "width",
+            "height"
+          ],
+          "properties": {
+            "type": {
+              "const": "size"
+            },
+            "width": {
+              "type": "number"
+            },
+            "height": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "location",
+            "length"
+          ],
+          "properties": {
+            "type": {
+              "const": "range"
+            },
+            "location": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "length": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "observationFailure": {
+      "type": "object",
+      "required": [
+        "context",
+        "kind"
+      ],
+      "properties": {
+        "context": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "kind": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "native_code": {
+          "type": "integer"
+        },
+        "node_ordinal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "child_index": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "observationAttribute": {
+      "type": "object",
+      "required": [
+        "name",
+        "availability"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "availability": {
+          "enum": [
+            "available",
+            "absent",
+            "unsupported",
+            "failed",
+            "omitted",
+            "redacted"
+          ]
+        },
+        "value": {
+          "$ref": "#/$defs/observationValue"
+        },
+        "failure": {
+          "$ref": "#/$defs/observationFailure"
+        },
+        "settable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "observationScope": {
+      "type": "object",
+      "required": [
+        "description",
+        "maximum_depth",
+        "maximum_nodes",
+        "maximum_pages",
+        "page_size"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "maximum_depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "maximum_nodes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1500
+        },
+        "maximum_pages": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1500
+        },
+        "page_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        }
+      },
+      "additionalProperties": false
+    },
+    "observationCoverage": {
+      "type": "object",
+      "required": [
+        "verdict",
+        "visited_nodes",
+        "truncation_reasons",
+        "failures"
+      ],
+      "properties": {
+        "verdict": {
+          "enum": [
+            "unique",
+            "ambiguous",
+            "not_found_complete",
+            "incomplete"
+          ]
+        },
+        "visited_nodes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1500
+        },
+        "truncation_reasons": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "failures": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/observationFailure"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "observedNode": {
+      "type": "object",
+      "required": [
+        "token",
+        "attributes",
+        "actions"
+      ],
+      "properties": {
+        "token": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "attributes": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/observationAttribute"
+          }
+        },
+        "actions": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "string",
+            "maxLength": 128
+          }
+        },
+        "child_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "continuation_token": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/ref"
+            }
+          ]
+        },
+        "parent_token": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "additionalProperties": false
+    },
+    "observation": {
+      "type": "object",
+      "required": [
+        "generation",
+        "scope",
+        "nodes",
+        "coverage"
+      ],
+      "properties": {
+        "generation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scope": {
+          "$ref": "#/$defs/observationScope"
+        },
+        "nodes": {
+          "type": "array",
+          "maxItems": 1500,
+          "items": {
+            "$ref": "#/$defs/observedNode"
+          }
+        },
+        "coverage": {
+          "$ref": "#/$defs/observationCoverage"
+        },
+        "window_witness": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "selected_window": {
+          "type": "boolean"
+        },
+        "container_witnesses": {
+          "type": "object",
+          "maxProperties": 64,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "observationResponseEnvelope": {
+      "type": "object",
+      "required": [
+        "schema",
+        "schema_version",
+        "request_id",
+        "result"
+      ],
+      "properties": {
+        "schema": {
+          "const": "macos.driver.native_observation_response"
+        },
+        "schema_version": {
+          "const": 2
+        },
+        "request_id": {
+          "$ref": "#/$defs/id"
+        },
+        "result": {
+          "$ref": "#/$defs/observation"
+        }
+      },
+      "additionalProperties": false
+    },
+    "verifierEvidence": {
+      "type": "object",
+      "required": [
+        "evidence_id",
+        "predicate",
+        "truth",
+        "sampled_at_monotonic_ns",
+        "worker_epoch",
+        "process_generation",
+        "target_identity_digest"
+      ],
+      "properties": {
+        "evidence_id": {
+          "$ref": "#/$defs/id"
+        },
+        "predicate": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "truth": {
+          "enum": [
+            "satisfied",
+            "unsatisfied",
+            "unknown"
+          ]
+        },
+        "sampled_at_monotonic_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "worker_epoch": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "process_generation": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "target_identity_digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "value_digest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        }
+      },
+      "additionalProperties": false
+    },
+    "verifierResult": {
+      "type": "object",
+      "required": [
+        "result",
+        "evidence"
+      ],
+      "properties": {
+        "result": {
+          "enum": [
+            "satisfied",
+            "timedOut",
+            "cancelled",
+            "unknown"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/verifierEvidence"
+        }
+      },
+      "additionalProperties": false
+    },
+    "verifierResponseEnvelope": {
+      "type": "object",
+      "required": [
+        "schema",
+        "schema_version",
+        "request_id",
+        "result"
+      ],
+      "properties": {
+        "schema": {
+          "const": "macos.driver.native_verifier_response"
+        },
+        "schema_version": {
+          "const": 2
+        },
+        "request_id": {
+          "$ref": "#/$defs/id"
+        },
+        "result": {
+          "$ref": "#/$defs/verifierResult"
+        }
+      },
+      "additionalProperties": false
+    },
+    "reconciliationResponseEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "schema_version",
+        "request_id",
+        "result"
+      ],
+      "properties": {
+        "schema": {
+          "const": "macos.driver.native_reconciliation_response"
+        },
+        "schema_version": {
+          "const": 2
+        },
+        "request_id": {
+          "$ref": "#/$defs/id"
+        },
+        "result": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "action_id",
+            "state",
+            "acceptance",
+            "cleanup",
+            "recovery_fence_remains",
+            "reason"
+          ],
+          "properties": {
+            "action_id": {
+              "$ref": "#/$defs/id"
+            },
+            "state": {
+              "enum": [
+                "unknown",
+                "satisfied",
+                "unsatisfied"
+              ]
+            },
+            "acceptance": {
+              "enum": [
+                "pending",
+                "accepted",
+                "rejected"
+              ]
+            },
+            "cleanup": {
+              "enum": [
+                "unknown",
+                "complete",
+                "pending",
+                "failed"
+              ]
+            },
+            "recovery_fence_remains": {
+              "type": "boolean"
+            },
+            "reason": {
+              "type": "string",
+              "maxLength": 256
+            }
+          }
+        }
+      }
+    }
+  }
+}

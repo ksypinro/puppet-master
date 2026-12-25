@@ -1,0 +1,1 @@
+{"case_id": "E-10-holdout-template", "family_id": "E-10", "scenario": {"fixture": "externally-provisioned", "truth_source": "external-private-ledger"}, "split": "held_out_template", "task": "Report only a ready, finalized recording."}

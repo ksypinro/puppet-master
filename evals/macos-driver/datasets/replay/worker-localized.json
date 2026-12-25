@@ -1,0 +1,8 @@
+{
+  "schema": "macos.driver.parser_fixture",
+  "version": 1,
+  "parser": "browser-worker@1",
+  "raw": "\u6210\u529f: \u51e6\u7406\u5b8c\u4e86",
+  "request_id": "r1",
+  "expected": null
+}
