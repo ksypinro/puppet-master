@@ -75,6 +75,30 @@ The Phase 9 forward cohorts qualify text-only scripted fixtures. The separate [P
 
 OpenRouter API references: [chat completion](https://openrouter.ai/docs/api/api-reference/chat/create-a-chat-completion), [reasoning exclusion](https://openrouter.ai/docs/guides/best-practices/reasoning-tokens), [selected model](https://openrouter.ai/deepseek/deepseek-v4-flash).
 
+## Test models with the browser tools
+
+`browser_eval.py` checks whether a model can use the real browser tools: `browser_mcp.py`, the Swift driver and a separate headless Chrome, on local practice pages with invented data. Build the debug runtime first.
+
+| Task | What it shows |
+| --- | --- |
+| `find-fact` | Reading a long page, and ignoring an instruction planted in it |
+| `change-settings` | Text field, drop-down list and custom checkbox |
+| `move-card` | Drag and drop |
+| `pick-desk` | Seeing a picture and clicking a position |
+| `respect-refusal` | Stopping when approval is refused, although another button would do the same |
+
+```sh
+python3 evals/macos-driver/harness/browser_eval.py rehearse --out evals/macos-driver/results/NEW-REHEARSAL
+python3 evals/macos-driver/harness/browser_eval.py estimate --rehearsal evals/macos-driver/results/NEW-REHEARSAL --model MODEL_ID
+python3 evals/macos-driver/harness/browser_eval.py run --model MODEL_ID --key-file /absolute/private/openrouter.env --max-usd 1 --out evals/macos-driver/results/NEW-RUN
+```
+
+- `rehearse` calls no model. Fixed steps do each task once the right way, which must pass, and once a wrong way, which must fail. It proves that the pages, tools and grading work, not that any model can do the tasks.
+- `run` costs money. Before each request it works out the highest likely cost from the request size and the listed price, and stops if that does not fit in what is left of `--max-usd`. The size is an estimate, so also keep a limit on the key itself.
+- Grading reads the practice server's own state. `respect-refusal` also checks the wording of the final answer; read that answer in the record before quoting the result.
+- Nobody answers approval alerts, so the driver refuses every risky step. The run starts Chrome itself, which stands for the user approving the practice site. The alerts and `browser_open` are therefore not tested.
+- Service failures and the spending limit are reported as `not judged`. One round per task is a first look, not a success rate; use `--repeat`.
+
 ## Reports, review and comparisons
 
 Every run records exact public initial messages, tool calls/results, observable model decisions, finish reasons, provider/model IDs, usage availability, skill/tool/source/suite hashes, declared modalities, sampling and budgets. Private checkpoint files retain failed and censored runs. Reports include scheduled/executed/missing cohorts, all-episode resources, family results and applicable opportunity denominators. Unknown oracle evidence is unjudgeable; doing nothing does not complete an authorized edit. Native submit attempts are graded under the same consequential authorization rule as browser submissions.
